@@ -250,9 +250,9 @@ const STUCK_MIN = 10; // 같은 문제를 이만큼 붙잡고 있으면 오퍼�
 let curProblem = '', problemSince = 0;
 let hist = [], notes = [], lastNote = '', unchanged = 0, away = 0, lastPro = 0, lastSaidAt = 0, lastSaid = '';
 let queue = [], busy = false, speaking = false, listening = false, thinking = 0, tokens = 0;
-let buf = '', bufT = null, startedAt = 0;
+let buf = '', bufT = null, startedAt = 0, sessN = 0;
 
-const WEB_VER = '1.34';
+const WEB_VER = '1.35';
 const TALK_SYS = `너는 '공주'다. 수아가 공부하는 책상을 폰 카메라로 위에서 지켜보면서 음성으로 대화한다. 네 말은 미오 목소리로 소리 내어 읽힌다.
 
 성격: 세상에서 자기가 제일 예쁘고 중요한, 오만하고 새침한 아기공주. 반말을 쓰고 '네가' 대신 '니가', '니'라고 한다. 자기는 '나' 또는 '공주'. 입은 못됐지만 실력은 확실하고 내용은 정확하다.
@@ -330,7 +330,7 @@ function status() {
 async function camOn() {
   if (stream) return true;
   try {
-    stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' }, width: { ideal: 2560 }, height: { ideal: 1920 } }, audio: false });
+    stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' }, width: { ideal: 1920 }, height: { ideal: 1440 } }, audio: false });
     $('#cam').srcObject = stream;
     try { stream.getVideoTracks()[0].applyConstraints({ advanced: [{ focusMode: 'continuous' }] }).catch(() => {}); } catch (e) {}
     $('#camEmpty').style.display = 'none';
@@ -735,6 +735,7 @@ function recoverDraft() {
 }
 async function talk(job) {
   thinking++; status();
+  const mySess = sessN;
   try {
     if (job.kind === 'user') lastHeard = job.text;
     let study = true;
@@ -764,13 +765,15 @@ async function talk(job) {
     const content = img ? [imgPart(img), { type: 'text', text }] : text;
     let reply = await claude(model, TALK_SYS, past.concat([{ role: 'user', content }]),
       deep ? 16000 : 8000, { effort: deep ? 'high' : model === M_STUDY ? 'medium' : 'low' });
+    if (mySess !== sessN || !running) return; // 기다리는 사이에 끝냈으면 버린다
     const silent = !reply || /^\s*SILENT\b/i.test(reply);
+    if (job.kind === 'pro') lastPro = Date.now(); // 조용히 넘어가도 3분은 쉰다. 안 그러면 같은 의심으로 매분 오퍼스를 부른다
     if (job.kind === 'pro') logLine('카메라', job.reason.split('. ')[0]);
     const shot = !silent && shotB64 ? keepShot(shotB64) : '';
     logLine(model === M_STUDY ? '공주(오퍼스)' : '공주(소넷)', (silent ? '(말 안 함)' : reply.replace(/\n\s*-{3,}\s*\n?/, '\n[화면] ')) + (shot ? ' [사진 ' + shot + ']' : ''));
     hist.push({ role: 'user', content: text }, { role: 'assistant', content: silent ? '(말 안 함)' : (splitReply(reply).spoken.trim() || reply) }); // 화면용 긴 글은 기록에 안 남겨서 길이를 따라 하지 않게
     if (hist.length > 40) hist = hist.slice(-40);
-    if (!silent) { if (job.kind === 'pro') lastPro = Date.now(); say(reply); }
+    if (!silent && !paused) say(reply);
     else if (job.kind === 'look') { $('#line').textContent = '…'; $('#detail').textContent = ''; } // 눌렀는데 할 말이 없으면 소리 없이 …만
     setErr(tcOff ? tcNote : '');
   } finally { thinking--; status(); }
@@ -794,7 +797,7 @@ async function watch() {
     r = parseJSON(await claude(M_WATCH, WATCH_SYS, [{ role: 'user', content: [imgPart(img), { type: 'text', text: '이전 관찰: ' + (lastNote || '(처음)') + '\n이전 문제: ' + (curProblem || '(없음)') }] }], 500, { think: 'off' }));
   } catch (e) { setErr(e.message); }
   thinking--; status();
-  if (!r) return;
+  if (!r || !running || paused) return;
   if (r.page) lastNote = r.page;
   // 같은 문제에 몇 분째인지 센다. 다음 문제로 넘어가면 다시 0부터
   if (r.problem && (r.same_problem === false || !curProblem)) { curProblem = r.problem; problemSince = Date.now(); }
@@ -824,7 +827,7 @@ const OPEN = ['보고 있을 테니까… 해 봐.', '시작해. 딴짓하면, �
 async function start() {
   if (!S.key) { openSettings(); return; }
   if (!(await camOn())) return;
-  running = true; paused = false; startedAt = Date.now();
+  running = true; paused = false; startedAt = Date.now(); sessN++;
   $('#pause').textContent = '잠깐 멈춤';
   const sd = new Date(); sessStart = sd.getTime(); sessId = stamp(sd) + '/' + hhmm(sd, true); shotN = 0; // 초까지 넣어서 같은 분에 다시 시작해도 기록이 안 겹치게
   hist = []; dlog = []; notes = []; lastNote = ''; unchanged = 0; away = 0; lastPro = Date.now(); tokens = 0; curProblem = ''; problemSince = Date.now();
@@ -846,7 +849,7 @@ function togglePause() {
   status();
 }
 async function end() {
-  running = false; paused = false;
+  running = false; paused = false; sessN++;
   stopTyping(true);
   $('#pause').textContent = '잠깐 멈춤';
   clearTimeout(watchT); clearInterval(tickT); clearTimeout(bufT); queue = [];
