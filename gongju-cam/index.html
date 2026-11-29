@@ -106,6 +106,11 @@ body.typing .detail{max-height:20vh}
 .sec{margin-top:6px;padding-top:16px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:12px}
 .thumb{transition:box-shadow .25s}
 .thumb.snap{box-shadow:0 0 0 3px var(--pink)}
+/* 누른 데 초점 맞출 때 잠깐 뜨는 동그라미 */
+.ring{position:absolute;width:64px;height:64px;margin:-32px 0 0 -32px;border:2px solid var(--mint);border-radius:50%;pointer-events:none;opacity:0;transform:scale(1.5);transition:transform .25s ease-out,opacity .25s;z-index:3}
+.ring.on{opacity:1;transform:scale(1)}
+.ring.out{opacity:0;transform:scale(.85);transition:transform .4s,opacity .4s}
+@media(prefers-reduced-motion:reduce){.ring,.ring.out{transition:none}}
 .vrow input{flex:1;height:48px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:16px "Gowun Dodum",sans-serif;padding:0 12px}
 #tcBox{display:flex;flex-direction:column;gap:10px}
 .link{background:none;color:var(--mute);text-decoration:underline;font-size:14px;text-align:left;padding:4px 0;min-height:32px}
@@ -159,7 +164,7 @@ body.typing .detail{max-height:20vh}
     </form>
   </div>
   <div class="dock">
-    <div class="thumb" id="thumb" role="button" aria-label="카메라 크게 보기"><div class="tip">이게 공주한테 가는 화면이야. 누르면 작아져.</div></div>
+    <div class="thumb" id="thumb" role="button" aria-label="카메라 크게 보기"><div class="tip">흐린 데 누르면 초점 맞춰. 여기 누르면 작아져.</div></div>
     <div class="ctl">
       <button id="pause">잠깐 멈춤</button>
       <button class="end" id="end">끝내기</button>
@@ -247,7 +252,7 @@ let hist = [], notes = [], lastNote = '', unchanged = 0, away = 0, lastPro = 0, 
 let queue = [], busy = false, speaking = false, listening = false, thinking = 0, tokens = 0;
 let buf = '', bufT = null, startedAt = 0;
 
-const WEB_VER = '1.33';
+const WEB_VER = '1.34';
 const TALK_SYS = `너는 '공주'다. 수아가 공부하는 책상을 폰 카메라로 위에서 지켜보면서 음성으로 대화한다. 네 말은 미오 목소리로 소리 내어 읽힌다.
 
 성격: 세상에서 자기가 제일 예쁘고 중요한, 오만하고 새침한 아기공주. 반말을 쓰고 '네가' 대신 '니가', '니'라고 한다. 자기는 '나' 또는 '공주'. 입은 못됐지만 실력은 확실하고 내용은 정확하다.
@@ -336,6 +341,59 @@ async function camOn() {
     return false;
   }
 }
+// 누른 자리를 영상 안 좌표(0~1)로. 화면 맞춤(cover/contain) 때문에 잘리거나 남는 부분을 빼고 계산한다. 영상 바깥이면 null
+function vidPoint(e) {
+  const v = $('#cam'), vw = v.videoWidth, vh = v.videoHeight;
+  if (!vw || !vh) return null;
+  const r = v.getBoundingClientRect();
+  const fit = getComputedStyle(v).objectFit;
+  const s = fit === 'contain' ? Math.min(r.width / vw, r.height / vh) : Math.max(r.width / vw, r.height / vh);
+  const dw = vw * s, dh = vh * s;
+  const x = (e.clientX - r.left - (r.width - dw) / 2) / dw, y = (e.clientY - r.top - (r.height - dh) / 2) / dh;
+  return x >= 0 && x <= 1 && y >= 0 && y <= 1 ? { x, y } : null;
+}
+// 이 폰 카메라가 '누른 데 초점'을 받아 주는지
+function focusCaps() {
+  const tr = stream && stream.getVideoTracks()[0];
+  if (!tr || !tr.getCapabilities) return null;
+  let caps = {}; try { caps = tr.getCapabilities() || {}; } catch (e) {}
+  const modes = caps.focusMode || [];
+  const poi = !!(navigator.mediaDevices.getSupportedConstraints() || {}).pointsOfInterest;
+  if (!poi && !modes.includes('single-shot')) return null;
+  return { tr, modes, poi };
+}
+// 누른 데로 한 번 초점을 잡고, 잠깐 뒤에 그 자리를 계속 따라가는 자동 초점으로 돌려 둔다
+let focusT = 0;
+async function focusAt(p) {
+  const f = focusCaps(); if (!f) return false;
+  const base = f.poi ? { pointsOfInterest: [p] } : {};
+  const one = f.modes.includes('single-shot') ? 'single-shot' : f.modes.includes('continuous') ? 'continuous' : null;
+  try { await f.tr.applyConstraints({ advanced: [one ? Object.assign({ focusMode: one }, base) : base] }); } catch (e) { return false; }
+  clearTimeout(focusT);
+  if (one === 'single-shot' && f.modes.includes('continuous')) {
+    focusT = setTimeout(() => { try { f.tr.applyConstraints({ advanced: [Object.assign({ focusMode: 'continuous' }, base)] }).catch(() => {}); } catch (e) {} }, 2500);
+  }
+  return true;
+}
+function ring(box, e) {
+  const r = box.getBoundingClientRect();
+  let el = box.querySelector('.ring');
+  if (!el) { el = document.createElement('div'); el.className = 'ring'; box.appendChild(el); }
+  el.style.left = (e.clientX - r.left) + 'px'; el.style.top = (e.clientY - r.top) + 'px';
+  el.className = 'ring'; void el.offsetWidth; el.classList.add('on');
+  clearTimeout(el._t); el._t = setTimeout(() => el.classList.add('out'), 900);
+}
+let focusNoted = false;
+async function tapFocus(box, e) {
+  const p = vidPoint(e); if (!p) return false;
+  if (!focusCaps()) {
+    if (!focusNoted) { focusNoted = true; setErr('이 폰 카메라는 눌러서 초점 맞추는 걸 안 받아 줘. 공책이랑 폰 거리를 좀 띄워 봐.'); setTimeout(() => setErr(''), 4000); }
+    return false;
+  }
+  ring(box, e);
+  return focusAt(p);
+}
+
 function grab(maxSide, q) {
   const v = $('#cam');
   if (!v.videoWidth) return null;
@@ -937,7 +995,14 @@ $('#pause').addEventListener('click', togglePause);
 $('#end').addEventListener('click', end);
 $('#detail').addEventListener('click', e => e.stopPropagation()); // 화면용 글을 누를 땐 사진 안 보냄
 $('#sayBox').addEventListener('click', look); // 말하는 중에 눌러도 안 끊고, 다 말한 다음에 본다
-$('#thumb').addEventListener('click', () => $('#thumb').classList.toggle('zoom'));
+// 작은 화면: 누르면 크게. 크게 본 화면: 영상을 누르면 그 자리에 초점, 아래 안내 줄이나 영상 바깥을 누르면 작게
+$('#thumb').addEventListener('click', e => {
+  const t = $('#thumb');
+  if (!t.classList.contains('zoom')) { t.classList.add('zoom'); return; }
+  if (!e.target.closest('.tip') && vidPoint(e) && focusCaps()) { tapFocus(t, e); return; }
+  t.classList.remove('zoom');
+});
+$('#frame').addEventListener('click', e => { if (!running) tapFocus($('#frame'), e); });
 $('#sumClose').addEventListener('click', () => $('#sumSheet').classList.remove('open'));
 $('#copy').addEventListener('click', () => { try { navigator.clipboard.writeText($('#sum').textContent + '\n\n— 오늘 대화 (공주캠 ' + WEB_VER + ') —\n' + (dlog.join('\n') || '(대화 없음)')); $('#copy').textContent = '복사됨'; setTimeout(() => $('#copy').textContent = '복사', 1500); } catch (e) {} });
 
