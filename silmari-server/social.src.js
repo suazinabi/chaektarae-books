@@ -75,6 +75,9 @@ async function setup(p) {
   if (!HANDLE.test(handle)) return { ok: false, err: 'handle' };
   if (p.age14 !== true) return { ok: false, err: 'age' };
   const data = { name: String(p.name || '').slice(0, 20) || handle, handle, bio: String(p.bio || '').slice(0, 160), color: /^#[0-9a-f]{6}$/i.test(p.color || '') ? p.color : '#a89a88', ts: serverTimestamp(), age14: true };
+  if (prof && prof.bk && typeof prof.bk === 'object') data.bk = cleanBk(prof.bk);
+  if (prof && Number.isInteger(prof.fr)) data.fr = prof.fr;
+  if (prof && prof.dc && typeof prof.dc === 'object') data.dc = cleanDc(prof.dc);
   try {
     await runTransaction(db, async t => {
       const hr = doc(db, 'handles', handle), hs = await t.get(hr);
@@ -88,6 +91,33 @@ async function setup(p) {
     emit();
     return { ok: true };
   } catch (e) { return { ok: false, err: e.code === 'taken' ? 'taken' : errMsg(e) } }
+}
+
+// ---------- read-book badges on the public profile ----------
+const BKID = /^[a-z0-9_-]{1,40}$/;
+const pct = v => Math.max(0, Math.min(100, Math.round(+v || 0)));
+function cleanBk(bk) {
+  const o = {};
+  for (const [k, v] of Object.entries(bk || {})) { if (Object.keys(o).length >= 30) break; if (BKID.test(k)) o[k] = pct(v) }
+  return o;
+}
+async function badges(p) {
+  if (!me || !prof) return { ok: false, err: 'login' };
+  const bk = cleanBk(p && p.bk), fr = pct(p && p.fr);
+  try { await updateDoc(doc(db, 'users', me.uid), { bk, fr }); prof = Object.assign({}, prof, { bk, fr }); return { ok: true } } catch (e) { return { ok: false, err: errMsg(e) } }
+}
+
+// ---------- profile ornaments (프사 꾸미기): one on top, one below, from the app's list ----------
+const DCT = ['ribbon', 'crown', 'catears', 'hunter', 'bunny', 'flowers', 'stars', 'gat'], DCB = ['bowtie', 'ivy', 'pearls', 'potion'];
+function cleanDc(d) {
+  const o = {};
+  if (d && typeof d === 'object' && !Array.isArray(d)) { if (DCT.includes(d.t)) o.t = d.t; if (DCB.includes(d.b)) o.b = d.b }
+  return o;
+}
+async function deco(p) {
+  if (!me || !prof) return { ok: false, err: 'login' };
+  const dc = cleanDc(p);
+  try { await updateDoc(doc(db, 'users', me.uid), { dc }); prof = Object.assign({}, prof, { dc }); return { ok: true } } catch (e) { return { ok: false, err: errMsg(e) } }
 }
 
 async function logout() {
@@ -119,7 +149,7 @@ async function wipe() {
 
 // ---------- posts ----------
 const tsOf = v => v && v.toMillis ? v.toMillis() : (+v || Date.now());
-const shape = d => { const x = d.data(); return { id: d.id, uid: x.uid, x: x.x, ts: tsOf(x.ts), r: x.r || '', pu: x.pu || '', q: x.q || null, lk: Object.keys(x.lk || {}), rp: Object.keys(x.rp || {}) } };
+const shape = d => { const x = d.data(); return { id: d.id, uid: x.uid, x: x.x, ts: tsOf(x.ts), r: x.r || '', pu: x.pu || '', q: x.q || null, b: typeof x.b === 'string' ? x.b : '', lk: Object.keys(x.lk || {}), rp: Object.keys(x.rp || {}) } };
 
 async function publish(p) {
   if (!me || !prof) return { ok: false, err: 'login' };
@@ -127,6 +157,7 @@ async function publish(p) {
   if (!x) return { ok: false, err: 'empty' };
   const data = { uid: me.uid, x, ts: serverTimestamp(), r: String(p.r || ''), pu: String(p.pu || ''), lk: {}, rp: {} };
   if (p.q && typeof p.q.b === 'string' && p.q.at >= 0) data.q = { b: p.q.b.slice(0, 40), at: +p.q.at | 0 };
+  if (typeof p.b === 'string' && BKID.test(p.b)) data.b = p.b;
   try { const r = await addDoc(collection(db, 'posts'), data); return { ok: true, id: r.id, ts: Date.now() } } catch (e) { return { ok: false, err: errMsg(e) } }
 }
 
@@ -189,7 +220,7 @@ async function byUser(uid) {
 }
 
 window.SOC = {
-  on, login, setup, logout, wipe, publish, remove, like, report, pull, thread, byUser,
+  on, login, setup, logout, wipe, publish, remove, like, report, pull, thread, byUser, badges, deco,
   get me() { return me ? { uid: me.uid, email: me.email || '' } : null },
   get prof() { return prof },
   sub(f) { listeners.add(f); return () => listeners.delete(f) },

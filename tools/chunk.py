@@ -53,12 +53,15 @@ def fix_long(C,lim=258):
         out+= [c[:best].rstrip(), c[best:].lstrip()]
     return out
 
+# a title before a name is not the end of a sentence (the app's ABR keeps the same list)
+ABR=re.compile(r'(?:^|[\s"“\'‘(])(?:Mr|Mrs|Ms|Dr|St|Messrs|Mme|Mlle|Prof|Rev|Capt|Col|Gen|Lt|Sr|Jr)\.$')
 def sents_en(p):
     out=[];cur='';q=False
     for i,ch in enumerate(p):
         cur+=ch
         if ch=='"':q=not q
         nxt=p[i+1] if i+1<len(p) else ''
+        if ch=='.' and ABR.search(cur):continue
         if nxt==' ' and not q and (ch in '.!?' or (ch=='"' and cur[-2:-1] in '.!?,')):
             if ch=='"' and cur[-2]==',':continue
             out.append(cur.strip());cur=''
@@ -88,8 +91,9 @@ def fix_long_en(C,lim=258):
     out=[]
     for c in C:
         if len(c)<=lim:out.append(c);continue
-        cuts=[m.end() for m in re.finditer(r'; |\n|(?<=[.!?]) ',c) if 30<m.end()<len(c)-30]
-        if not cuts:cuts=[m.end() for m in re.finditer(r', ',c) if 30<m.end()<len(c)-30]
+        ok=lambda e:30<e<len(c)-30 and not ABR.search(c[:e].rstrip())
+        cuts=[m.end() for m in re.finditer(r'; |\n|(?<=[.!?]) ',c) if ok(m.end())]
+        if not cuts:cuts=[m.end() for m in re.finditer(r', ',c) if ok(m.end())]
         if not cuts:out.append(c);continue
         best=min(cuts,key=lambda k:abs(k-len(c)/2))
         out+=fix_long_en([c[:best].rstrip(),c[best:].lstrip()],lim)

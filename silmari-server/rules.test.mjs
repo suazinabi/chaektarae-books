@@ -27,5 +27,37 @@ await t('handle claim for other', setDoc(doc(B, 'handles/zzz'), { uid: 'A' }), 0
 await env.withSecurityRulesDisabled(async c => { await setDoc(doc(c.firestore(), 'bans/B'), { why: 'spam' }) });
 await t('banned cannot post', setDoc(doc(B, 'posts/p9'), { ...post, uid: 'B' }), 0);
 await t('A deletes own', deleteDoc(doc(A, 'posts/p1')), 1);
+// 읽은 책 뱃지 (bk: 책 id → 0~100 정수, 30권까지 / fr: 완독률 0~100 정수)
+await t('A badges ok', updateDoc(doc(A, 'users/A'), { bk: { dongbaek: 100, unsu: 40 }, fr: 50 }), 1);
+await t('A badges empty ok', updateDoc(doc(A, 'users/A'), { bk: {}, fr: 0 }), 1);
+await t('profile with badges ok', setDoc(doc(A, 'users/A'), { name: '에이', handle: 'aaa', bio: '', color: '#a89a88', ts: serverTimestamp(), age14: true, bk: { hansel: 7 }, fr: 0 }), 1);
+const many = {}; for (let i = 0; i < 31; i++) many['b' + i] = 1;
+await t('31 badges rejected', updateDoc(doc(A, 'users/A'), { bk: many }), 0);
+await t('percent over 100 rejected', updateDoc(doc(A, 'users/A'), { bk: { unsu: 101 } }), 0);
+await t('percent not a whole number rejected', updateDoc(doc(A, 'users/A'), { bk: { unsu: 40.5 } }), 0);
+await t('percent as text rejected', updateDoc(doc(A, 'users/A'), { bk: { unsu: '40' } }), 0);
+await t('bad book id rejected', updateDoc(doc(A, 'users/A'), { bk: { 'Bad Id': 40 } }), 0);
+await t('bk not a map rejected', updateDoc(doc(A, 'users/A'), { bk: 'dongbaek:40' }), 0);
+await t('fr over 100 rejected', updateDoc(doc(A, 'users/A'), { fr: 101 }), 0);
+await t('fr as text rejected', updateDoc(doc(A, 'users/A'), { fr: '50' }), 0);
+await t('B writes A badges', updateDoc(doc(B, 'users/A'), { bk: { unsu: 1 } }), 0);
+// 책 태그 (b: 책 id 하나)
+await t('post with book tag', setDoc(doc(A, 'posts/t1'), { ...post, b: 'dongbaek' }), 1);
+await t('post with bad book tag', setDoc(doc(A, 'posts/t2'), { ...post, b: '../x' }), 0);
+await t('post with book tag not text', setDoc(doc(A, 'posts/t3'), { ...post, b: 7 }), 0);
+await t('book tag cannot be changed later', updateDoc(doc(B, 'posts/t1'), { b: 'unsu' }), 0);
+// 프사 꾸미기 (dc: 위 t / 아래 b, 허용된 id만)
+await t('ornaments ok', updateDoc(doc(A, 'users/A'), { dc: { t: 'crown', b: 'pearls' } }), 1);
+await t('ornaments top only ok', updateDoc(doc(A, 'users/A'), { dc: { t: 'catears' } }), 1);
+await t('no ornaments ok', updateDoc(doc(A, 'users/A'), { dc: {} }), 1);
+await t('profile with ornaments ok', setDoc(doc(A, 'users/A'), { name: '에이', handle: 'aaa', bio: '', color: '#a89a88', ts: serverTimestamp(), age14: true, bk: { hansel: 7 }, fr: 0, dc: { b: 'potion' } }), 1);
+await t('unknown ornament rejected', updateDoc(doc(A, 'users/A'), { dc: { t: 'tiara' } }), 0);
+await t('bottom ornament on top rejected', updateDoc(doc(A, 'users/A'), { dc: { t: 'pearls' } }), 0);
+await t('top ornament below rejected', updateDoc(doc(A, 'users/A'), { dc: { b: 'crown' } }), 0);
+await t('extra ornament slot rejected', updateDoc(doc(A, 'users/A'), { dc: { t: 'crown', x: 'ivy' } }), 0);
+await t('ornament not text rejected', updateDoc(doc(A, 'users/A'), { dc: { t: 7 } }), 0);
+await t('long ornament id rejected', updateDoc(doc(A, 'users/A'), { dc: { t: 'crown'.repeat(5) } }), 0);
+await t('ornaments not a map rejected', updateDoc(doc(A, 'users/A'), { dc: 'crown' }), 0);
+await t('B writes A ornaments', updateDoc(doc(B, 'users/A'), { dc: { t: 'crown' } }), 0);
 console.log('PASS', ok.length, '\nFAIL', bad.length, bad.join('\n'));
 await env.cleanup();
