@@ -1521,7 +1521,7 @@ S.slFlop=S.slFlop||{};for(const k in (S.sl||{})){const cid=k.split('.')[0],t=S.s
 async function sellFlop(c,sl){const smp=await smpGet();if(!smp)return;const u=UK[sl.u];try{const res=await smp(WHO(u)+'\n[규칙]\n'+RULES+`\n- 너는 며칠 전 『${c.name}』 영업 트윗을 올렸는데 아무도 안 넘어왔음. 그 트윗: ${sl.x}\n- 영업 실패한 걸로 셀프 디스하는 새 트윗 하나. 한두 줄. 수아나 다른 사람 언급 금지. 결말 스포 금지. 이모지·해시태그 금지.\n\n트윗 본문만 출력.`,{cache:false,model:MODEL,effort:'low'});const x=String(res&&res.text||'').trim();if(!x)return;const ts=Date.now();S.lp=S.lp||[];S.lp.push({id:'lp'+ts,u:u.id,x:x.slice(0,280),ts,sell:c.id});if(S.lp.length>60)S.lp.shift();store();rebuild();newArrivals(['l.lp'+ts],true)}catch(e){}}
 setInterval(()=>{if(!document.hidden)dueTick()},10000);
 /* ---------- the app updates itself like the books do: fetched, kept, swapped in on the next quiet moment ---------- */
-const APPV=36,APPU='https://raw.githubusercontent.com/suazinabi/chaektarae-books/main/app/';let UPD=0;
+const APPV=37,APPU='https://raw.githubusercontent.com/suazinabi/chaektarae-books/main/app/';let UPD=0;
 setTimeout(()=>{try{localStorage.setItem('tarae.good',String(window.__appv||APPV));localStorage.removeItem('tarae.try')}catch(e){}},1500);
 async function appUpd(){try{const r=await fetch(APPU+'v.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=+((await r.json()).v)||0,have=Math.max(window.__appv||APPV,+localStorage.getItem('tarae.appv')||0);if(v<=have||String(v)===localStorage.getItem('tarae.bad'))return;const t=await fetch(APPU+'app.html?v='+v,{cache:'no-store'});if(!t.ok)return;const code=await t.text();if(!/^<!DOCTYPE html>/i.test(code)||!code.includes('const APPV='+v+','))return;const put=()=>{localStorage.setItem('tarae.app',code);localStorage.setItem('tarae.appv',String(v));UPD=v};
 try{put()}catch(e){try{localStorage.removeItem('tarae.app');localStorage.removeItem('tarae.appv');for(let k=0;k<12&&!UPD;k++){const m=(S.mine||[]).find(p=>p.img);if(m){delete m.img;try{localStorage.setItem(K,JSON.stringify(S))}catch(e2){}}else if(S.lp&&S.lp.length>20){S.lp.splice(0,10);try{localStorage.setItem(K,JSON.stringify(S))}catch(e2){}}try{put()}catch(e3){if(!m&&!(S.lp&&S.lp.length>20))break}}}catch(e4){}}}catch(e){}}
@@ -1576,7 +1576,8 @@ const sys=WHO(u)+'\n[규칙]\n'+RULES+`\n- 지금은 쪽지(DM)임. 메신저처
 +(mine.length?`\n\n[네가 올리는 책]${ctx}\n\n[할 수 있는 것] 수아가 원하거나 대화상 꼭 맞을 때만, 답장 맨 끝에 아래 명령 줄을 붙임. 명령 줄은 수아한테 안 보이고 앱에서 실제로 실행됨. 명령을 쓰면 답장에서 그걸 했다고 너답게 말함.\n@빼기 책id → 그 책을 수아 서재에서 뺌. 탐라에서도 빠짐(재미없다, 지겹다, 관심 없다 할 때)\n@담기 책id → 그 책을 수아 서재에 담아 줌. 탐라에 나오기 시작함(수아가 원할 때만)`+(hasO?`\n@글 책id 조각번호 | 형광펜 구절 | 글 → 원문의 그 조각을 가리키는 새 글을 수아 탐라에 올림(한 번에 최대 2개, 수아 서재에 있는 책만). 형광펜 구절은 그 조각에 글자 그대로 있는 짧은 구절. 글은 네 말버릇으로 쓰고, 답이나 결말을 말하지 말고 궁금하게 만듦. 수아가 지루해하거나 재밌는 데 알려 달라고 할 때 좋음.`:'')+`\n- 새 책을 구해 오는 건 못 함.`:`\n- 아직 올린 책이 없음. 책 얘기는 해도 되지만 줄거리 스포는 안 함.`);
 return[sys,`[이번 쪽지 길이] `+LEN(1)+(posts?`\n\n[네가 최근 올린 트윗]\n${posts}`:'')+coDM(u,12000)+(pit?yeopCtx(u,pit.m,pit):'')+(hist?`\n\n[지금까지 쪽지]\n${hist}`:'')+(kick?`\n\n[상황] ${kick}`:`\n\n마지막 수아 쪽지에 답장함.`)+`\n\n쪽지 내용만 출력.`]}
 /* outside Claude (the installed app) replies go straight to the API with her own key, kept only on this phone */
-const MODEL='claude-opus-5-5',BUDT='이번 달 API를 다 써서 답장은 다음 달에 와';
+const APIPAUSE=1,PAUSET='API 잠깐 꺼 놨어 · 다시 켜 달라고 하면 돌아와';
+const MODEL='claude-opus-5-5',BUDT=APIPAUSE?PAUSET:'이번 달 API를 다 써서 답장은 다음 달에 와';
 /* thinking is always on for opus and on by default for sonnet, and it eats into max_tokens: every call names its effort, sonnet skips the up-front thinking, and the caps are roomy (a cap costs nothing) */
 let NOBT=0;
 async function apiSample(prompt,o){o=o||{};const model=o.model||MODEL,op=/opus/.test(model);if(!spendOK(o.bg))throw{code:'budget'};const body={model,max_tokens:o.max||4000,stream:true,messages:[{role:'user',content:o.img?[{type:'image',source:{type:'base64',media_type:'image/jpeg',data:o.img.split(',')[1]}},{type:'text',text:prompt}]:prompt}],output_config:{effort:o.effort||(op?'medium':'low')}};if(!op&&!NOBT)body.thinking={type:'between_tools'};if(o.sys)body.system=[{type:'text',text:o.sys,cache_control:{type:'ephemeral'}}];if(o.tools)body.tools=o.tools;
@@ -1691,7 +1692,7 @@ const mkey=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)};
 function spendAdd(model,u,ws){if(!u)return;const p=PRICE[/opus/.test(model)?'opus':/haiku/.test(model)?'haiku':'sonnet'];const c=((u.input_tokens||0)*p[0]+(u.output_tokens||0)*p[1]+(u.cache_creation_input_tokens||0)*p[2]+(u.cache_read_input_tokens||0)*p[3])/1e6+(ws||0)*.01;if(!(c>0))return;const m=mkey();if(!S.spend||S.spend.m!==m)S.spend={m,t:0,d:{}};S.spend.t+=c;const d=dstr();S.spend.d[d]=(S.spend.d[d]||0)+c;save()}
 const spent=()=>S.spend&&S.spend.m===mkey()?S.spend.t:0;
 /* background work (timeline, books) stops at 170; her own conversations keep going to 200 */
-const spendOK=bg=>spent()<(bg?170:200);
+const spendOK=bg=>!APIPAUSE&&spent()<(bg?170:200);
 function jparse(t){t=String(t||'').replace(/```(?:json)?/g,'');const la=t.lastIndexOf(']'),lo=t.lastIndexOf('}');for(let i=0,k=0;i<t.length&&k<60;i++){const ch=t[i];if(ch!=='['&&ch!=='{')continue;k++;const z=ch==='['?la:lo;if(z<i)continue;try{return JSON.parse(t.slice(i,z+1))}catch(e){}}return null}
 const WSV=[{type:'web_search_20250305',name:'web_search',max_uses:3},{type:'web_search_20260318',name:'web_search',max_uses:3,allowed_callers:['direct']}];
 async function askJSON(prompt,o){o=Object.assign({bg:1},o||{});if(inClaude()||!S.key)return null;
@@ -1838,7 +1839,7 @@ ${news?GPN:''}
 ${GPR}
 
 [출력] JSON 배열만. 슬롯마다 {"k":"번호","x":"본문"}, 같이 읽기는 {"k":"E번호","x":"본문"}. 인용이면 "q":"트윗 id", 답글·이어쓰기면 "r":"트윗 id", 드립이면 "b":"책id","at":조각, 영업이면 "sell":"서점 책 id"를 더함. 쓸 게 정말 없으면 그 슬롯은 "x":""로 비움. 본문 줄바꿈은 \\n으로 쓰고 ⏎나 " / "로 쓰지 않음.`}
-async function gpTick(force){if(gpBusy||inClaude()||!S.key)return;if(!spendOK(1)){if(S.capM!==mkey()){S.capM=mkey();store();toast('이번 달 API를 170달러 넘게 써서 트윗이랑 책은 다음 달까지 쉬어')}return}const now=Date.now();coTick(now);const last=S.gpT||now-6*36e5;if(!force&&(now-last<20*MN||now<(S.gpW||0)))return;
+async function gpTick(force){if(APIPAUSE||gpBusy||inClaude()||!S.key)return;if(!spendOK(1)){if(S.capM!==mkey()){S.capM=mkey();store();toast('이번 달 API를 170달러 넘게 써서 트윗이랑 책은 다음 달까지 쉬어')}return}const now=Date.now();coTick(now);const last=S.gpT||now-6*36e5;if(!force&&(now-last<20*MN||now<(S.gpW||0)))return;
 const from=Math.max(last,now-10*36e5),slots=[];for(const u of allUsers()){if(u.id==='me'||u.user)continue;const P=SCH[u.id];if(!P)continue;for(let t=from;t<now;t+=15*MN){if(Math.random()<TWR[stAt(u.id,t)]*(P.tw||1)*TWB)slots.push({u:u.id,ts:Math.min(now-MN,t+rnd(15*MN))})}}
 slots.sort((a,b)=>a.ts-b.ts);const take=slots.slice(-6),evs=(S.coq||[]).filter(e=>e.ts<=now&&UK[e.u]&&BK[e.b]).slice(0,6);
 if(!take.length&&!evs.length){S.gpT=now;save();return}
@@ -1941,7 +1942,7 @@ async function readable(C,gojeon){if(gojeon||OLDJ.test(C.join('')))return await 
 async function modOf(C){let j=null;try{j=await askJSON(`다음은 옛 한글 표기(아래아 등)로 된 옛 소설 조각들임. 낱말과 문장은 그대로 두고 표기와 띄어쓰기만 지금 맞춤법으로 고침. 한자는 한글로, 꼭 필요한 뜻풀이만 괄호로. 조각 순서와 개수를 그대로 지켜서 JSON 문자열 배열 하나만 출력.\n\n`+C.map((x,i)=>`${i+1}. ${x.replace(/\n/g,' ')}`).join('\n'),{max:32000})}catch(e){}return Array.isArray(j)&&j.length===C.length&&j.every(x=>typeof x==='string'&&x.length>10)?j:null}
 const drips=(bid,u,L)=>{S.gp=S.gp||[];const out=[];L.slice(0,2).forEach((d,k)=>{const ts=Date.now()-(5+rnd(90))*MN-k*7*MN,id='j'+ts+'-'+bid+'-'+d.at;S.gp.push({id,u,x:d.x,ts,b:bid,at:d.at});out.push('l.'+id)});return out};
 const MKB={},MODC=new Map();
-async function makeBook(cid,host,coU){const c=catOf(cid);if(!c||MKB[cid]||BK[cid]||!bkReady)return;if(!makeable(c)){S.cno=S.cno||{};S.cno[cid]=c.no||'원문을 못 받아 와';store();toast('『'+c.name+'』은 못 만들어 · '+S.cno[cid]);if(cur==='books')rBooks();return}if(!S.key){toast('나 메뉴에 API 키를 넣어야 책을 만들 수 있어');return}if(!spendOK(1)){toast('이번 달 API를 거의 다 써서 책은 다음 달에 만들 수 있어');return}
+async function makeBook(cid,host,coU){const c=catOf(cid);if(!c||MKB[cid]||BK[cid]||!bkReady)return;if(!makeable(c)){S.cno=S.cno||{};S.cno[cid]=c.no||'원문을 못 받아 와';store();toast('『'+c.name+'』은 못 만들어 · '+S.cno[cid]);if(cur==='books')rBooks();return}if(!S.key){toast('나 메뉴에 API 키를 넣어야 책을 만들 수 있어');return}if(!spendOK(1)){toast((APIPAUSE?PAUSET:'이번 달 API를 거의 다 써서 책은 다음 달에 만들 수 있어'));return}
 MKB[cid]=1;S.req=S.req||{};S.req[cid]=Object.assign({},S.req[cid]||{},{k:'new',at:Date.now(),mk:1,host:host||'',co:coU||''});delete S.req[cid].fail;store();if(cur==='books')rBooks();
 try{const lang=c.lang==='en'?'en':'ko',poem=c.cat==='시',ps=await wsGet(c.src,{poem}),all=chunkAll(ps,lang,{poem}),whole=all.length<=42,first=whole?all:all.slice(0,30);srcSave(cid,{lang,chunks:all});
 let orig=first.slice(),mod=false;if(lang==='ko'){const m=MODC.get(cid)||await readable(first,c.cat==='고전');if(m){mod=m.some((x,i)=>x!==first[i]);orig=m;MODC.set(cid,m)}}
@@ -1980,7 +1981,7 @@ if(S.req&&S.req[cid]&&S.req[cid].x){delete S.req[cid];store();return}
 S.mk=S.mk||{};S.mk[cid]=b;bkTouch();delete S.req[cid];S.gp=S.gp||[];const ts=Date.now()-rnd(4)*MN,fresh=drips(cid,by,R.drip);if(typeof o.arrive==='string'&&clean(o.arrive)){S.gp.push({id:'a'+ts+'-'+by,u:by,x:clean(o.arrive),ts,sell:cid});fresh.unshift('l.a'+ts+'-'+by)}
 store();rebuild();setPick(cid,true);SND.follow();toast('신청한 『'+c.name+'』 들어왔어 · 탐라에 떠');newArrivals(fresh.filter(id=>TW[id]&&vis(id)),cur!=='home');navBooksDot();if(cur==='books')rBooks()}
 catch(e){const cd=e&&e.code,q=S.req&&S.req[cid];if(cd==='nosrc'||cd==='chunk'){S.cno=S.cno||{};S.cno[cid]=cd==='nosrc'?'원문을 못 찾았어':'원문이 이상해';delete S.req[cid];store();toast('『'+c.name+'』은 못 만들었어 · '+S.cno[cid])}
-else if(cd==='net'||cd==='budget'||cd==='rate_limited'){if(q)q.fail=Date.now();store();toast(cd==='budget'?'이번 달 API를 거의 다 써서 책은 다음 달에 만들 수 있어':cd==='net'?'인터넷이 불안해서 『'+c.name+'』 원문을 못 받았어 · 조금 뒤에 다시 해 볼게':'『'+c.name+'』 만들다가 밀렸어 · 조금 뒤에 다시 해 볼게')}
+else if(cd==='net'||cd==='budget'||cd==='rate_limited'){if(q)q.fail=Date.now();store();toast(cd==='budget'?(APIPAUSE?PAUSET:'이번 달 API를 거의 다 써서 책은 다음 달에 만들 수 있어'):cd==='net'?'인터넷이 불안해서 『'+c.name+'』 원문을 못 받았어 · 조금 뒤에 다시 해 볼게':'『'+c.name+'』 만들다가 밀렸어 · 조금 뒤에 다시 해 볼게')}
 else if(q&&(q.tries=(q.tries||0)+1)>=3){delete S.req[cid];store();toast('『'+c.name+'』 세 번 해 봤는데 안 만들어져 · 하트를 다시 누르면 또 해 볼게')}
 else{if(q)q.fail=Date.now();store();toast(cd==='bad_key'?'API 키가 안 맞아. 나 메뉴에서 다시 넣어 줘':'『'+c.name+'』 만들다가 막혔어 · 조금 뒤에 알아서 다시 해 볼게')}if(cur==='books')rBooks()}
 delete MKB[cid]}
