@@ -149,13 +149,15 @@ async function wipe() {
 
 // ---------- posts ----------
 const tsOf = v => v && v.toMillis ? v.toMillis() : (+v || Date.now());
-const shape = d => { const x = d.data(); return { id: d.id, uid: x.uid, x: x.x, ts: tsOf(x.ts), r: x.r || '', pu: x.pu || '', q: x.q || null, b: typeof x.b === 'string' ? x.b : '', lk: Object.keys(x.lk || {}), rp: Object.keys(x.rp || {}) } };
+const shape = d => { const x = d.data(); return { id: d.id, uid: x.uid, x: x.x, ts: tsOf(x.ts), r: x.r || '', pu: x.pu || '', q: x.q || null, z: x.z && typeof x.z.x === 'string' ? x.z : null, b: typeof x.b === 'string' ? x.b : '', lk: Object.keys(x.lk || {}), rp: Object.keys(x.rp || {}) } };
 
 async function publish(p) {
   if (!me || !prof) return { ok: false, err: 'login' };
   const x = String(p.x || '').trim().slice(0, 500);
-  if (!x) return { ok: false, err: 'empty' };
+  const z = p.z && typeof p.z.b === 'string' && BKID.test(p.z.b) && String(p.z.x || '').trim() ? { b: p.z.b, at: +p.z.at | 0, x: String(p.z.x).trim().slice(0, 300), f: String(p.z.f || 'sys').slice(0, 12), bg: String(p.z.bg || 'paper').slice(0, 12) } : null;
+  if (!x && !z) return { ok: false, err: 'empty' };
   const data = { uid: me.uid, x, ts: serverTimestamp(), r: String(p.r || ''), pu: String(p.pu || ''), lk: {}, rp: {} };
+  if (z) data.z = z;
   if (p.q && typeof p.q.b === 'string' && p.q.at >= 0) data.q = { b: p.q.b.slice(0, 40), at: +p.q.at | 0 };
   if (typeof p.b === 'string' && BKID.test(p.b)) data.b = p.b;
   try { const r = await addDoc(collection(db, 'posts'), data); return { ok: true, id: r.id, ts: Date.now() } } catch (e) { return { ok: false, err: errMsg(e) } }

@@ -43,16 +43,22 @@ service cloud.firestore {
     match /posts/{id} {
       allow read: if signed();
       allow create: if signed() && !banned()
-        && request.resource.data.keys().hasOnly(['uid', 'x', 'ts', 'r', 'pu', 'q', 'b', 'lk', 'rp'])
+        && request.resource.data.keys().hasOnly(['uid', 'x', 'ts', 'r', 'pu', 'q', 'b', 'lk', 'rp', 'z'])
         && (!('b' in request.resource.data) || (request.resource.data.b is string && request.resource.data.b.matches('^[a-z0-9_-]{1,40}$')))
         && request.resource.data.uid == request.auth.uid
-        && str(request.resource.data.x, 500) && request.resource.data.x.size() > 0
+        && str(request.resource.data.x, 500) && (request.resource.data.x.size() > 0 || 'z' in request.resource.data)
         && request.resource.data.ts == request.time
         && str(request.resource.data.r, 40) && str(request.resource.data.pu, 128)
         && request.resource.data.lk == {} && request.resource.data.rp == {}
         && (!('q' in request.resource.data) || (request.resource.data.q is map
             && request.resource.data.q.keys().hasOnly(['b', 'at'])
-            && str(request.resource.data.q.b, 40) && request.resource.data.q.at is int));
+            && str(request.resource.data.q.b, 40) && request.resource.data.q.at is int))
+        // 짤: a sentence or two of a chunk on a card, with the font and background she picked
+        && (!('z' in request.resource.data) || (request.resource.data.z is map
+            && request.resource.data.z.keys().hasOnly(['b', 'at', 'x', 'f', 'bg'])
+            && request.resource.data.z.b is string && request.resource.data.z.b.matches('^[a-z0-9_-]{1,40}$')
+            && request.resource.data.z.at is int && str(request.resource.data.z.x, 300) && request.resource.data.z.x.size() > 0
+            && str(request.resource.data.z.f, 12) && str(request.resource.data.z.bg, 12)));
       allow update: if signed() && !banned()
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['lk', 'rp'])
         && request.resource.data.lk.diff(resource.data.lk).affectedKeys().hasOnly([request.auth.uid])
