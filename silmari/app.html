@@ -1859,7 +1859,9 @@ function bnPaint(){const h=bnOn&&bnH>0?bnH:0,r=document.documentElement.style;r.
 function bnSync(){const A=adP();if(!A||!adOK)return;if(noAds()){if(bnMade){bnMade=0;bnOn=0;bnH=0;Promise.resolve(A.removeBanner()).catch(()=>{})}bnPaint();return}const w=bnWant();if(w===!!bnOn)return;bnOn=w?1:0;
 if(w){const on=bnMade?A.resumeBanner():A.showBanner({adId:AD_BN,adSize:'ADAPTIVE_BANNER',position:'BOTTOM_CENTER',margin:0,npa:true});bnMade=1;Promise.resolve(on).then(()=>{if(!bnH&&A.getBannerSize)return Promise.resolve(A.getBannerSize()).then(s=>{const h=Math.round(+(s&&s.height)||0);if(h&&bnOn){bnH=h;bnPaint()}})}).catch(()=>{bnMade=0;bnOn=0;bnH=0;bnPaint()})}else Promise.resolve(A.hideBanner()).catch(()=>{});bnPaint()}
 /* ---------- 광고 없애기 (구글 플레이 인앱 결제, @capgo/native-purchases) ---------- */
-const naP=()=>{const C=window.Capacitor,P=C&&C.Plugins;return P&&P.NativePurchases||null};
+/* 1.0(비공개 테스트)은 결제 없이 광고만: NA_ON을 true로 바꾸면 광고 없애기 결제가 다시 켜짐 */
+const NA_ON=false;
+const naP=()=>{if(!NA_ON)return null;const C=window.Capacitor,P=C&&C.Plugins;return P&&P.NativePurchases||null};
 const NA={p:[],pend:0,busy:0,ok:0,chk:0};
 const naPaid=t=>!!t&&(t.purchaseState==='1'||t.purchaseState===1||t.purchaseState==='PURCHASED');
 const naWait=t=>!!t&&(t.purchaseState==='2'||t.purchaseState===2||t.purchaseState==='PENDING');
