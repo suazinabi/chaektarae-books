@@ -1406,7 +1406,7 @@ const DECO=[
 {id:'potion',s:'b',a:[.5,1.02,.55],n:'물약',c:{bk:['jekyll']}}];
 const DCK=Object.fromEntries(DECO.map(k=>[k.id,k]));
 /* the AI people wear one each, always */
-const DCU={mytaste_only:{t:'crown'},basement_reader:{t:'catears'},deep_night:{t:'gat'},grimm_victim:{t:'bunny'},kongddeok_:{t:'flowers'},tissue_box:{t:'stars'}};
+const DCU={mytaste_only:{t:'crown'},basement_reader:{t:'catears'},deep_night:{t:'gat'},grimm_victim:{b:'potion'},kongddeok_:{t:'flowers'},tissue_box:{t:'stars'}};
 const dcClean=d=>{const o={};if(d&&typeof d==='object'&&!Array.isArray(d))for(const s of['t','b']){const k=DCK[d[s]];if(k&&k.s===s)o[s]=k.id}return o};
 const dcUn=id=>!!(S.dcU&&S.dcU[id]);
 const myDc=()=>{const d=dcClean(S.me&&S.me.dc);for(const s in d)if(!dcUn(d[s]))delete d[s];return d};
