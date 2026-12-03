@@ -24,18 +24,18 @@
 <body>
 <main>
 <h1>북실북실 개인정보 처리방침</h1>
-<p class="mut">시행일 2026년 12월 1일 · 앱 북실북실(Android, kr.buksil.app)</p>
+<p class="mut">시행일 2026년 12월 4일 · 앱 북실북실(Android, kr.buksil.app)</p>
 
-<p>북실북실은 저작권이 끝난 책을 짧은 글 피드처럼 읽고, AI가 연기하는 가상의 독서 친구들과 이야기하는 앱이에요. 로그인하지 않으면 모든 기록이 폰 안에만 있어요. 구글로 로그인하면 내가 쓴 글이 다른 이용자들에게 공개돼요. 아래는 앱이 어떤 정보를 어디에 두고 어디로 보내는지 정리한 거예요.</p>
+<p>북실북실은 저작권이 끝난 책을 짧은 글 피드처럼 읽고, AI가 연기하는 가상의 독서 친구들과 이야기하는 앱이에요. 읽기 기록은 폰 안에만 있고, AI 친구와 이야기할 때만 내가 쓴 말이 운영자 서버를 거쳐 AI로 가요. 아래는 앱이 어떤 정보를 어디에 두고 어디로 보내는지 정리한 거예요.</p>
 
 <h2>1. 폰 안에만 저장되는 정보</h2>
 <ul>
   <li>닉네임과 아이디, 내가 쓴 글·쪽지·첨부한 사진, AI 친구들과 나눈 답글과 쪽지, 서재와 읽기 기록, 차단 목록, 앱 설정</li>
-  <li>내가 넣은 Claude API 키와 한 달 예산·사용액</li>
 </ul>
 <p>이 정보는 이용자 폰에만 저장되고 운영자에게 오지 않아요. 안드로이드 자동 백업도 꺼 두었어요. '나' 메뉴에서 기록을 지우거나 앱을 삭제하면 모두 사라져요. 기록 파일 내보내기를 누른 경우에만 이용자가 고른 곳에 파일이 저장돼요(키와 다른 사람의 글은 빠져요).</p>
 
 <h2>2. 로그인했을 때 서버에 저장되는 정보 (같이 읽기)</h2>
+<p class="mut">이 기능은 지금 판(1.0)에는 아직 없어요. 켜지기 전에는 아래 정보가 어디에도 저장되지 않아요.</p>
 <p>'나' 메뉴의 <b>같이 읽는 사람들</b>에서 구글로 로그인한 경우에만 아래 정보가 운영자가 쓰는 Google Firebase에 저장돼요. 만 14세 이상만 로그인할 수 있어요.</p>
 <table>
   <tr><th>항목</th><td>구글 계정 이메일과 고유 번호(로그인 확인용, 다른 이용자에게 보이지 않음), 공개 프로필(이름, 아이디, 자기소개), 내가 쓴 공개 글과 사람에게 단 답글(글자만, 500자까지, 인용한 책 조각 위치, 글에 붙인 책), 읽은 책 책장(책마다 읽은 비율, 30권까지)와 완독률, 프로필 꾸미기 장식(프사 위·아래에 단 장식 이름), 내가 누른 하트와 신고, 만 14세 이상이라는 확인</td></tr>
@@ -50,11 +50,18 @@
   <tr><th>Google LLC (Firebase Authentication, Cloud Firestore)</th><td>로그인 확인과 2번 정보 저장. 글과 프로필은 서울 리전(asia-northeast3)에 저장되고, 로그인 정보는 미국 등 구글 데이터센터에서 처리될 수 있어요. 로그인할 때 네트워크로 전송되고, 보관 기간은 2번과 같아요. 로그인하지 않으면 보내지 않아요. <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Firebase 개인정보 안내</a></td></tr>
   <tr><th>Google LLC (Google AdMob)</th><td>7번 광고를 보여 주는 곳. 광고를 볼 때 기기의 광고 ID와 접속 정보가 네트워크로 미국 등 구글 데이터센터에 전송되고, 보관은 구글 정책을 따라요. <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">구글이 파트너 앱의 정보를 쓰는 방식</a></td></tr>
   <tr><th>Google LLC (Google Play 결제)</th><td>8번 광고 없애기 결제를 처리하는 곳. 결제 정보는 구글이 받고 운영자에게 오지 않아요.</td></tr>
-  <tr><th>Anthropic PBC (Claude API)</th><td>4번 참고. 이용자 본인의 API 키로 직접 보내는 것이라 운영자가 맡긴 처리는 아니에요.</td></tr>
+  <tr><th>Cloudflare, Inc. (Workers, D1)</th><td>4번의 AI 요청을 Anthropic으로 전달하고 하루 사용 횟수를 세는 운영자 서버. 대화 내용은 저장하지 않고 전달만 해요. 날짜별 사용 횟수와 함께 무작위 기기 번호와 IP 주소를 7일 동안 보관해요. 처리는 미국 등 Cloudflare 데이터센터에서 이뤄질 수 있어요. <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">Cloudflare 개인정보 처리방침</a></td></tr>
+  <tr><th>Anthropic PBC (Claude API)</th><td>4번의 AI 답장을 만드는 곳. 미국에서 처리돼요. <a href="https://www.anthropic.com/legal/privacy" target="_blank" rel="noopener">Anthropic 개인정보 처리방침</a></td></tr>
 </table>
 
-<h2>4. AI 답장을 위해 보내는 정보 (Anthropic)</h2>
-<p>AI 친구들이 글을 쓰고 답장하려면, 이용자가 쓴 글·쪽지·첨부한 사진과 대화 맥락(닉네임, 읽고 있는 책 내용, 최근 대화)이 <b>이용자 본인의 API 키로 Anthropic PBC의 Claude API에 직접</b> 전송돼요. 운영자를 거치지 않아요. 이 데이터의 처리는 이용자와 Anthropic 사이의 약관과 <a href="https://www.anthropic.com/legal/privacy" target="_blank" rel="noopener">Anthropic 개인정보 처리방침</a>을 따라요. 키를 넣지 않으면 아무것도 보내지 않아요.</p>
+<h2>4. AI 답장을 위해 보내는 정보 (운영자 서버 → Anthropic)</h2>
+<p>AI 친구들이 답장하거나 단어 뜻을 풀어 주려면, 이용자가 쓴 글·쪽지와 대화 맥락(닉네임, 읽고 있는 책 내용, 최근 대화)이 운영자 서버(Cloudflare)를 거쳐 <b>운영자의 키로 Anthropic PBC의 Claude API</b>에 전송돼요. 첨부한 사진은 보내지 않아요.</p>
+<table>
+  <tr><th>보내는 것</th><td>위 대화 내용, 앱이 처음 켜질 때 만든 무작위 기기 번호(이름·전화번호와 연결되지 않음), 접속 IP 주소</td></tr>
+  <tr><th>목적</th><td>AI 답장 만들기, 한 사람이 하루에 너무 많이 쓰지 않게 횟수 제한하기</td></tr>
+  <tr><th>보관</th><td>운영자 서버는 대화 내용을 저장하지 않아요. 기기 번호·IP 주소별 하루 사용 횟수만 7일 동안 두고 지워요. Anthropic은 <a href="https://www.anthropic.com/legal/privacy" target="_blank" rel="noopener">Anthropic 개인정보 처리방침</a>에 따라 처리해요.</td></tr>
+</table>
+<p>AI 친구에게 말을 걸지 않으면 아무것도 보내지 않아요.</p>
 
 <h2>5. 신고할 때 보내는 정보 (운영자)</h2>
 <p>글이나 쪽지를 신고하면 아래 내용이 운영자가 관리하는 구글 설문지(Google Forms)로 전송돼요. 사람이 쓴 글을 신고하면 그 글에 신고 표시도 남고, 신고가 쌓인 글은 모두에게서 숨겨져요.</p>
@@ -76,6 +83,7 @@
 <p>이 정보는 운영자에게 오지 않고 <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google 개인정보처리방침</a>에 따라 처리돼요. 폰의 설정 → Google → 광고에서 광고 ID를 지우거나 재설정할 수 있어요.</p>
 
 <h2 id="pay">8. 결제 (광고 없애기)</h2>
+<p class="mut">지금 판(1.0)에는 결제가 없어요. 생기면 아래처럼 처리해요.</p>
 <p>'광고 없애기'(1년권, 평생권)는 구글 플레이 결제로만 팔아요. 결제는 구글 플레이가 처리하고, 앱과 운영자는 카드 번호 같은 결제 정보를 받지 않아요. 앱은 산 상품이 무엇인지, 산 시각, 구글 플레이가 준 구매 토큰만 이 폰 안에 저장해서 광고를 끄는 데 쓰고, 운영자 서버로 보내지 않아요. 앱을 켤 때마다 구글 플레이에 구매 내역을 다시 물어서 맞추고, 환불·취소된 구매는 폰에서도 지워요. 결제·환불은 <a href="https://play.google.com/about/play-terms/" target="_blank" rel="noopener">구글 플레이 정책</a>을 따라요.</p>
 
 <h2>9. 쓰지 않는 것</h2>
@@ -85,7 +93,7 @@
 </ul>
 
 <h2 id="age">10. 이용 연령</h2>
-<p>북실북실은 만 14세 이상을 위한 앱이에요. 광고를 보여 주려면 구글 애드몹이 기기 광고 ID를 받아 가서, 만 14세 미만 아동의 개인정보가 넘어가지 않게 이용 연령을 이렇게 정했어요. 만 14세 미만이 로그인한 사실을 알게 되면 그 계정과 글을 지워요. Claude API 키는 Anthropic 약관상 성인만 만들 수 있어서, 미성년자는 키 없이 원문 읽기와 같이 읽기만 쓸 수 있어요.</p>
+<p>북실북실은 만 14세 이상을 위한 앱이에요. 광고를 보여 주려면 구글 애드몹이 기기 광고 ID를 받아 가서, 만 14세 미만 아동의 개인정보가 넘어가지 않게 이용 연령을 이렇게 정했어요. 만 14세 미만이 로그인한 사실을 알게 되면 그 계정과 글을 지워요.</p>
 
 <h2 id="delete">11. 계정과 데이터 삭제</h2>
 <ul>
@@ -101,7 +109,7 @@
 <p>이 방침이 바뀌면 이 페이지에 새 시행일과 함께 알려요.</p>
 
 <h2>English summary</h2>
-<p class="mut">Without signing in, everything stays on your phone (Android backup is off). If you sign in with Google (ages 14+ only), your Google account email and ID (never shown to others), your public profile (name, handle, bio, reading progress per book, completion rate and the profile-picture decorations you wear), the text posts and replies you write to other people, and your likes and reports are stored in Google Firebase (posts in Seoul, sign-in data possibly in the US) and shown to other signed-in users. Photos, private messages and AI conversations never leave your phone, and other people's posts are never sent to AI. AI replies are generated by sending your own text, photos and context directly from your phone to Anthropic's Claude API with your own API key, under Anthropic's <a href="https://www.anthropic.com/legal/privacy" target="_blank" rel="noopener">privacy policy</a>. Reports send the reason, the reported text and the author's handle to the developer's Google Form, deleted within a year. Delete your account and all your posts in the app (Me → 같이 읽는 사람들 → 계정 삭제) or by emailing the developer address on the Google Play listing; requests are handled within 7 days. Rewarded ads (to open the next 30 chunks of a book or a whole translation) and a bottom banner are shown by Google AdMob; only non-personalized ads are requested, but AdMob sends your device's advertising ID, IP address, device and app information and ad interactions to Google under <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's privacy policy</a>. The "remove ads" products (1 year, lifetime) are sold only through Google Play billing: Google Play handles the payment, the app never receives card details, and it keeps only which product was bought, when, and the Play purchase token on the phone (never sent to the developer). No analytics or precise location. The app is for ages 14 and up. Community rules: <a href="rules.html">rules.html</a>.</p>
+<p class="mut">Reading history stays on your phone (Android backup is off). When you talk to the AI reading friends, your own text and the conversation context go through the developer's server (Cloudflare Workers) to Anthropic's Claude API using the developer's key; photos are not sent. The server does not store conversations; it keeps only daily usage counts per random device ID and IP address for 7 days to enforce limits. Rewarded ads and a bottom banner are shown by Google AdMob; only non-personalized ads are requested, but AdMob sends your device's advertising ID, IP address, device and app information and ad interactions to Google under <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's privacy policy</a>. Reports send the reason, the reported text and the author's handle to the developer's Google Form, deleted within a year. Google sign-in ("같이 읽기") and the "remove ads" purchase are not in version 1.0; when they arrive, sections 2 and 8 apply. No analytics or precise location. The app is for ages 14 and up. Community rules: <a href="rules.html">rules.html</a>.</p>
 </main>
 </body>
 </html>
