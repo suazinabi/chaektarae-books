@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="gc-native" content="22">
-<meta name="gc-build" content="35">
+<meta name="gc-build" content="36">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <title>공주캠</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -271,7 +271,7 @@ let hist = [], notes = [], lastNote = '', unchanged = 0, away = 0, lastPro = 0, 
 let queue = [], busy = false, speaking = false, listening = false, thinking = 0, tokens = 0;
 let buf = '', bufT = null, startedAt = 0, sessN = 0;
 
-const WEB_VER = '1.37';
+const WEB_VER = '1.38';
 const TALK_SYS = `너는 '공주'다. 수아가 공부하는 책상을 폰 카메라로 위에서 지켜보면서 음성으로 대화한다. 네 말은 미오 목소리로 소리 내어 읽힌다.
 
 성격: 세상에서 자기가 제일 예쁘고 중요한, 오만하고 새침한 아기공주. 반말을 쓰고 '네가' 대신 '니가', '니'라고 한다. 자기는 '나' 또는 '공주'. 입은 못됐지만 실력은 확실하고 내용은 정확하다.
@@ -636,8 +636,13 @@ const semis = p => Math.max(-12, Math.min(12, Math.round(12 * Math.log2(+p || 1)
 window.onTcError = (code, msg) => {
   if (code === 402) { tcOff = true; tcNote = '타입캐스트 무료 글자를 다 썼어. 이번 달은 폰 목소리로 말할게.'; setErr(tcNote); }
   else if (code === 401) { tcOff = true; tcNote = '타입캐스트 키가 틀렸대. 설정에서 다시 넣어. 일단 폰 목소리로 말할게.'; setErr(tcNote); }
-  else setErr('타입캐스트 목소리를 못 받아서(' + (code || '인터넷') + ') 폰 목소리로 말했어.');
+  else {
+    tcErr = '타입캐스트 목소리를 못 받아서(' + (code > 0 ? code : code < 0 ? '재생' : '연결') + ') 폰 목소리로 말했어.' + (msg ? ' ' + String(msg).slice(0, 120) : '');
+    tcErrAt = Date.now(); setErr(tcErr);
+    if (running) logLine('앱', tcErr);
+  }
 };
+let tcErr = '', tcErrAt = 0;
 window.onSpeakStart = () => { speaking = true; status(); };
 window.onSpeakDone = () => { speaking = false; status(); pump(); };
 window.onTts = ok => { if (!ok) setErr('한국어 음성이 없어. 설정 > 일반 > 텍스트 음성 변환에서 한국어를 받아.'); };
@@ -839,7 +844,7 @@ async function talk(job) {
     if (hist.length > 40) hist = hist.slice(-40);
     if (!silent && !paused) say(reply);
     else if (job.kind === 'look') { $('#line').textContent = '…'; $('#detail').textContent = ''; } // 눌렀는데 할 말이 없으면 소리 없이 …만
-    setErr(tcOff ? tcNote : '');
+    setErr(tcOff ? tcNote : Date.now() - tcErrAt < 20000 ? tcErr : '');
   } finally { thinking--; status(); }
 }
 

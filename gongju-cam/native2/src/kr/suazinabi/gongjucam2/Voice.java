@@ -107,15 +107,16 @@ class Voice {
             Future<Object> next = net.submit(() -> fetch(key, voiceId, model, ch, 0, prev, semis, tempo, my));
             for (int i = 0; i < ch.length; i++) {
                 Object got;
-                try { got = next.get(30, TimeUnit.SECONDS); } catch (Exception e) { got = new int[]{0}; }
+                try { got = next.get(40, TimeUnit.SECONDS); } catch (Exception e) { got = new Fail(0, "시간 초과"); }
                 if (my != gen) return;
                 if (i + 1 < ch.length) {
                     final int k = i + 1;
                     next = net.submit(() -> fetch(key, voiceId, model, ch, k, prev, semis, tempo, my));
                 }
                 if (!(got instanceof File)) {
-                    int code = got instanceof int[] ? ((int[]) got)[0] : 0;
-                    a.js("onTcError", code, "");
+                    int code = got instanceof Fail ? ((Fail) got).code : 0;
+                    String why = got instanceof Fail ? ((Fail) got).why : "응답 없음";
+                    a.js("onTcError", code, why);
                     // 남은 말은 폰 목소리로
                     StringBuilder rest = new StringBuilder();
                     for (int j = i; j < ch.length; j++) rest.append(ch[j]).append(' ');
@@ -136,16 +137,28 @@ class Voice {
         }).start();
     }
 
-    /** 성공하면 소리 파일, 실패하면 int[]{http 코드} */
+    static class Fail { final int code; final String why; Fail(int c, String w) { code = c; why = w == null ? "" : w; } }
+
+    /** 성공하면 소리 파일, 실패하면 Fail. 거절당하면 감정 프롬프트 없이, 연결이 끊기면 그냥 한 번 더 */
     Object fetch(String key, String voiceId, String model, String[] ch, int i, String prev, double semis, double tempo, int my) {
-        if (my != gen) return new int[]{0};
+        Object r = fetch1(key, voiceId, model, ch, i, prev, semis, tempo, my, true);
+        if (r instanceof Fail && my == gen) {
+            Fail f = (Fail) r;
+            if (f.code == 400 || f.code == 422) r = fetch1(key, voiceId, model, ch, i, prev, semis, tempo, my, false);
+            else if (f.code == 0 || f.code >= 500) { try { Thread.sleep(600); } catch (Exception e) {} r = fetch1(key, voiceId, model, ch, i, prev, semis, tempo, my, true); }
+        }
+        return r;
+    }
+
+    Object fetch1(String key, String voiceId, String model, String[] ch, int i, String prev, double semis, double tempo, int my, boolean smart) {
+        if (my != gen) return new Fail(0, "취소");
         try {
             JSONObject b = new JSONObject();
             b.put("voice_id", voiceId);
             b.put("text", ch[i]);
             b.put("model", model == null || model.isEmpty() ? "ssfm-v30" : model);
             b.put("language", "kor");
-            if (model == null || !model.contains("v21")) {
+            if (smart && (model == null || !model.contains("v21"))) {
                 StringBuilder before = new StringBuilder(prev == null ? "" : prev);
                 for (int j = 0; j < i; j++) before.append(' ').append(ch[j]);
                 StringBuilder after = new StringBuilder();
@@ -173,15 +186,21 @@ class Voice {
             c.setRequestProperty("Content-Type", "application/json");
             try (OutputStream o = c.getOutputStream()) { o.write(b.toString().getBytes("UTF-8")); }
             int code = c.getResponseCode();
-            if (code != 200) return new int[]{code};
+            if (code != 200) {
+                String body = "";
+                try { InputStream es = c.getErrorStream(); if (es != null) body = MainActivity.readAll(es); } catch (Exception e) {}
+                if (body.length() > 160) body = body.substring(0, 160);
+                return new Fail(code, body);
+            }
             File f = File.createTempFile("tc", ".wav", a.getCacheDir());
             try (InputStream in = c.getInputStream(); FileOutputStream fo = new FileOutputStream(f)) {
                 byte[] buf = new byte[16384]; int n;
                 while ((n = in.read(buf)) > 0) fo.write(buf, 0, n);
             }
+            if (f.length() < 100) { f.delete(); return new Fail(code, "빈 소리 파일"); }
             return f;
         } catch (Exception e) {
-            return new int[]{0};
+            return new Fail(0, e.getClass().getSimpleName() + ": " + e.getMessage());
         }
     }
 
@@ -200,6 +219,7 @@ class Voice {
             m.start();
             while (!done.await(200, TimeUnit.MILLISECONDS)) { if (my != gen) return false; }
         } catch (Exception e) {
+            a.js("onTcError", -1, "재생 실패 " + e.getClass().getSimpleName());
             return my == gen;
         } finally {
             if (mp == m) { mp = null; try { m.release(); } catch (Exception e) {} }
