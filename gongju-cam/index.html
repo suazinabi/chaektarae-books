@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="gc-native" content="22">
-<meta name="gc-build" content="36">
+<meta name="gc-build" content="37">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <title>공주캠</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -271,7 +271,7 @@ let hist = [], notes = [], lastNote = '', unchanged = 0, away = 0, lastPro = 0, 
 let queue = [], busy = false, speaking = false, listening = false, thinking = 0, tokens = 0;
 let buf = '', bufT = null, startedAt = 0, sessN = 0;
 
-const WEB_VER = '1.38';
+const WEB_VER = '1.39';
 const TALK_SYS = `너는 '공주'다. 수아가 공부하는 책상을 폰 카메라로 위에서 지켜보면서 음성으로 대화한다. 네 말은 미오 목소리로 소리 내어 읽힌다.
 
 성격: 세상에서 자기가 제일 예쁘고 중요한, 오만하고 새침한 아기공주. 반말을 쓰고 '네가' 대신 '니가', '니'라고 한다. 자기는 '나' 또는 '공주'. 입은 못됐지만 실력은 확실하고 내용은 정확하다.
@@ -629,22 +629,107 @@ const TC_PITCH = 0, TC_TEMPO = 1, TC_PAUSE = 0.4;
 function speakTc(text, prev, key, voice, semis, tempo, pause, limit) {
   const t = ttsPolish(text);
   let ch = chunkSentences(t); if (limit) ch = ch.slice(0, limit);
+  if (tcJs) return speakTcJs(key || S.tcKey, voice || S.tcVoice, ch, prev || '', semis ?? TC_PITCH, tempo ?? TC_TEMPO, pause ?? TC_PAUSE);
   N.tcSpeak2(key || S.tcKey, (voice || S.tcVoice).id, (voice || S.tcVoice).model, JSON.stringify(ch), prev || '',
     semis ?? TC_PITCH, tempo ?? TC_TEMPO, pause ?? TC_PAUSE);
 }
 const semis = p => Math.max(-12, Math.min(12, Math.round(12 * Math.log2(+p || 1))));
+// 앱 쪽 연결로 미오를 못 받으면 화면(웹) 쪽 연결로 받아서 직접 튼다. 한 번 되면 기억해 둔다
+let tcJs = !!S.tcJs, jsGen = 0, jsAud = null, jsHeld = false;
+function hush() {
+  jsGen++;
+  const a = jsAud; jsAud = null;
+  if (a) { try { a.pause(); } catch (e) {} if (a.onended) a.onended(); }
+  if (N) N.stopSpeaking();
+}
+function jsRelease() {
+  if (!jsHeld) return;
+  jsHeld = false;
+  if (running && !paused && !typing && N && !S.quiet) N.startListening();
+}
+async function tcFetchJs(key, voice, ch, i, prev, semis, tempo, smart) {
+  const model = (voice && voice.model) || 'ssfm-v30';
+  const b = { voice_id: voice.id, text: ch[i], model, language: 'kor', output: { audio_pitch: Math.round(semis), audio_tempo: tempo > 0 ? tempo : 1, audio_format: 'wav' } };
+  if (smart && !model.includes('v21')) {
+    const bf = (prev + ' ' + ch.slice(0, i).join(' ')).trim().slice(-1900), af = ch.slice(i + 1).join(' ').trim().slice(0, 1900);
+    b.prompt = { emotion_type: 'smart' };
+    if (bf) b.prompt.previous_text = bf;
+    if (af) b.prompt.next_text = af;
+  }
+  const ac = new AbortController(), to = setTimeout(() => ac.abort(), 30000);
+  try {
+    const r = await fetch('https://api.typecast.ai/v1/text-to-speech', { method: 'POST', headers: { 'X-API-KEY': key, 'Content-Type': 'application/json' }, body: JSON.stringify(b), signal: ac.signal });
+    if (!r.ok) { let t = ''; try { t = (await r.text()).slice(0, 160); } catch (e) {} return { code: r.status, why: t }; }
+    const blob = await r.blob();
+    if (blob.size < 100) return { code: r.status, why: '빈 소리 파일' };
+    return { blob };
+  } catch (e) {
+    return { code: 0, why: e.name === 'AbortError' ? '시간 초과' : (e.message || e.name) };
+  } finally { clearTimeout(to); }
+}
+async function tcFetchJs2(key, voice, ch, i, prev, semis, tempo, my) {
+  let r = await tcFetchJs(key, voice, ch, i, prev, semis, tempo, true);
+  if (r.blob || my !== jsGen) return r;
+  if (r.code === 400 || r.code === 422) r = await tcFetchJs(key, voice, ch, i, prev, semis, tempo, false);
+  else if (r.code === 0 || r.code >= 500) { await new Promise(z => setTimeout(z, 600)); if (my === jsGen) r = await tcFetchJs(key, voice, ch, i, prev, semis, tempo, true); }
+  return r;
+}
+function playBlob(blob, my) {
+  return new Promise(res => {
+    const url = URL.createObjectURL(blob), a = new Audio(url);
+    let done = false;
+    const fin = ok => { if (done) return; done = true; URL.revokeObjectURL(url); if (jsAud === a) jsAud = null; res(ok); };
+    a.onended = () => fin(true);
+    a.onerror = () => fin(false);
+    jsAud = a;
+    if (my !== jsGen) return fin(false);
+    a.play().catch(() => fin(false));
+  });
+}
+async function speakTcJs(key, voice, ch, prev, semis, tempo, pause) {
+  if (!ch.length || !voice) { window.onSpeakDone(); return; }
+  const my = ++jsGen;
+  speaking = true; status();
+  if (N && !jsHeld) { jsHeld = true; N.stopListening(); } // 공주 목소리를 마이크가 주워 듣지 않게
+  let next = tcFetchJs2(key, voice, ch, 0, prev, semis, tempo, my);
+  for (let i = 0; i < ch.length; i++) {
+    const got = await next;
+    if (my !== jsGen) return;
+    if (i + 1 < ch.length) next = tcFetchJs2(key, voice, ch, i + 1, prev, semis, tempo, my);
+    const ok = got.blob ? await playBlob(got.blob, my) : false;
+    if (my !== jsGen) return;
+    if (!ok) {
+      const code = got.blob ? -1 : got.code, why = got.blob ? '재생 실패' : got.why;
+      window.onTcError(code, '(웹) ' + why);
+      const rest = ch.slice(i).join(' ');
+      if (N && N.ttsReady()) { jsRelease(); N.speak(rest); } // 남은 말은 폰 목소리로 (끝나면 앱이 onSpeakDone을 부른다)
+      else window.onSpeakDone();
+      return;
+    }
+    if (!S.tcJs) { S.tcJs = true; save(); }
+    if (i + 1 < ch.length && pause > 0) await new Promise(z => setTimeout(z, pause * 1000));
+    if (my !== jsGen) return;
+  }
+  window.onSpeakDone();
+}
 window.onTcError = (code, msg) => {
+  // 앱 쪽 연결이 끊겼으면 다음 말부터 웹 쪽으로. 웹 쪽도 끊겼으면 다시 앱 쪽으로 돌려 둔다
+  if (code === 0) {
+    const web = String(msg || '').startsWith('(웹)');
+    if (!web && !tcJs) tcJs = true;
+    else if (web) { tcJs = false; if (S.tcJs) { S.tcJs = false; save(); } }
+  }
   if (code === 402) { tcOff = true; tcNote = '타입캐스트 무료 글자를 다 썼어. 이번 달은 폰 목소리로 말할게.'; setErr(tcNote); }
   else if (code === 401) { tcOff = true; tcNote = '타입캐스트 키가 틀렸대. 설정에서 다시 넣어. 일단 폰 목소리로 말할게.'; setErr(tcNote); }
   else {
-    tcErr = '타입캐스트 목소리를 못 받아서(' + (code > 0 ? code : code < 0 ? '재생' : '연결') + ') 폰 목소리로 말했어.' + (msg ? ' ' + String(msg).slice(0, 120) : '');
+    tcErr = '타입캐스트 목소리를 못 받아서(' + (code > 0 ? code : code < 0 ? '재생' : '연결') + ') 폰 목소리로 말했어.' + (msg ? ' ' + String(msg).slice(0, 120) : '') + (code === 0 && tcJs ? ' 다음 말부턴 딴 길로 받아 볼게.' : '');
     tcErrAt = Date.now(); setErr(tcErr);
     if (running) logLine('앱', tcErr);
   }
 };
 let tcErr = '', tcErrAt = 0;
 window.onSpeakStart = () => { speaking = true; status(); };
-window.onSpeakDone = () => { speaking = false; status(); pump(); };
+window.onSpeakDone = () => { speaking = false; jsRelease(); status(); pump(); };
 window.onTts = ok => { if (!ok) setErr('한국어 음성이 없어. 설정 > 일반 > 텍스트 음성 변환에서 한국어를 받아.'); };
 window.onNativeError = m => setErr(m);
 window.onPerms = (cam, mic) => { if (cam && !scrMode()) camOn(); if (!mic) setErr('마이크 권한이 없으면 니 말을 못 들어.'); };
@@ -935,7 +1020,7 @@ async function start() {
 function togglePause() {
   paused = !paused;
   $('#pause').textContent = paused ? '다시 시작' : '잠깐 멈춤';
-  if (paused) { clearTimeout(watchT); if (N) { N.stopListening(); N.stopSpeaking(); } queue = []; }
+  if (paused) { clearTimeout(watchT); if (N) { N.stopListening(); hush(); } queue = []; }
   else { if (N && !S.quiet) N.startListening(); schedule(); lastPro = Date.now(); }
   status();
 }
@@ -944,7 +1029,7 @@ async function end() {
   stopTyping(true);
   $('#pause').textContent = '잠깐 멈춤';
   clearTimeout(watchT); clearInterval(tickT); clearTimeout(bufT); queue = [];
-  if (N) { N.stopListening(); N.stopSpeaking(); }
+  if (N) { N.stopListening(); hush(); }
   if (scrLive && N && N.screenStop) { scrLive = false; N.screenStop(); }
   $('#sum').textContent = '정리하는 중…';
   $('#sumSheet').classList.add('open');
