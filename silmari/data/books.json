@@ -1,4 +1,7 @@
 {
+ "cfg": {
+  "ai": "https://buksil-ai.suazinabi.workers.dev/talk"
+ },
  "users": [
   {
    "id": "kongddeok_",
