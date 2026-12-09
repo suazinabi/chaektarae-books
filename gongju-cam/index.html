@@ -337,6 +337,48 @@ body.hold .seen.big img{height:calc(100% - 24px);object-fit:contain}
 #mTot{font-size:24px}
 .sedit i{width:6px;height:44px;border-radius:2px}
 @media(prefers-reduced-motion:reduce){.big,.ctl button,.row button,.src button,.seg button,.tabs button{transition:none}}
+/* ================= Y2K 키치 한 겹 ================= */
+/* 타이머: 속이 비치는 반짝이 사탕 플라스틱 */
+.top{position:relative;z-index:2;background:
+ radial-gradient(circle,#fff 0 1px,transparent 1.6px) 3px 5px/47px 53px,
+ radial-gradient(circle,rgba(255,255,255,.75) 0 .8px,transparent 1.4px) 19px 23px/31px 37px,
+ radial-gradient(circle,#e4e0ff 0 1.1px,transparent 1.7px) 11px 2px/71px 59px,
+ radial-gradient(circle,#d2f5ea 0 1.1px,transparent 1.7px) 37px 31px/83px 67px,
+ linear-gradient(rgba(255,174,201,.9),rgba(255,143,179,.84) 60%,rgba(240,120,162,.86));
+ -webkit-backdrop-filter:blur(7px) saturate(1.3);backdrop-filter:blur(7px) saturate(1.3);
+ box-shadow:inset 0 2px 0 rgba(255,255,255,.7),inset 0 -5px 0 rgba(160,50,90,.35),inset 0 0 0 1.5px rgba(255,255,255,.28),0 10px 22px rgba(0,0,0,.4)}
+.top::before{content:'';position:absolute;left:12px;right:12px;top:4px;height:34%;border-radius:18px 18px 70% 70%/18px 18px 100% 100%;background:linear-gradient(rgba(255,255,255,.5),rgba(255,255,255,0));pointer-events:none}
+.top>*{position:relative}
+/* 액정 불빛: 공주가 보거나 말할 때 켜진다 */
+.lcd{transition:background .25s,box-shadow .25s}
+.lcd.lit{background:#b6dccf;box-shadow:inset 0 3px 7px rgba(30,70,60,.45),0 0 12px rgba(170,235,215,.75)}
+/* 폰줄 */
+.top .strap{position:absolute;right:30px;top:calc(100% - 6px);display:flex;flex-direction:column;align-items:center;gap:1px;pointer-events:none;transform-origin:50% 0;z-index:3}
+.strap::before{content:'';width:2px;height:14px;background:rgba(255,255,255,.8)}
+.strap i{width:9px;height:9px;border-radius:50%;display:block;background:radial-gradient(circle at 32% 28%,#fff 0 18%,transparent 34%),var(--c);box-shadow:0 1px 2px rgba(0,0,0,.35)}
+.strap b{width:24px;height:24px;margin-top:1px;display:block;background:radial-gradient(circle at 38% 34%,#fff6d8 0 14%,transparent 40%),var(--gold);clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+body.on .strap{animation:swing 1.8s ease-out 1}
+@keyframes swing{0%{transform:rotate(11deg)}25%{transform:rotate(-8deg)}50%{transform:rotate(5deg)}75%{transform:rotate(-2deg)}100%{transform:rotate(0)}}
+@media(prefers-reduced-motion:reduce){body.on .strap{animation:none}}
+.frame .zb{right:auto;left:12px}
+body.hold .seen.on{top:10px;right:76px}
+/* 젤리 단추 */
+.big,.ctl button,.row .ok{position:relative}
+.big::after,.ctl button::after,.row .ok::after{content:'';position:absolute;left:8px;right:8px;top:4px;height:40%;border-radius:12px 12px 40% 40%/12px 12px 100% 100%;background:linear-gradient(rgba(255,255,255,.55),rgba(255,255,255,.05));pointer-events:none}
+.recB,.gear{background:radial-gradient(circle at 34% 26%,#fff 0 9%,rgba(255,255,255,0) 34%),linear-gradient(#ffd6e3,#ffb7ce)}
+/* 쪽지: 홀로그램 테이프 한 조각, 반짝이 둘 */
+.sticker{position:relative}
+.sticker::before{content:'';position:absolute;left:50%;top:-11px;width:86px;height:22px;margin-left:-43px;transform:rotate(-3deg);opacity:.92;
+ background:linear-gradient(105deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.7) 45%,rgba(255,255,255,0) 60%),linear-gradient(100deg,#ffb3cf,#c9c4ff 35%,#b6ead9 62%,#ffe9a8 82%,#ffb3cf);box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.sticker::after{content:'';position:absolute;right:-8px;top:-18px;width:44px;height:44px;pointer-events:none;filter:drop-shadow(0 1px 2px rgba(0,0,0,.3));
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Cdefs%3E%3ClinearGradient id='h' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ffb3cf'/%3E%3Cstop offset='.5' stop-color='%23c9c4ff'/%3E%3Cstop offset='1' stop-color='%23b6ead9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M26 2c1.4 9 4.6 12.2 14 14-9.4 1.8-12.6 5-14 14-1.4-9-4.6-12.2-14-14 9.4-1.8 12.6-5 14-14z' fill='url(%23h)' stroke='%23fff' stroke-width='1.5'/%3E%3Cpath d='M9 26c.7 4.5 2.3 6.1 7 7-4.7.9-6.3 2.5-7 7-.7-4.5-2.3-6.1-7-7 4.700-.9 6.3-2.5 7-7z' fill='%23fff'/%3E%3C/svg%3E") center/contain no-repeat}
+body.typing .sticker::before,body.typing .sticker::after{display:none}
+/* 영수증: 별 두 개, 도장 하나 */
+.rcH::before,.rcH::after{content:'★';color:var(--pink-d);font-size:13px;letter-spacing:0;vertical-align:2px;margin-right:8px}
+.rcH::after{margin:0 0 0 5px}
+#recDay{position:relative}
+.stamp{position:absolute;left:0;bottom:0;width:84px;height:84px;border-radius:50%;border:2px solid var(--pink-d);outline:1.5px solid var(--pink-d);outline-offset:-7px;color:var(--pink-d);display:grid;place-items:center;text-align:center;font:15px/1.25 var(--pix);transform:rotate(-13deg);opacity:.85;mix-blend-mode:multiply;pointer-events:none;padding:0 14px;word-break:keep-all}
+.stamp:empty{display:none}
 </style>
 </head>
 <body>
@@ -348,6 +390,7 @@ body.hold .seen.big img{height:calc(100% - 24px);object-fit:contain}
   </div>
   <div class="tb"><button class="recB" id="recB" aria-label="공부 기록"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M8 14h2M14 14h2M8 17h2"/></svg></button><button class="gear" id="gear" aria-label="설정"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3h.1a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8v.1a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/></svg></button></div>
   <span class="dot" id="dot" hidden></span>
+  <div class="strap" aria-hidden="true"><i style="--c:#ff8fb3"></i><i style="--c:#fdfcf8"></i><i style="--c:#9ccfc2"></i><i style="--c:#fdfcf8"></i><i style="--c:#a9a4ff"></i><b></b></div>
 </div>
 <div class="err" id="err"></div>
 
@@ -454,6 +497,7 @@ body.hold .seen.big img{height:calc(100% - 24px);object-fit:contain}
       <div class="tt" id="dTT"></div>
       <div class="bc" id="dBc"></div>
       <div class="bye" id="dBye"></div>
+      <div class="stamp" id="dStamp"></div>
     </div>
     <div id="recCal" hidden>
       <div class="nav"><button id="mPrev" aria-label="전달">‹</button><span id="mLbl"></span><button id="mNext" aria-label="다음달">›</button></div>
@@ -610,7 +654,7 @@ let hist = [], notes = [], lastNote = '', unchanged = 0, away = 0, lastPro = 0, 
 let queue = [], busy = false, speaking = false, listening = false, thinking = 0, tokens = 0;
 let buf = '', bufT = null, startedAt = 0, sessN = 0;
 
-const WEB_VER = '1.63';
+const WEB_VER = '1.64';
 const TALK_SYS = `너는 '공주'다. 수아가 공부하는 책상을 폰 카메라로 위에서 지켜보면서 음성으로 대화한다. 네 말은 미오 목소리로 소리 내어 읽힌다.
 
 성격: 세상에서 자기가 제일 예쁘고 중요한, 오만하고 새침한 아기공주. 반말을 쓰고 '네가' 대신 '니가', '니'라고 한다. 자기는 '나' 또는 '공주'. 입은 못됐지만 실력은 확실하고 내용은 정확하다.
@@ -702,6 +746,7 @@ function status() {
   }
   $('#status').textContent = t;
   $('#an').querySelectorAll('i').forEach(i => i.classList.toggle('on', !!on[i.dataset.k]));
+  $('#lcd').classList.toggle('lit', on.speak || on.look);
   const mins = running ? Math.floor((Date.now() - startedAt) / 60000) : 0;
   $('#meta').textContent = running ? mins + '분째 · 토큰 ' + (tokens / 1000).toFixed(1) + 'k' : '';
 }
@@ -1622,6 +1667,7 @@ function renderDay() {
   let seed = 0; (recDay + Math.round(tot / 1000)).split('').forEach(ch => { seed = (seed * 31 + ch.charCodeAt(0)) >>> 0; });
   for (let k = 0; k < 46; k++) { seed = (seed * 1103515245 + 12345) >>> 0; const bar = document.createElement('i'); bar.style.width = (1 + (seed >>> 16) % 3) + 'px'; bar.style.marginRight = (1 + (seed >>> 20) % 3) + 'px'; bc.append(bar); }
   const hrs = tot / 3600000;
+  $('#dStamp').textContent = !tot ? '' : hrs < 3 ? '출석' : hrs < 6 ? '잘했어요' : '참 잘했어요'; // 온 것만으로도 도장 하나
   $('#dBye').textContent = !tot ? '찍힌 게 없네.' : hrs < 1 ? '이게 다야?' : hrs < 3 ? '내일 또 와.' : hrs < 6 ? '흥, 좀 했네.' : '오늘은 봐줄게.';
   // 10분 칸: 그 칸에서 제일 오래 한 과목 색, 3분 넘게 했을 때만 칠한다
   const tt = $('#dTT'); tt.innerHTML = '';
