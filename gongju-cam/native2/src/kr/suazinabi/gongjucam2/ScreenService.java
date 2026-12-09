@@ -93,8 +93,8 @@ public class ScreenService extends Service {
             int sw, sh, dpi = getResources().getDisplayMetrics().densityDpi;
             if (Build.VERSION.SDK_INT >= 30) { Rect r = wm.getMaximumWindowMetrics().getBounds(); sw = r.width(); sh = r.height(); }
             else { DisplayMetrics dm = new DisplayMetrics(); wm.getDefaultDisplay().getRealMetrics(dm); sw = dm.widthPixels; sh = dm.heightPixels; }
-            // 글씨가 읽히는 크기는 남기고, 긴 쪽 1600px까지만
-            float sc = Math.min(1f, 1600f / Math.max(sw, sh));
+            // 화면 그대로(줄이면 글씨가 뭉개진다). 아주 큰 화면만 긴 쪽 2800px까지
+            float sc = Math.min(1f, 2800f / Math.max(sw, sh));
             w = Math.max(2, Math.round(sw * sc) & ~1); h = Math.max(2, Math.round(sh * sc) & ~1);
             ir = ImageReader.newInstance(w, h, PixelFormat.RGBA_8888, 3);
             ir.setOnImageAvailableListener(r -> {
@@ -133,7 +133,7 @@ public class ScreenService extends Service {
         float sc = Math.min(1f, (float) maxSide / Math.max(w, h));
         if (sc < 1f) bmp = Bitmap.createScaledBitmap(bmp, Math.round(w * sc), Math.round(h * sc), true);
         ByteArrayOutputStream o = new ByteArrayOutputStream();
-        bmp.compress(Bitmap.CompressFormat.JPEG, q <= 0 || q > 100 ? 82 : q, o);
+        bmp.compress(Bitmap.CompressFormat.JPEG, q <= 0 || q > 100 ? 90 : q, o);
         return Base64.encodeToString(o.toByteArray(), Base64.NO_WRAP);
     }
 
