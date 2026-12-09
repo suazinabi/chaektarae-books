@@ -352,7 +352,7 @@ let hist = [], notes = [], lastNote = '', unchanged = 0, away = 0, lastPro = 0, 
 let queue = [], busy = false, speaking = false, listening = false, thinking = 0, tokens = 0;
 let buf = '', bufT = null, startedAt = 0, sessN = 0;
 
-const WEB_VER = '1.45';
+const WEB_VER = '1.46';
 const TALK_SYS = `너는 '공주'다. 수아가 공부하는 책상을 폰 카메라로 위에서 지켜보면서 음성으로 대화한다. 네 말은 미오 목소리로 소리 내어 읽힌다.
 
 성격: 세상에서 자기가 제일 예쁘고 중요한, 오만하고 새침한 아기공주. 반말을 쓰고 '네가' 대신 '니가', '니'라고 한다. 자기는 '나' 또는 '공주'. 입은 못됐지만 실력은 확실하고 내용은 정확하다.
@@ -452,7 +452,7 @@ function status() {
 async function camOn() {
   if (stream) return true;
   try {
-    stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' }, width: { ideal: 2560 }, height: { ideal: 1920 } }, audio: false });
+    stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' }, width: { ideal: 1920 }, height: { ideal: 1440 } }, audio: false });
     $('#cam').srcObject = stream;
     try { stream.getVideoTracks()[0].applyConstraints({ advanced: [{ focusMode: 'continuous' }] }).catch(() => {}); } catch (e) {}
     $('#camEmpty').style.display = 'none';
@@ -517,10 +517,39 @@ async function tapFocus(box, e) {
   return focusAt(p);
 }
 
+/* ---------- 카메라 멈춤 살리기 ---------- */
+let camLastT = -1, camStuck = 0, camFixing = false;
+async function camRestart() {
+  if (camFixing) return; camFixing = true;
+  try { if (stream) stream.getTracks().forEach(t => t.stop()); } catch (e) {}
+  stream = null; hwSent = 0;
+  await camOn(); try { await $('#cam').play(); } catch (e) {}
+  camFixing = false; camStuck = 0; camLastT = -1;
+}
+setInterval(() => {
+  if (!stream || scrMode() || document.visibilityState !== 'visible' || camFixing) { camStuck = 0; return; }
+  const v = $('#cam'), tr = stream.getVideoTracks()[0];
+  if (!tr || tr.readyState === 'ended' || tr.muted && camStuck >= 1) { camRestart(); return; }
+  if (v.currentTime === camLastT) { if (++camStuck >= 2) camRestart(); } else camStuck = 0;
+  camLastT = v.currentTime;
+}, 1500);
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible' && stream && !scrMode()) { const tr = stream.getVideoTracks()[0]; if (!tr || tr.readyState === 'ended') camRestart(); else $('#cam').play().catch(() => {}); }
+});
+
 /* ---------- 확대 ---------- */
 // 폰 카메라가 확대를 받아 주면 카메라로(화질 그대로), 안 받아 주거나 한계를 넘으면 나머지는 가운데를 잘라서 키운다
 const ZMAX = 4, ZSTEPS = [1, 1.5, 2, 3];
-let digi = 1, hwBad = false, pinchAt = 0, zSaveT = 0;
+let digi = 1, hwBad = false, pinchAt = 0, zSaveT = 0, hwWant = 0, hwSent = 0, hwT = 0;
+// 카메라 확대는 한 번에 하나씩, 0.15초 간격으로만 보낸다(손가락 움직일 때마다 보내면 카메라가 멈춘다)
+function hwApply() {
+  hwT = 0;
+  const tr = stream && stream.getVideoTracks()[0];
+  if (!tr || hwWant === hwSent) return;
+  const v = hwWant;
+  tr.applyConstraints({ advanced: [{ zoom: v }] }).then(() => { hwSent = v; if (hwWant !== hwSent && !hwT) hwT = setTimeout(hwApply, 150); },
+    () => { hwBad = true; setZoom(S.zoom || 1, true); });
+}
 function zoomCaps() {
   if (hwBad) return null;
   const tr = stream && stream.getVideoTracks()[0];
@@ -534,7 +563,7 @@ function setZoom(z, quiet) {
   if (h) {
     const hz = Math.max(h.min, Math.min(h.max, z));
     digi = z / Math.max(1, hz);
-    h.tr.applyConstraints({ advanced: [{ zoom: hz }] }).catch(() => { hwBad = true; setZoom(z, true); });
+    hwWant = hz; if (!hwT) hwT = setTimeout(hwApply, 150);
   } else digi = z;
   $('#cam').style.transform = digi > 1.001 ? 'scale(' + digi.toFixed(3) + ')' : '';
   S.zoom = z;
