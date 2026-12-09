@@ -8,15 +8,17 @@
 <title>공주캠</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri/dist/galmuri.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.js" onload="window.__katexReady&&__katexReady()"></script>
 <style>
-/* VOICE  도도한 밤의 공부방, 말은 적고 크게
-   IDEA   책상 위를 내려다보는 공주의 눈 — 왕관 달린 작은 창
-   PICTURE 카메라 화면이 곧 그림, 세션 중엔 공주 대사가 주인공
-   COLOUR 밤 자두색 바탕, 분홍 한 점, 듣는 중은 차분한 민트, 생각 중은 금빛
-   TYPE   Jua(대사) + Gowun Dodum(나머지) */
-:root{--bg:#1d1622;--card:#2a2030;--line:#3a2d42;--ink:#f6eef2;--mute:#b6a5b2;--pink:#ff8fb3;--mint:#9ccfc2;--gold:#e8c27a;--red:#ff8a8a}
+/* VOICE  독서실 책상 위 물건들. 말은 적고 크게
+   IDEA   분홍 액정 타이머 하나, 거기 붙인 라벨 테이프, 공주가 붙이고 가는 쪽지, 하루 끝에 뽑히는 순공 영수증
+   PICTURE 카메라 화면이 곧 책상, 그 위에 물건이 놓인다
+   COLOUR 분홍 플라스틱, 회녹색 액정, 종이 흰색. 밤 자두색은 책상 밖 어둠
+   TYPE   Jua(대사·자판) + Gowun Dodum(본문) + 갈무리(액정 글씨·라벨·영수증) + DSEG7(액정 숫자) */
+@font-face{font-family:D7;src:url(https://cdn.jsdelivr.net/npm/dseg@0.46.0/fonts/DSEG7-Classic/DSEG7Classic-Italic.woff2) format('woff2');font-display:swap}
+:root{--paper:#fdfcf8;--pink-d:#c95c85;--plum:#2a1220;--key:#eceae6;--key-d:#a8a49d;--lcd:#c5cdb9;--lcdink:#1d2620;--pix:Galmuri11,'Gowun Dodum',sans-serif;--bg:#1d1622;--card:#2a2030;--line:#3a2d42;--ink:#f6eef2;--mute:#b6a5b2;--pink:#ff8fb3;--mint:#9ccfc2;--gold:#e8c27a;--red:#ff8a8a}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Gowun Dodum",system-ui,sans-serif;overflow:hidden;display:flex;flex-direction:column}
@@ -125,27 +127,22 @@ body.scrmode .zb{display:none!important}
 .sec{margin-top:6px;padding-top:16px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:12px}
 .thumb{transition:box-shadow .25s}
 .thumb.snap{box-shadow:0 0 0 3px var(--pink)}
-/* 공책 모드: 카메라가 화면 전체에 크게 깔리고, 공주 대사는 아래쪽에 자막처럼 뜬다 */
-body.camfull .sess{position:relative}
-body.camfull .sess::before{content:'';position:absolute;left:0;right:0;bottom:0;height:62%;z-index:1;pointer-events:none;background:linear-gradient(transparent,rgba(13,10,16,.72) 38%,rgba(13,10,16,.9))}
-body.camfull .thumb{position:absolute;inset:0;width:auto;height:auto;z-index:0;border:0;border-radius:0;pointer-events:none}
+/* 공책 모드: 카메라가 화면 전체(타이머 뒤까지)에 깔리고, 그 위에 물건들이 놓인다 */
+body.camfull .thumb{position:fixed;inset:0;width:auto;height:auto;z-index:0;border:0;border-radius:0;pointer-events:none;transform:none;box-shadow:none;padding:0;background:#140f18}
 body.camfull .thumb.snap{box-shadow:none;filter:brightness(1.6)}
 body.camfull .thumb .zb,body.camfull .thumb .tip{display:none!important}
+body.camfull .top,body.camfull .err{position:relative;z-index:2}
+body.camfull .err{background:rgba(20,15,24,.82);padding:6px 10px;border-radius:8px}
+body.camfull .sess{position:relative}
 body.camfull .say,body.camfull .ctl{position:relative;z-index:2}
 body.camfull .say{justify-content:flex-end}
-body.camfull .line{text-shadow:0 2px 12px rgba(10,7,12,.9)}
-body.camfull .heard,body.camfull .detail{background:rgba(20,15,24,.72)}
-/* 말할 때만: 듣는 동안 '보는 중' 표시, 보낸 다음엔 공주가 실제로 본 그 장면을 구석에 띄운다 */
+body.camfull .meta{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.8)}
+/* 말할 때만: 공주가 실제로 본 그 장면을 즉석 사진처럼 구석에 붙인다 */
 .seen,.eye{display:none}
-body.hold .eye{white-space:nowrap;flex:none;display:flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;background:rgba(20,15,24,.78);color:var(--mute);font-size:14px}
-body.hold .eye i{width:9px;height:9px;border-radius:50%;background:var(--mute);display:block}
-body.hold.hearing .eye{color:var(--ink)}
-body.hold.hearing .eye i{background:#ff5d8a;animation:eyeP 1s infinite}
-@keyframes eyeP{50%{opacity:.25}}
-body.hold .seen.on{display:block;position:absolute;top:56px;right:18px;z-index:3;width:112px;border-radius:12px;overflow:hidden;border:2px solid var(--pink);background:#140f18}
-body.hold .seen img{display:block;width:100%;height:84px;object-fit:cover}
-body.hold .seen span{display:block;font-size:12px;text-align:center;padding:3px 0;color:var(--ink);background:rgba(20,15,24,.85)}
-body.hold .seen.big{position:fixed;inset:12px;width:auto;z-index:6;box-shadow:0 0 0 100vmax rgba(10,7,12,.8)}
+body.hold .seen.on{display:block;position:absolute;top:8px;right:16px;z-index:3;width:108px;padding:5px 5px 0;background:var(--paper);transform:rotate(3deg);box-shadow:0 6px 14px rgba(0,0,0,.45)}
+body.hold .seen img{display:block;width:100%;height:76px;object-fit:cover;background:#140f18}
+body.hold .seen span{display:block;font:11px/22px var(--pix);text-align:center;color:#55505a}
+body.hold .seen.big{position:fixed;inset:12px;width:auto;z-index:6;transform:none;box-shadow:0 0 0 100vmax rgba(10,7,12,.8)}
 body.hold .seen.big img{height:calc(100% - 24px);object-fit:contain}
 /* 누른 데 초점 맞출 때 잠깐 뜨는 동그라미 */
 .ring{position:absolute;width:64px;height:64px;margin:-32px 0 0 -32px;border:2px solid var(--mint);border-radius:50%;pointer-events:none;opacity:0;transform:scale(1.5);transition:transform .25s ease-out,opacity .25s;z-index:3}
@@ -224,14 +221,133 @@ body.hold .seen.big img{height:calc(100% - 24px);object-fit:contain}
 .sedit i{width:14px;height:14px;border-radius:50%;flex:none}
 .sedit input{flex:1}
 .sedit button{flex:none;width:44px;height:44px;border-radius:12px;background:var(--bg);border:1px solid var(--line);color:var(--mute)}
+
+/* ================= 물건들 ================= */
+/* 분홍 액정 타이머: 맨 위에 항상 놓여 있다 */
+.top{display:grid;grid-template-columns:1fr 40px;gap:6px 10px;align-items:end;width:calc(100% - 28px);max-width:520px;margin:12px auto 0;padding:10px 14px 14px;border-radius:24px 24px 18px 18px;
+ background:linear-gradient(#ffa9c4,#ff8fb3 60%,#f27ea4);box-shadow:inset 0 2px 0 rgba(255,255,255,.55),inset 0 -5px 0 rgba(160,50,90,.35),0 10px 22px rgba(0,0,0,.4)}
+.brand{grid-column:1;font-size:15px;gap:6px;color:#a83d68;text-shadow:0 1px 0 rgba(255,255,255,.45);line-height:1}
+.brand svg{width:18px;height:14px}
+.brand svg *{fill:currentColor}
+.lcd{grid-column:1;height:64px;border-radius:10px;background:var(--lcd);box-shadow:inset 0 3px 7px rgba(40,50,30,.55),0 1px 0 rgba(255,255,255,.5);color:var(--lcdink);display:flex;justify-content:space-between;gap:8px;padding:6px 12px 6px 11px;overflow:hidden}
+.an{display:flex;flex-direction:column;justify-content:space-between;font:11px/13px var(--pix);white-space:nowrap}
+.an i{font-style:normal;opacity:.16}
+.an i.on{opacity:1}
+.rd{display:flex;flex-direction:column;align-items:flex-end;justify-content:space-between;min-width:0}
+#status{font:11px/13px var(--pix);white-space:nowrap}
+.dg{position:relative;font:400 34px/1 D7,var(--pix);white-space:nowrap;height:34px}
+.dg em{font-style:normal;opacity:.09}
+.dg b{position:absolute;right:0;top:0;font-weight:400}
+.lcd.off .dg b{opacity:.42}
+.tb{grid-column:2;grid-row:1/3;display:flex;flex-direction:column;gap:6px}
+.recB,.gear{width:40px;height:40px;border-radius:50%;color:#8a2f55;background:linear-gradient(#ffd6e3,#ffb7ce);box-shadow:inset 0 2px 0 rgba(255,255,255,.7),0 3px 0 var(--pink-d)}
+.recB:active,.gear:active{transform:translateY(2px);box-shadow:inset 0 2px 0 rgba(255,255,255,.7),0 1px 0 var(--pink-d)}
+.recB svg,.gear svg{width:20px;height:20px}
+.err{margin:8px 18px 0}
+/* 자판 같은 단추 */
+.big,.ctl button,.row button,.src button,.seg button,.tabs button,.vrow button,.picked button,.tcrow button,.nav button,.sedit button{transition:transform .06s}
+.big{height:64px;border-radius:18px;font-size:24px;background:var(--pink);color:var(--plum);box-shadow:inset 0 2px 0 #ffc4d7,0 6px 0 var(--pink-d),0 12px 16px rgba(0,0,0,.35);margin-bottom:6px}
+.big:active{transform:translateY(4px);box-shadow:inset 0 2px 0 #ffc4d7,0 2px 0 var(--pink-d)}
+.ctl{gap:12px}
+.ctl button{height:58px;border-radius:16px;font:400 20px Jua,sans-serif;color:var(--plum);background:var(--key);box-shadow:inset 0 2px 0 #fff,0 6px 0 var(--key-d),0 12px 16px rgba(0,0,0,.35);margin-bottom:6px}
+.ctl .end{background:var(--pink);border:0;color:var(--plum);box-shadow:inset 0 2px 0 #ffc4d7,0 6px 0 var(--pink-d),0 12px 16px rgba(0,0,0,.35)}
+.ctl button:active{transform:translateY(4px);box-shadow:inset 0 2px 0 #fff,0 2px 0 var(--key-d)}
+.ctl .end:active{box-shadow:inset 0 2px 0 #ffc4d7,0 2px 0 var(--pink-d)}
+.meta{font:11px var(--pix);opacity:.8}
+.src button{height:44px;border:0;color:var(--plum);background:var(--key);box-shadow:inset 0 2px 0 #fff,0 4px 0 var(--key-d);margin-bottom:4px}
+.src button.sel{background:var(--pink);box-shadow:inset 0 2px 0 #ffc4d7,0 1px 0 var(--pink-d);transform:translateY(3px);color:var(--plum)}
+/* 시작 전 카메라: 인화지 테두리 */
+.frame{border:6px solid var(--paper);border-radius:8px;box-shadow:0 10px 22px rgba(0,0,0,.4)}
+.zb{border:0;border-radius:6px;background:rgba(20,15,24,.78)}
+/* 라벨 테이프: 과목 */
+.subj{gap:10px;padding:6px 2px 8px}
+.subj button,.clock{flex:none;height:32px;padding:0 9px 0 12px;border:0;border-radius:2px;background:#1b1b1d;color:#f5f5f0;font:17px/32px var(--pix);letter-spacing:4px;white-space:nowrap;display:flex;align-items:center;gap:8px;box-shadow:0 3px 6px rgba(0,0,0,.4);text-shadow:0 1px 0 rgba(255,255,255,.2),0 -1px 0 rgba(0,0,0,.5)}
+.subj button i,.clock i{width:5px;height:32px;margin-left:-12px;border-radius:2px 0 0 2px;display:block}
+.subj button{opacity:.5}
+.subj button:nth-child(odd){transform:rotate(-2deg)}
+.subj button:nth-child(even){transform:rotate(1.5deg)}
+.subj button.sel{opacity:1}
+.stage .subj button{opacity:.62;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),0 3px 6px rgba(0,0,0,.4)}
+.stage .subj button.sel{opacity:1;box-shadow:inset 0 0 0 1px rgba(255,255,255,.4),0 3px 6px rgba(0,0,0,.4)}
+.stage .subj .add{box-shadow:none}
+.subj .add{background:transparent;border:1.5px dashed var(--mute);color:var(--mute);box-shadow:none;text-shadow:none;letter-spacing:1px;font-size:14px}
+.stop{margin-top:-14px;min-height:32px;padding-left:10px}
+.clock{transform:rotate(-3deg)}
+/* 공주 쪽지 */
+.sticker{background:var(--paper);color:var(--plum);border-radius:6px;padding:14px 18px 12px;transform:rotate(-1deg);box-shadow:0 10px 22px rgba(0,0,0,.4);display:flex;flex-direction:column;gap:8px}
+.who{font:13px var(--pix);color:#e0558a;letter-spacing:0}
+.line{font-size:clamp(24px,7.4vw,32px);color:var(--plum)}
+.detail{background:#f3f0e8;color:var(--plum);border-radius:4px}
+.heard{border:0;border-top:1.5px dashed #cfc9bf;border-radius:0;padding:10px 30px 0 0;min-height:36px;color:#8f8790}
+.heard b{color:#3f9c8a}
+.heard::after{right:2px;top:auto;bottom:4px;margin:0}
+.typeF{background:#fff;border:1.5px solid var(--plum);border-radius:8px}
+.typeF input{color:var(--plum)}
+.typeF input::placeholder{color:#8f8790}
+/* 작은 화면(폰 화면 보기 모드): 즉석 사진 */
+.thumb{border:4px solid var(--paper);border-radius:3px;transform:rotate(-2deg);box-shadow:0 6px 14px rgba(0,0,0,.4)}
+.thumb.zoom{transform:none;border:0}
+/* 종이: 설정·영수증 */
+.panel{background:var(--paper);color:#26222a;border-radius:0;padding:32px 20px 26px;
+ -webkit-mask:conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) top/16px 51% repeat-x,linear-gradient(#000 0 0) bottom/100% calc(100% - 8px) no-repeat;
+ mask:conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) top/16px 51% repeat-x,linear-gradient(#000 0 0) bottom/100% calc(100% - 8px) no-repeat}
+.panel h2{font:400 20px Galmuri14,var(--pix);letter-spacing:3px;text-align:center}
+.panel label{color:#5d5763}
+.panel input,.panel select,.vrow input{background:#fff;color:#26222a;border:1.5px solid #cfc9bf;border-radius:8px}
+.small{color:#7a7480}
+.link{color:#7a7480}
+.sec{border-top:1.5px dashed #26222a}
+.seg button,.tabs button,.row button,.vrow button,.nav button,.sedit button,.tcrow button{border:0;border-radius:10px;color:var(--plum);background:var(--key);box-shadow:inset 0 2px 0 #fff,0 4px 0 var(--key-d);margin-bottom:4px}
+.seg button.sel,.tabs button.sel{background:var(--pink);color:var(--plum);box-shadow:inset 0 2px 0 #ffc4d7,0 1px 0 var(--pink-d);transform:translateY(3px)}
+.row .ok,.picked button{background:var(--pink);color:var(--plum);box-shadow:inset 0 2px 0 #ffc4d7,0 4px 0 var(--pink-d);margin-bottom:4px}
+.row button:active,.vrow button:active,.nav button:active,.picked button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--key-d)}
+.picked,.tcrow{background:#fff;border:1.5px solid #cfc9bf;border-radius:8px}
+.picked{border-color:var(--pink-d)}
+.tcrow.sel{border-color:var(--pink-d)}
+.tcrow .nm b{color:#26222a}
+.tcrow .nm span,.picked .pk span{color:#7a7480}
+.tcrow .ic{color:#9a94a0}
+.tcrow .ic.on{color:var(--pink-d)}
+.sum{font-size:16px}
+/* 순공 영수증 */
+.rcH{text-align:center;font:400 20px Galmuri14,var(--pix);letter-spacing:3px}
+.hr{border-top:1.5px dashed #26222a;margin:10px 0}
+.dayH{font-family:var(--pix)}
+.dayH span{color:#7a7480}
+.dayH b{font:400 30px Galmuri14,var(--pix);color:#26222a}
+.nav{justify-content:center;width:100%;gap:14px}
+.nav span{font:15px var(--pix);color:#26222a;min-width:150px;text-align:center}
+.nav button{width:36px;height:34px;font-size:16px}
+.nav button:disabled{opacity:.3}
+.sbars{gap:3px;font:15px/1.5 var(--pix)}
+.ln{display:flex;align-items:center;gap:8px}
+.ln i{width:11px;height:11px;display:block;flex:none}
+.ln u{flex:1;height:10px;border-bottom:1.5px dotted #a9a39b;text-decoration:none}
+.tt{font:11px var(--pix);color:#7a7480;grid-template-columns:24px repeat(6,1fr)}
+.tt span{text-align:left;padding:0;line-height:15px}
+.tt i{height:15px;border-radius:0;background:#eeece6}
+.bc{height:38px;margin:16px 24px 4px;display:flex;align-items:stretch;justify-content:center}
+.bc i{display:block;background:#26222a}
+.bye{text-align:center;font:13px var(--pix);color:#26222a}
+.cal{font-family:var(--pix);gap:4px}
+.cal .w{color:#7a7480}
+.cal button{border-radius:3px;background:#f1efe9;color:#26222a;box-shadow:none;margin:0}
+.cal button.today{border:1.5px solid #26222a}
+.cal button.pick{outline:2px solid var(--pink-d)}
+#mTot{font-size:24px}
+.sedit i{width:6px;height:44px;border-radius:2px}
+@media(prefers-reduced-motion:reduce){.big,.ctl button,.row button,.src button,.seg button,.tabs button{transition:none}}
 </style>
 </head>
 <body>
 <div class="top">
   <div class="brand"><svg viewBox="0 0 26 20" aria-hidden="true"><path d="M2 16 3.5 4 9 10l4-8 4 8 5.5-6L24 16z" fill="#ff8fb3"/><rect x="2.5" y="17" width="21" height="3" rx="1" fill="#ffc2d4"/></svg>공주캠</div>
-  <div class="pill"><span class="dot" id="dot"></span><span id="status">준비</span></div>
-  <button class="recB" id="recB" aria-label="공부 기록"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M8 14h2M14 14h2M8 17h2"/></svg></button>
-  <button class="gear" id="gear" aria-label="설정"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3h.1a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8v.1a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/></svg></button>
+  <div class="lcd" id="lcd">
+    <div class="an" id="an"><i data-k="listen">듣는 중</i><i data-k="look">보는 중</i><i data-k="think">생각 중</i><i data-k="speak">말하는 중</i></div>
+    <div class="rd"><span id="status">준비</span><div class="dg"><em id="clkG">8:88:88</em><b id="clkT">0:00:00</b></div></div>
+  </div>
+  <div class="tb"><button class="recB" id="recB" aria-label="공부 기록"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M8 14h2M14 14h2M8 17h2"/></svg></button><button class="gear" id="gear" aria-label="설정"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3h.1a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8v.1a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/></svg></button></div>
+  <span class="dot" id="dot" hidden></span>
 </div>
 <div class="err" id="err"></div>
 
@@ -249,9 +365,9 @@ body.hold .seen.big img{height:calc(100% - 24px);object-fit:contain}
 </section>
 
 <section class="sess">
-  <div class="stop"><button class="clock" id="clock" type="button" aria-label="과목 바꾸기"><i id="clkC"></i><span id="clkS">과목</span><b id="clkT">0:00:00</b></button><div class="eye" id="eye"><i></i><span id="eyeT">말하면 그때 봐</span></div></div>
+  <div class="stop"><button class="clock" id="clock" type="button" aria-label="과목 바꾸기"><i id="clkC"></i><span id="clkS">과목</span></button><div class="eye" id="eye"><i></i><span id="eyeT"></span></div></div>
   <div class="seen" id="seen" role="button" aria-label="공주가 본 장면 크게 보기"><img id="seenImg" alt=""><span>공주가 본 장면</span></div>
-  <div class="say" id="sayBox">
+  <div class="say" id="sayBox"><div class="sticker">
     <div class="who">공주</div>
     <div class="line" id="line">보고 있을 테니까 해.</div>
     <div class="detail" id="detail"></div>
@@ -260,7 +376,7 @@ body.hold .seen.big img{height:calc(100% - 24px);object-fit:contain}
       <input id="typeBox" type="text" enterkeyhint="send" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="공주한테 쓰기">
       <button id="typeSend" type="submit" aria-label="보내기" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></button>
     </form>
-  </div>
+  </div></div>
   <div class="dock">
     <div class="thumb" id="thumb" role="button" aria-label="카메라 크게 보기"><img id="scrImg" alt=""><button class="zb" type="button" aria-label="카메라 확대">1×</button><div class="tip">흐린 데 누르면 초점 맞춰. 여기 누르면 작아져.</div></div>
     <div class="ctl">
@@ -328,15 +444,22 @@ body.hold .seen.big img{height:calc(100% - 24px);object-fit:contain}
   <div class="panel">
     <div class="tabs" id="recTabs"><button data-v="day" class="sel">플래너</button><button data-v="cal">달력</button></div>
     <div id="recDay">
-      <div class="dayH"><div class="nav"><button id="dPrev" aria-label="전날">‹</button><span id="dLbl"></span><button id="dNext" aria-label="다음날">›</button></div></div>
-      <div class="dayH" style="margin:12px 0 10px"><span>순공</span><b id="dTot">0:00:00</b></div>
+      <div class="rcH">순공 영수증</div>
+      <div class="nav" style="margin-top:8px"><button id="dPrev" aria-label="전날">‹</button><span id="dLbl"></span><button id="dNext" aria-label="다음날">›</button></div>
+      <div class="hr"></div>
       <div class="sbars" id="dBars"></div>
-      <div class="small" style="margin:14px 0 6px">타임테이블 (새벽 5시에 하루가 넘어가)</div>
+      <div class="hr"></div>
+      <div class="dayH"><span>합계</span><b id="dTot">0:00:00</b></div>
+      <div class="hr"></div>
       <div class="tt" id="dTT"></div>
+      <div class="bc" id="dBc"></div>
+      <div class="bye" id="dBye"></div>
     </div>
     <div id="recCal" hidden>
-      <div class="dayH"><div class="nav"><button id="mPrev" aria-label="전달">‹</button><span id="mLbl"></span><button id="mNext" aria-label="다음달">›</button></div></div>
-      <div class="dayH" style="margin:10px 0"><span id="mSub"></span><b id="mTot">0시간</b></div>
+      <div class="nav"><button id="mPrev" aria-label="전달">‹</button><span id="mLbl"></span><button id="mNext" aria-label="다음달">›</button></div>
+      <div class="hr"></div>
+      <div class="dayH"><span>이달 합계</span><b id="mTot">0시간</b></div>
+      <div class="small" id="mSub" style="text-align:right;margin-bottom:10px"></div>
       <div class="cal" id="mGrid"></div>
       <div class="small" style="margin-top:8px">많이 할수록 진해져. 날짜 누르면 그날 플래너로 가.</div>
     </div>
@@ -487,7 +610,7 @@ let hist = [], notes = [], lastNote = '', unchanged = 0, away = 0, lastPro = 0, 
 let queue = [], busy = false, speaking = false, listening = false, thinking = 0, tokens = 0;
 let buf = '', bufT = null, startedAt = 0, sessN = 0;
 
-const WEB_VER = '1.62';
+const WEB_VER = '1.63';
 const TALK_SYS = `너는 '공주'다. 수아가 공부하는 책상을 폰 카메라로 위에서 지켜보면서 음성으로 대화한다. 네 말은 미오 목소리로 소리 내어 읽힌다.
 
 성격: 세상에서 자기가 제일 예쁘고 중요한, 오만하고 새침한 아기공주. 반말을 쓰고 '네가' 대신 '니가', '니'라고 한다. 자기는 '나' 또는 '공주'. 입은 못됐지만 실력은 확실하고 내용은 정확하다.
@@ -564,21 +687,21 @@ study=true는 공부 얘기일 때다: 문제, 풀이, 개념, 계산, 채점, "
 
 /* ---------- 화면 ---------- */
 function setErr(t) { $('#err').textContent = t || ''; }
+let looking = 0;
 function status() {
   const d = $('#dot'); d.className = 'dot';
   let t = '준비';
+  const on = { listen: false, look: false, think: false, speak: false };
   if (running) {
     if (paused) t = '멈춤';
-    else if (speaking) { d.classList.add('speak'); t = '말하는 중'; }
-    else if (thinking > 0) { d.classList.add('think'); t = '생각 중'; }
-    else if (typing) t = '쓰는 중';
     else {
-      if (listening) d.classList.add('listen');
-      const left = manual() ? '말하면 봐 줌' : '확인 ' + Math.max(0, Math.round((nextAt - Date.now()) / 1000)) + '초';
-      t = (listening ? '듣는 중 · ' : '보는 중 · ') + left;
+      on.speak = speaking; on.think = thinking > 0 && !speaking; on.listen = listening && !speaking;
+      on.look = looking > 0 || document.body.classList.contains('hearing');
+      t = typing ? '쓰는 중' : studyAway ? '자리 비움' : manual() ? '말하면 봐 줌' : '확인 ' + Math.max(0, Math.round((nextAt - Date.now()) / 1000)) + '초';
     }
   }
   $('#status').textContent = t;
+  $('#an').querySelectorAll('i').forEach(i => i.classList.toggle('on', !!on[i.dataset.k]));
   const mins = running ? Math.floor((Date.now() - startedAt) / 60000) : 0;
   $('#meta').textContent = running ? mins + '분째 · 토큰 ' + (tokens / 1000).toFixed(1) + 'k' : '';
 }
@@ -1327,8 +1450,8 @@ function updHold() { document.body.classList.toggle('hold', holdMode()); documen
 let speechSnap = null, speechSnapAt = 0, speechSnap_t = 0;
 function speechTick() {
   if (!holdMode()) return;
-  if (!document.body.classList.contains('hearing')) { document.body.classList.add('hearing'); $('#eyeT').textContent = '니 말 들으면서 보는 중'; }
-  clearTimeout(speechSnap_t); speechSnap_t = setTimeout(() => { if (!buf) { document.body.classList.remove('hearing'); $('#eyeT').textContent = '말하면 그때 봐'; } }, 6000); // 말이 글로 안 잡히고 끊겼을 때
+  if (!document.body.classList.contains('hearing')) { document.body.classList.add('hearing'); status(); }
+  clearTimeout(speechSnap_t); speechSnap_t = setTimeout(() => { if (!buf) { document.body.classList.remove('hearing'); status(); } }, 6000); // 말이 글로 안 잡히고 끊겼을 때
   if (Date.now() - speechSnapAt < 1000) return;
   speechSnapAt = Date.now(); speechSnap = snapAll();
   const t = $('#thumb'); t.classList.add('snap'); setTimeout(() => t.classList.remove('snap'), 300);
@@ -1336,7 +1459,7 @@ function speechTick() {
 function voiceSnap() {
   const sn = holdMode() && speechSnap && Date.now() - speechSnapAt < 15000 ? speechSnap : snapAll();
   speechSnap = null; speechSnapAt = 0;
-  document.body.classList.remove('hearing'); $('#eyeT').textContent = '말하면 그때 봐';
+  document.body.classList.remove('hearing'); status();
   if (holdMode()) {
     sn.hold = true;
     if (sn.small) { $('#seenImg').src = 'data:image/jpeg;base64,' + sn.small; $('#seen').classList.add('on'); }
@@ -1353,12 +1476,12 @@ async function watch() {
   schedule();
   if (typing) return; // 글 쓰는 동안 찍히는 건 손이라 건너뛴다
   const img = grab(); if (!img) return;
-  thinking++; status();
+  looking++; status();
   let r = null;
   try {
     r = parseJSON(await claude(M_WATCH, scrMode() ? (IPAD ? WATCH_IPAD_SYS : WATCH_SCREEN_SYS) : WATCH_SYS, [{ role: 'user', content: [imgPart(img), { type: 'text', text: '이전 관찰: ' + (lastNote || '(처음)') + '\n이전 문제: ' + (curProblem || '(없음)') }] }], 500, { think: 'off' }));
   } catch (e) { setErr(e.message); }
-  thinking--; status();
+  looking--; status();
   if (!r || !running || paused) return;
   studyAway = r.state === 'away'; // 자리 비움·딴 앱이면 순공에서 뺀다
   if (r.page) lastNote = r.page;
@@ -1424,9 +1547,9 @@ function studyTick() {
 function clockUI() {
   const c = $('#clock'); if (!c) return;
   $('#clkS').textContent = ST.last; $('#clkC').style.background = subjCol(ST.last);
-  $('#clkT').textContent = fmtT(todayMs());
-  c.classList.toggle('off', !counting());
-  c.title = studyAway ? '자리 비운 걸로 봐서 안 세는 중' : '';
+  const t = fmtT(todayMs());
+  $('#clkT').textContent = t; $('#clkG').textContent = t.replace(/\d/g, '8');
+  $('#lcd').classList.toggle('off', running && !counting()); // 멈췄거나 자리 비운 동안은 숫자가 흐려진다
 }
 function studyBegin() { studyAway = false; sessStudy = 0; studyLast = Date.now(); clearInterval(studyT); studyT = setInterval(studyTick, 1000); studyTick(); }
 function studyStop() { studyTick(); clearInterval(studyT); segClose(); clockUI(); }
@@ -1488,19 +1611,25 @@ function renderDay() {
   const by = {}; let tot = 0; segs.forEach(g => { by[g[0]] = (by[g[0]] || 0) + g[3]; tot += g[3]; });
   $('#dTot').textContent = fmtT(tot);
   const bars = $('#dBars'); bars.innerHTML = '';
-  const top = Math.max(1, ...Object.values(by));
   Object.entries(by).sort((a, b) => b[1] - a[1]).forEach(([n, ms]) => {
-    const r = document.createElement('div'); r.className = 'sbar';
-    const nm = document.createElement('span'); nm.textContent = n;
-    const tr = document.createElement('div'); tr.className = 'tr'; const fi = document.createElement('i'); fi.style.width = (ms / top * 100) + '%'; fi.style.background = subjCol(n); tr.append(fi);
-    const em = document.createElement('em'); em.textContent = fmtT(ms);
-    r.append(nm, tr, em); bars.append(r);
+    const r = document.createElement('div'); r.className = 'ln';
+    const sq = document.createElement('i'); sq.style.background = subjCol(n);
+    r.append(sq, n, document.createElement('u'), fmtT(ms)); bars.append(r);
   });
-  if (!tot) bars.innerHTML = '<div class="small">이날은 기록이 없어.</div>';
+  if (!tot) bars.innerHTML = '<div class="ln">기록 없음</div>';
+  // 바코드: 날짜랑 합계로 그날그날 다르게 찍힌다
+  const bc = $('#dBc'); bc.innerHTML = '';
+  let seed = 0; (recDay + Math.round(tot / 1000)).split('').forEach(ch => { seed = (seed * 31 + ch.charCodeAt(0)) >>> 0; });
+  for (let k = 0; k < 46; k++) { seed = (seed * 1103515245 + 12345) >>> 0; const bar = document.createElement('i'); bar.style.width = (1 + (seed >>> 16) % 3) + 'px'; bar.style.marginRight = (1 + (seed >>> 20) % 3) + 'px'; bc.append(bar); }
+  const hrs = tot / 3600000;
+  $('#dBye').textContent = !tot ? '찍힌 게 없네.' : hrs < 1 ? '이게 다야?' : hrs < 3 ? '내일 또 와.' : hrs < 6 ? '흥, 좀 했네.' : '오늘은 봐줄게.';
   // 10분 칸: 그 칸에서 제일 오래 한 과목 색, 3분 넘게 했을 때만 칠한다
   const tt = $('#dTT'); tt.innerHTML = '';
   const base = keyDate(recDay); base.setHours(DAY_CUT, 0, 0, 0);
-  for (let h = 0; h < 24; h++) {
+  // 기록이 있는 시간대만(앞뒤 한 시간씩) 찍는다
+  let h0 = 24, h1 = -1; segs.forEach(g => { h0 = Math.min(h0, Math.floor((g[1] - base.getTime()) / 3600000)); h1 = Math.max(h1, Math.floor((g[2] - 1 - base.getTime()) / 3600000)); });
+  h0 = Math.max(0, h0 - 1); h1 = Math.min(23, h1 + 1);
+  for (let h = h0; h <= h1; h++) {
     const lab = document.createElement('span'); lab.textContent = (h + DAY_CUT) % 24; tt.append(lab);
     for (let c = 0; c < 6; c++) {
       const a = base.getTime() + (h * 6 + c) * 600000, b = a + 600000, cell = document.createElement('i');
@@ -1549,7 +1678,7 @@ $('#dNext').addEventListener('click', () => shiftDay(1));
 const shiftMon = n => { const [y, m] = recMon.split('-').map(Number), d = new Date(y, m - 1 + n, 1); recMon = d.getFullYear() + '-' + pad2(d.getMonth() + 1); renderCal(); };
 $('#mPrev').addEventListener('click', () => shiftMon(-1));
 $('#mNext').addEventListener('click', () => shiftMon(1));
-subjBar();
+subjBar(); clockUI();
 
 /* ---------- 지난 공부 기억 ---------- */
 const PAST_N = 3;
@@ -1616,7 +1745,7 @@ async function start() {
   const sd = new Date(); sessStart = sd.getTime(); sessId = stamp(sd) + '/' + hhmm(sd, true); shotN = 0; // 초까지 넣어서 같은 분에 다시 시작해도 기록이 안 겹치게
   buildTalkSys(); if (scrMode()) talkSys += IPAD ? IPAD_NOTE : SCREEN_NOTE;
   hist = []; dlog = []; notes = []; lastNote = ''; unchanged = 0; away = 0; lastPro = Date.now(); tokens = 0; curProblem = ''; problemSince = Date.now();
-  document.body.classList.add('on'); speechSnap = null; updHold(); $('#seen').classList.remove('on', 'big'); document.body.classList.remove('hearing'); $('#eyeT').textContent = '말하면 그때 봐';
+  document.body.classList.add('on'); speechSnap = null; updHold(); $('#seen').classList.remove('on', 'big'); document.body.classList.remove('hearing');
   $('#thumb').prepend($('#cam')); $('#cam').play().catch(() => {});
   if (scrMode()) { $('#scrImg').removeAttribute('src'); grab(1568); }
   $('#heard').textContent = scrMode() ? (IPAD ? '아이패드로 공부해. 공주는 맥에서 보고 듣고 있어.' : '이제 공부할 앱으로 넘어가. 공주는 뒤에서 듣고 있어.') : S.quiet ? '독서실이야. 물어볼 건 여기 눌러서 써.' : manual() ? '모르는 거 생기면 폰 들고 공책 비추면서 말해. 글은 여기 눌러서 써.' : '';
