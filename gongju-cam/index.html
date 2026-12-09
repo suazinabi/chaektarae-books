@@ -137,12 +137,12 @@ body.camfull .line{text-shadow:0 2px 12px rgba(10,7,12,.9)}
 body.camfull .heard,body.camfull .detail{background:rgba(20,15,24,.72)}
 /* 말할 때만: 듣는 동안 '보는 중' 표시, 보낸 다음엔 공주가 실제로 본 그 장면을 구석에 띄운다 */
 .seen,.eye{display:none}
-body.hold .eye{display:flex;position:absolute;top:8px;left:18px;z-index:3;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;background:rgba(20,15,24,.78);color:var(--mute);font-size:14px}
+body.hold .eye{white-space:nowrap;flex:none;display:flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;background:rgba(20,15,24,.78);color:var(--mute);font-size:14px}
 body.hold .eye i{width:9px;height:9px;border-radius:50%;background:var(--mute);display:block}
 body.hold.hearing .eye{color:var(--ink)}
 body.hold.hearing .eye i{background:#ff5d8a;animation:eyeP 1s infinite}
 @keyframes eyeP{50%{opacity:.25}}
-body.hold .seen.on{display:block;position:absolute;top:8px;right:18px;z-index:3;width:112px;border-radius:12px;overflow:hidden;border:2px solid var(--pink);background:#140f18}
+body.hold .seen.on{display:block;position:absolute;top:56px;right:18px;z-index:3;width:112px;border-radius:12px;overflow:hidden;border:2px solid var(--pink);background:#140f18}
 body.hold .seen img{display:block;width:100%;height:84px;object-fit:cover}
 body.hold .seen span{display:block;font-size:12px;text-align:center;padding:3px 0;color:var(--ink);background:rgba(20,15,24,.85)}
 body.hold .seen.big{position:fixed;inset:12px;width:auto;z-index:6;box-shadow:0 0 0 100vmax rgba(10,7,12,.8)}
@@ -177,12 +177,60 @@ body.hold .seen.big img{height:calc(100% - 24px);object-fit:contain}
 .tcrow button{flex:none;height:40px;padding:0 12px;border-radius:10px;background:var(--card);font-size:14px}
 .sum{white-space:pre-wrap;font-size:17px;line-height:1.7;word-break:keep-all}
 .small{font-size:13px;color:var(--mute)}
+/* ---------- 공부 시간(열품타식) ---------- */
+.subj{display:flex;gap:8px;overflow-x:auto;padding:2px 0;scrollbar-width:none}
+.subj::-webkit-scrollbar{display:none}
+.subj button{flex:none;height:40px;padding:0 14px;border-radius:99px;background:var(--card);border:1px solid var(--line);color:var(--mute);font-size:15px;display:flex;align-items:center;gap:7px}
+.subj button i{width:10px;height:10px;border-radius:50%;display:block}
+.subj button.sel{color:var(--ink);border-color:var(--pink)}
+.subj .add{color:var(--mute);border-style:dashed}
+.stop{position:relative;z-index:3;display:flex;align-items:center;gap:8px;min-height:40px;flex-wrap:wrap}
+.clock{flex:none;white-space:nowrap;display:flex;align-items:center;gap:9px;height:40px;padding:0 14px 0 12px;border-radius:99px;background:rgba(20,15,24,.78);border:1px solid var(--line)}
+.clock i{width:10px;height:10px;border-radius:50%;display:block}
+.clock span{font-size:14px;color:var(--mute)}
+.clock b{font-family:Jua,sans-serif;font-weight:400;font-size:20px;letter-spacing:.5px;font-variant-numeric:tabular-nums}
+.clock.off b{color:var(--mute)}
+.recB{width:44px;height:44px;border-radius:50%;background:transparent;display:grid;place-items:center;color:var(--mute)}
+.recB svg{width:22px;height:22px}
+.pill{margin-left:auto}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tabs button{height:42px;border-radius:12px;background:var(--bg);border:1px solid var(--line);color:var(--mute)}
+.tabs button.sel{border-color:var(--pink);color:var(--ink)}
+.dayH{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.dayH b{font-family:Jua,sans-serif;font-weight:400;font-size:30px;font-variant-numeric:tabular-nums}
+.dayH span{color:var(--mute);font-size:14px}
+.nav{display:flex;align-items:center;gap:8px}
+.nav button{width:36px;height:36px;border-radius:10px;background:var(--bg);border:1px solid var(--line);color:var(--ink)}
+.sbars{display:flex;flex-direction:column;gap:7px}
+.sbar{display:grid;grid-template-columns:72px 1fr 64px;align-items:center;gap:8px;font-size:14px}
+.sbar .tr{height:10px;border-radius:6px;background:var(--bg);overflow:hidden}
+.sbar .tr i{display:block;height:100%;border-radius:6px}
+.sbar em{font-style:normal;text-align:right;color:var(--mute);font-variant-numeric:tabular-nums}
+.tt{display:grid;grid-template-columns:30px repeat(6,1fr);gap:2px;font-size:11px;color:var(--mute)}
+.tt span{text-align:right;padding-right:4px;line-height:14px}
+.tt i{height:14px;border-radius:3px;background:var(--bg);display:block}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center}
+.cal .w{font-size:12px;color:var(--mute)}
+.cal button{aspect-ratio:1;border-radius:10px;background:var(--bg);border:1px solid transparent;color:var(--ink);font-size:13px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:0}
+.cal button small{font-size:10px;color:inherit;opacity:.85}
+.cal button.today{border-color:var(--pink)}
+.cal button.pick{outline:2px solid var(--ink)}
+.cal .blank{visibility:hidden}
+.cal button:disabled{opacity:.35}
+#mTot{font-size:22px;white-space:nowrap}
+#mSub{font-size:13px}
+.sedit{display:flex;flex-direction:column;gap:8px}
+.sedit div{display:flex;gap:8px;align-items:center}
+.sedit i{width:14px;height:14px;border-radius:50%;flex:none}
+.sedit input{flex:1}
+.sedit button{flex:none;width:44px;height:44px;border-radius:12px;background:var(--bg);border:1px solid var(--line);color:var(--mute)}
 </style>
 </head>
 <body>
 <div class="top">
   <div class="brand"><svg viewBox="0 0 26 20" aria-hidden="true"><path d="M2 16 3.5 4 9 10l4-8 4 8 5.5-6L24 16z" fill="#ff8fb3"/><rect x="2.5" y="17" width="21" height="3" rx="1" fill="#ffc2d4"/></svg>공주캠</div>
   <div class="pill"><span class="dot" id="dot"></span><span id="status">준비</span></div>
+  <button class="recB" id="recB" aria-label="공부 기록"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M8 14h2M14 14h2M8 17h2"/></svg></button>
   <button class="gear" id="gear" aria-label="설정"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3h.1a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8v.1a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/></svg></button>
 </div>
 <div class="err" id="err"></div>
@@ -196,11 +244,12 @@ body.hold .seen.big img{height:calc(100% - 24px);object-fit:contain}
     <div class="scr"><b>니 폰 화면을 볼게</b><span>시작 누르고 '화면 공유'를 허락해. 그다음 공부할 앱으로 넘어가서 말로 물어보면 돼. 공주캠은 뒤에서 계속 듣고 있어.</span><span>화면에 뜬 알림이나 카톡도 같이 보이니까, 볼 거 아니면 알림은 꺼 둬.</span></div>
   </div>
   <div class="src" id="src" hidden><button data-v="cam">공책</button><button data-v="screen">폰 화면</button></div>
+  <div class="subj" id="subjBar"></div>
   <button class="big" id="start">시작</button>
 </section>
 
 <section class="sess">
-  <div class="eye" id="eye"><i></i><span id="eyeT">말하면 그때 봐</span></div>
+  <div class="stop"><button class="clock" id="clock" type="button" aria-label="과목 바꾸기"><i id="clkC"></i><span id="clkS">과목</span><b id="clkT">0:00:00</b></button><div class="eye" id="eye"><i></i><span id="eyeT">말하면 그때 봐</span></div></div>
   <div class="seen" id="seen" role="button" aria-label="공주가 본 장면 크게 보기"><img id="seenImg" alt=""><span>공주가 본 장면</span></div>
   <div class="say" id="sayBox">
     <div class="who">공주</div>
@@ -275,6 +324,39 @@ body.hold .seen.big img{height:calc(100% - 24px);object-fit:contain}
   </div>
 </div>
 
+<div class="sheet" id="recSheet">
+  <div class="panel">
+    <div class="tabs" id="recTabs"><button data-v="day" class="sel">플래너</button><button data-v="cal">달력</button></div>
+    <div id="recDay">
+      <div class="dayH"><div class="nav"><button id="dPrev" aria-label="전날">‹</button><span id="dLbl"></span><button id="dNext" aria-label="다음날">›</button></div></div>
+      <div class="dayH" style="margin:12px 0 10px"><span>순공</span><b id="dTot">0:00:00</b></div>
+      <div class="sbars" id="dBars"></div>
+      <div class="small" style="margin:14px 0 6px">타임테이블 (새벽 5시에 하루가 넘어가)</div>
+      <div class="tt" id="dTT"></div>
+    </div>
+    <div id="recCal" hidden>
+      <div class="dayH"><div class="nav"><button id="mPrev" aria-label="전달">‹</button><span id="mLbl"></span><button id="mNext" aria-label="다음달">›</button></div></div>
+      <div class="dayH" style="margin:10px 0"><span id="mSub"></span><b id="mTot">0시간</b></div>
+      <div class="cal" id="mGrid"></div>
+      <div class="small" style="margin-top:8px">많이 할수록 진해져. 날짜 누르면 그날 플래너로 가.</div>
+    </div>
+    <div class="row"><button class="ok" id="recClose">닫기</button></div>
+  </div>
+</div>
+
+<div class="sheet" id="subjSheet">
+  <div class="panel">
+    <h2 id="subjTitle">과목</h2>
+    <div class="subj" id="subjPick" style="flex-wrap:wrap"></div>
+    <div class="sec">
+      <div class="small">과목 고치기</div>
+      <div class="sedit" id="subjEdit"></div>
+      <button class="link" id="subjAdd">+ 과목 추가</button>
+    </div>
+    <div class="row"><button class="ok" id="subjClose">닫기</button></div>
+  </div>
+</div>
+
 <div class="sheet" id="qrSheet">
   <div class="panel">
     <h2 id="qrTitle">QR</h2>
@@ -288,6 +370,8 @@ body.hold .seen.big img{height:calc(100% - 24px);object-fit:contain}
 <div class="sheet" id="sumSheet">
   <div class="panel">
     <h2>오늘 공부</h2>
+    <div class="dayH"><span id="sumStudyL">이번 순공</span><b id="sumStudy">0:00:00</b></div>
+    <div class="small" id="sumStudyN"></div>
     <div class="sum" id="sum">정리하는 중…</div>
     <div class="small" id="saveNote"></div>
     <div class="row"><button id="copy">복사</button><button class="ok" id="sumClose">확인</button></div>
@@ -403,7 +487,7 @@ let hist = [], notes = [], lastNote = '', unchanged = 0, away = 0, lastPro = 0, 
 let queue = [], busy = false, speaking = false, listening = false, thinking = 0, tokens = 0;
 let buf = '', bufT = null, startedAt = 0, sessN = 0;
 
-const WEB_VER = '1.61';
+const WEB_VER = '1.62';
 const TALK_SYS = `너는 '공주'다. 수아가 공부하는 책상을 폰 카메라로 위에서 지켜보면서 음성으로 대화한다. 네 말은 미오 목소리로 소리 내어 읽힌다.
 
 성격: 세상에서 자기가 제일 예쁘고 중요한, 오만하고 새침한 아기공주. 반말을 쓰고 '네가' 대신 '니가', '니'라고 한다. 자기는 '나' 또는 '공주'. 입은 못됐지만 실력은 확실하고 내용은 정확하다.
@@ -1174,7 +1258,7 @@ async function talk(job) {
     const deep = job.kind === 'look' || (job.kind === 'pro' && /실수|붙잡고|막혔/.test(job.reason));
     let study = job.kind === 'pro' ? !/딴짓/.test(job.reason) : true;
     const sn = job.snap || snapAll();
-    const memo = `[카메라 메모: ${lastNote || '아직 없음'}]\n` + (job.kind === 'user' && job.snap && job.snap.hold ? '[말할 때만: 이 사진은 수아가 말하는 동안 찍혔다. 수아는 평소 폰을 내려놓고 공부하다가 물어볼 때 폰 들고 공책을 비춘다. 사진에 공책이 보이면 말이랑 같이 보고 대답해. 천장·책상만 보이면 사진 얘긴 꺼내지 말고 말에만 대답하고, 공책을 봐야 답할 수 있으면 폰 들고 공책 비추면서 다시 말하라고 해.]\n' : '') + (S.quiet ? '[독서실: 수아는 소리 내 말을 못 한다. 글로 써서 보내거나, 공책에 너한테 쓴 질문이나 물음표 표시로 묻는다. 그게 보이면 그것부터 대답해. 대답은 귓속말처럼 짧게.]\n' : '');
+    const memo = studyMemo() + `[카메라 메모: ${lastNote || '아직 없음'}]\n` + (job.kind === 'user' && job.snap && job.snap.hold ? '[말할 때만: 이 사진은 수아가 말하는 동안 찍혔다. 수아는 평소 폰을 내려놓고 공부하다가 물어볼 때 폰 들고 공책을 비춘다. 사진에 공책이 보이면 말이랑 같이 보고 대답해. 천장·책상만 보이면 사진 얘긴 꺼내지 말고 말에만 대답하고, 공책을 봐야 답할 수 있으면 폰 들고 공책 비추면서 다시 말하라고 해.]\n' : '') + (S.quiet ? '[독서실: 수아는 소리 내 말을 못 한다. 글로 써서 보내거나, 공책에 너한테 쓴 질문이나 물음표 표시로 묻는다. 그게 보이면 그것부터 대답해. 대답은 귓속말처럼 짧게.]\n' : '');
     const text = job.kind === 'user' ? memo + (job.typed ? '수아(글): ' : '수아: ') + job.text
       : job.kind === 'look' ? memo + (scrMode() ? '[시스템: 수아가 공주 대사를 눌러서 지금 화면을 봐 달라고 했다.' : '[시스템: 수아가 화면을 눌러서 지금 공책을 봐 달라고 했다.')+' 사진을 직접 보고 지금 제일 중요한 거 하나만 말해. 틀린 데가 있으면 그게 제일 중요하다. 이번엔 SILENT 금지.]'
       : memo + `[시스템: ${job.reason}. 수아는 아무 말도 안 했다. 지금 말을 걸지 판단해.]`;
@@ -1276,6 +1360,7 @@ async function watch() {
   } catch (e) { setErr(e.message); }
   thinking--; status();
   if (!r || !running || paused) return;
+  studyAway = r.state === 'away'; // 자리 비움·딴 앱이면 순공에서 뺀다
   if (r.page) lastNote = r.page;
   // 같은 문제에 몇 분째인지 센다. 다음 문제로 넘어가면 다시 0부터
   if (r.problem && (r.same_problem === false || !curProblem)) { curProblem = r.problem; problemSince = Date.now(); }
@@ -1299,6 +1384,173 @@ async function watch() {
   }
   if (reason) enqueue({ kind: 'pro', reason, snap: snapAll() });
 }
+/* ---------- 공부 시간 (열품타식: 과목별 스톱워치 → 플래너·달력) ---------- */
+// 순공: 시작~끝 중 '잠깐 멈춤'이랑 카메라가 자리 비움(딴 앱)으로 본 동안은 안 센다. 끊기는 순간마다 조각을 닫고 다시 연다(플래너 칸이 정확하게)
+const SUBJ_COL = ['#ff8fb3', '#9ccfc2', '#e8c27a', '#a9a4ff', '#ff9d6e', '#7fc4ff', '#d99cff', '#b8d97a'];
+const DAY_CUT = 5; // 새벽 5시 전 공부는 전날 걸로
+let ST = (() => { let o = null; try { o = JSON.parse(localStorage.getItem('gcStudy') || 'null'); } catch (e) {} return o || {}; })();
+if (!Array.isArray(ST.subj) || !ST.subj.length) ST.subj = [{ n: '국어', c: SUBJ_COL[0] }, { n: '수학', c: SUBJ_COL[1] }, { n: '영어', c: SUBJ_COL[2] }, { n: '탐구', c: SUBJ_COL[3] }, { n: '기타', c: SUBJ_COL[4] }];
+if (!ST.days) ST.days = {};
+if (!ST.last || !ST.subj.some(x => x.n === ST.last)) ST.last = ST.subj[0].n;
+let seg = null, sessStudy = 0, studyAway = false, studyT = 0, studyLast = 0, studySaveAt = 0;
+function stSave() { try { localStorage.setItem('gcStudy', JSON.stringify(ST)); } catch (e) {} }
+const pad2 = n => String(n).padStart(2, '0');
+function dayKey(t) { const d = new Date(t - DAY_CUT * 3600000); return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+function fmtT(ms) { const x = Math.floor(ms / 1000); return Math.floor(x / 3600) + ':' + pad2(Math.floor(x / 60) % 60) + ':' + pad2(x % 60); }
+function fmtH(ms) { const m = Math.round(ms / 60000); return m < 60 ? m + '분' : Math.floor(m / 60) + '시간' + (m % 60 ? ' ' + (m % 60) + '분' : ''); }
+const subjCol = n => (ST.subj.find(x => x.n === n) || {}).c || '#8a7d88';
+function segClose() {
+  if (!seg) return;
+  if (seg.ms >= 1000) { const k = dayKey(seg.a); (ST.days[k] = ST.days[k] || []).push([seg.n, seg.a, seg.b, Math.round(seg.ms)]); }
+  seg = null; ST.open = null; stSave();
+}
+// 앱이 끝내기 없이 꺼졌으면 마지막 조각을 살린다
+if (ST.open && ST.open.n) { seg = ST.open; segClose(); }
+function dayTotal(k) { const o = {}; let t = 0; (ST.days[k] || []).forEach(g => { o[g[0]] = (o[g[0]] || 0) + g[3]; t += g[3]; }); return { by: o, t }; }
+function todayMs() { return dayTotal(dayKey(Date.now())).t + (seg ? seg.ms : 0); }
+function counting() { return running && !paused && !studyAway; }
+function studyTick() {
+  const now = Date.now(), dt = Math.min(now - studyLast, 120000); studyLast = now;
+  const on = counting();
+  if (!on && seg) segClose();
+  else if (on && !seg) seg = { n: ST.last, a: now, b: now, ms: 0 };
+  else if (on && seg) {
+    if (dayKey(seg.a) !== dayKey(now)) { segClose(); seg = { n: ST.last, a: now, b: now, ms: 0 }; } // 새벽 5시 넘으면 새 날로
+    else { seg.ms += dt; seg.b = now; sessStudy += dt; }
+  }
+  if (seg && now - studySaveAt > 15000) { studySaveAt = now; ST.open = seg; stSave(); }
+  clockUI();
+}
+function clockUI() {
+  const c = $('#clock'); if (!c) return;
+  $('#clkS').textContent = ST.last; $('#clkC').style.background = subjCol(ST.last);
+  $('#clkT').textContent = fmtT(todayMs());
+  c.classList.toggle('off', !counting());
+  c.title = studyAway ? '자리 비운 걸로 봐서 안 세는 중' : '';
+}
+function studyBegin() { studyAway = false; sessStudy = 0; studyLast = Date.now(); clearInterval(studyT); studyT = setInterval(studyTick, 1000); studyTick(); }
+function studyStop() { studyTick(); clearInterval(studyT); segClose(); clockUI(); }
+function pickSubj(n) {
+  if (n === ST.last) return;
+  if (seg) segClose();
+  ST.last = n; stSave(); subjBar();
+  if (running) { studyTick(); logLine('수아', '(과목 바꿈: ' + n + ')'); }
+  clockUI();
+}
+function studyMemo() { return running ? `[지금 과목: ${ST.last} · 오늘 순공 ${fmtH(todayMs())}]\n` : ''; }
+function subjChips(box, withAdd) {
+  box.innerHTML = '';
+  ST.subj.forEach(x => {
+    const b = document.createElement('button'); b.type = 'button'; b.className = x.n === ST.last ? 'sel' : '';
+    const i = document.createElement('i'); i.style.background = x.c; b.append(i, x.n);
+    b.addEventListener('click', () => { pickSubj(x.n); subjChips(box, withAdd); if (box.id === 'subjPick') $('#subjSheet').classList.remove('open'); });
+    box.append(b);
+  });
+  if (withAdd) { const a = document.createElement('button'); a.type = 'button'; a.className = 'add'; a.textContent = '+ 과목'; a.addEventListener('click', openSubj); box.append(a); }
+}
+function subjBar() { subjChips($('#subjBar'), true); }
+function subjEditUI() {
+  const box = $('#subjEdit'); box.innerHTML = '';
+  ST.subj.forEach((x, idx) => {
+    const r = document.createElement('div'), i = document.createElement('i'), inp = document.createElement('input'), del = document.createElement('button');
+    i.style.background = x.c; inp.value = x.n; inp.maxLength = 10; del.type = 'button'; del.textContent = '✕'; del.setAttribute('aria-label', x.n + ' 지우기');
+    inp.addEventListener('change', () => {
+      const v = inp.value.trim(); if (!v || ST.subj.some((y, j) => j !== idx && y.n === v)) { inp.value = x.n; return; }
+      Object.values(ST.days).forEach(a => a.forEach(g => { if (g[0] === x.n) g[0] = v; })); // 지난 기록 이름도 같이
+      if (seg && seg.n === x.n) seg.n = v;
+      if (ST.last === x.n) ST.last = v;
+      x.n = v; stSave(); subjBar(); subjChips($('#subjPick'), false); clockUI();
+    });
+    del.addEventListener('click', () => {
+      if (ST.subj.length <= 1) return;
+      if (ST.last === x.n) pickSubj(ST.subj.find(y => y !== x).n);
+      ST.subj.splice(idx, 1); stSave(); subjEditUI(); subjBar(); subjChips($('#subjPick'), false);
+    });
+    r.append(i, inp, del); box.append(r);
+  });
+}
+function openSubj() { $('#subjTitle').textContent = running ? '지금 뭐 해?' : '과목'; subjChips($('#subjPick'), false); subjEditUI(); $('#subjSheet').classList.add('open'); }
+$('#subjAdd').addEventListener('click', () => {
+  let n = '새 과목', k = 2; while (ST.subj.some(x => x.n === n)) n = '새 과목 ' + k++;
+  ST.subj.push({ n, c: SUBJ_COL[ST.subj.length % SUBJ_COL.length] }); stSave(); subjEditUI(); subjBar(); subjChips($('#subjPick'), false);
+  const ins = $('#subjEdit').querySelectorAll('input'); const last = ins[ins.length - 1]; if (last) { last.focus(); last.select(); }
+});
+$('#subjClose').addEventListener('click', () => $('#subjSheet').classList.remove('open'));
+$('#clock').addEventListener('click', e => { e.stopPropagation(); openSubj(); });
+// 플래너·달력
+let recDay = dayKey(Date.now()), recMon = recDay.slice(0, 7);
+const keyDate = k => { const [y, m, d] = k.split('-').map(Number); return new Date(y, m - 1, d, 12); };
+const keyOf = d => d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+function allSegs(k) { const a = (ST.days[k] || []).slice(); if (seg && dayKey(seg.a) === k && seg.ms >= 1000) a.push([seg.n, seg.a, seg.b, seg.ms]); return a; }
+function renderDay() {
+  const d = keyDate(recDay), segs = allSegs(recDay);
+  $('#dLbl').textContent = (d.getMonth() + 1) + '월 ' + d.getDate() + '일 (' + '일월화수목금토'[d.getDay()] + ')';
+  const by = {}; let tot = 0; segs.forEach(g => { by[g[0]] = (by[g[0]] || 0) + g[3]; tot += g[3]; });
+  $('#dTot').textContent = fmtT(tot);
+  const bars = $('#dBars'); bars.innerHTML = '';
+  const top = Math.max(1, ...Object.values(by));
+  Object.entries(by).sort((a, b) => b[1] - a[1]).forEach(([n, ms]) => {
+    const r = document.createElement('div'); r.className = 'sbar';
+    const nm = document.createElement('span'); nm.textContent = n;
+    const tr = document.createElement('div'); tr.className = 'tr'; const fi = document.createElement('i'); fi.style.width = (ms / top * 100) + '%'; fi.style.background = subjCol(n); tr.append(fi);
+    const em = document.createElement('em'); em.textContent = fmtT(ms);
+    r.append(nm, tr, em); bars.append(r);
+  });
+  if (!tot) bars.innerHTML = '<div class="small">이날은 기록이 없어.</div>';
+  // 10분 칸: 그 칸에서 제일 오래 한 과목 색, 3분 넘게 했을 때만 칠한다
+  const tt = $('#dTT'); tt.innerHTML = '';
+  const base = keyDate(recDay); base.setHours(DAY_CUT, 0, 0, 0);
+  for (let h = 0; h < 24; h++) {
+    const lab = document.createElement('span'); lab.textContent = (h + DAY_CUT) % 24; tt.append(lab);
+    for (let c = 0; c < 6; c++) {
+      const a = base.getTime() + (h * 6 + c) * 600000, b = a + 600000, cell = document.createElement('i');
+      const ov = {}; segs.forEach(g => { const o = Math.min(b, g[2]) - Math.max(a, g[1]); if (o > 0) ov[g[0]] = (ov[g[0]] || 0) + o; });
+      const best = Object.entries(ov).sort((x, y) => y[1] - x[1])[0];
+      if (best && best[1] >= 180000) { cell.style.background = subjCol(best[0]); cell.style.opacity = Math.min(1, .45 + best[1] / 600000); }
+      tt.append(cell);
+    }
+  }
+  const nx = new Date(d); nx.setDate(nx.getDate() + 1); $('#dNext').disabled = keyOf(nx) > dayKey(Date.now());
+}
+function heat(ms) { const h = ms / 3600000; return h <= 0 ? '' : h < 1 ? 'rgba(255,143,179,.22)' : h < 3 ? 'rgba(255,143,179,.45)' : h < 6 ? 'rgba(255,143,179,.72)' : 'rgba(255,143,179,1)'; }
+function renderCal() {
+  const [y, m] = recMon.split('-').map(Number), first = new Date(y, m - 1, 1), days = new Date(y, m, 0).getDate();
+  $('#mLbl').textContent = y + '년 ' + m + '월';
+  const g = $('#mGrid'); g.innerHTML = '';
+  '일월화수목금토'.split('').forEach(w => { const e = document.createElement('div'); e.className = 'w'; e.textContent = w; g.append(e); });
+  for (let i = 0; i < first.getDay(); i++) { const e = document.createElement('div'); e.className = 'blank'; g.append(e); }
+  let mt = 0, nd = 0; const today = dayKey(Date.now());
+  for (let d = 1; d <= days; d++) {
+    const k = y + '-' + pad2(m) + '-' + pad2(d), t = allSegs(k).reduce((s, x) => s + x[3], 0);
+    if (t) { mt += t; nd++; }
+    const b = document.createElement('button'); b.type = 'button';
+    b.className = (k === today ? 'today ' : '') + (k === recDay ? 'pick' : '');
+    b.style.background = heat(t) || ''; if (t >= 6 * 3600000) b.style.color = '#2a1220';
+    b.append(String(d)); if (t) { const sm = document.createElement('small'); sm.textContent = (t / 3600000).toFixed(1); b.append(sm); }
+    b.disabled = k > today;
+    b.addEventListener('click', () => { recDay = k; recTab('day'); });
+    g.append(b);
+  }
+  $('#mTot').textContent = fmtH(mt) || '0분';
+  $('#mSub').textContent = nd ? '공부한 날 ' + nd + '일 · 하루 평균 ' + fmtH(mt / nd) : '이달은 기록이 없어';
+  $('#mNext').disabled = recMon >= today.slice(0, 7);
+}
+function recTab(v) {
+  [...$('#recTabs').children].forEach(b => b.classList.toggle('sel', b.dataset.v === v));
+  $('#recDay').hidden = v !== 'day'; $('#recCal').hidden = v !== 'cal';
+  if (v === 'day') renderDay(); else { recMon = recDay.slice(0, 7); renderCal(); }
+}
+$('#recTabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) recTab(b.dataset.v); });
+$('#recB').addEventListener('click', () => { recDay = dayKey(Date.now()); recTab('day'); $('#recSheet').classList.add('open'); });
+$('#recClose').addEventListener('click', () => $('#recSheet').classList.remove('open'));
+const shiftDay = n => { const d = keyDate(recDay); d.setDate(d.getDate() + n); recDay = keyOf(d); renderDay(); };
+$('#dPrev').addEventListener('click', () => shiftDay(-1));
+$('#dNext').addEventListener('click', () => shiftDay(1));
+const shiftMon = n => { const [y, m] = recMon.split('-').map(Number), d = new Date(y, m - 1 + n, 1); recMon = d.getFullYear() + '-' + pad2(d.getMonth() + 1); renderCal(); };
+$('#mPrev').addEventListener('click', () => shiftMon(-1));
+$('#mNext').addEventListener('click', () => shiftMon(1));
+subjBar();
+
 /* ---------- 지난 공부 기억 ---------- */
 const PAST_N = 3;
 function loadPast() {
@@ -1359,6 +1611,7 @@ async function start() {
   if (scrMode()) { $('#start').disabled = true; const ok = await screenOn(); $('#start').disabled = false; if (!ok) return; }
   else if (!(await camOn())) return;
   running = true; paused = false; startedAt = Date.now(); sessN++;
+  studyBegin();
   $('#pause').textContent = '잠깐 멈춤';
   const sd = new Date(); sessStart = sd.getTime(); sessId = stamp(sd) + '/' + hhmm(sd, true); shotN = 0; // 초까지 넣어서 같은 분에 다시 시작해도 기록이 안 겹치게
   buildTalkSys(); if (scrMode()) talkSys += IPAD ? IPAD_NOTE : SCREEN_NOTE;
@@ -1378,19 +1631,23 @@ async function start() {
 }
 function togglePause() {
   paused = !paused;
+  if (!paused) studyAway = false;
+  studyTick();
   $('#pause').textContent = paused ? '다시 시작' : '잠깐 멈춤';
   if (paused) { clearTimeout(watchT); if (N) { N.stopListening(); hush(); } queue = []; }
   else { if (N && !S.quiet) N.startListening(); schedule(); lastPro = Date.now(); }
   status();
 }
 async function end(quick) {
-  running = false; paused = false; sessN++;
+  studyStop(); running = false; paused = false; sessN++;
   stopTyping(true);
   $('#pause').textContent = '잠깐 멈춤';
   clearTimeout(watchT); clearInterval(tickT); clearTimeout(bufT); queue = [];
   if (N) { N.stopListening(); hush(); }
   if (scrLive && N && N.screenStop) { scrLive = false; N.screenStop(); }
   $('#sum').textContent = '정리하는 중…';
+  $('#sumStudy').textContent = fmtT(sessStudy);
+  $('#sumStudyN').textContent = '오늘 총 ' + fmtT(todayMs()) + ' · ' + ST.last + (studyAway ? '' : '');
   $('#sumSheet').classList.add('open');
   const mins = Math.max(1, Math.round((Date.now() - startedAt) / 60000));
   const log = notes.map(n => n.t + ' ' + n.state + ' [' + (n.problem || '') + '] ' + n.page).join('\n') || '(카메라 기록 없음)';
@@ -1402,7 +1659,7 @@ async function end(quick) {
   const weakP = !quick && (notes.length || dlog.length) ? updateWeak(log, talkLog) : Promise.resolve([]);
   if (!quick) try {
     const t = await claude(M_CHAT, TALK_SYS.split('\n\n').slice(0, 2).join('\n\n') + '\n이번엔 화면에 글로 보여 주고 짧게 읽어 준다.',
-      [{ role: 'user', content: `공부 ${mins}분 끝. 아래 기록으로 정리해.\n형식: 첫 줄에 오늘 한 거 한 줄. 그다음 "막힌 데"로 최대 3개, 각 한 줄. 마지막 줄에 "다음엔" 하나. 공주 말투, 기호·이모지 없이, 기록에 없는 건 지어내지 마.\n\n[카메라 기록]\n${log}\n\n[대화]\n${talkLog}` }], 1500, { think: 'off', effort: 'low' });
+      [{ role: 'user', content: `공부 ${mins}분 끝(순공 ${fmtH(sessStudy)}). 아래 기록으로 정리해.\n형식: 첫 줄에 오늘 한 거 한 줄. 그다음 "막힌 데"로 최대 3개, 각 한 줄. 마지막 줄에 "다음엔" 하나. 공주 말투, 기호·이모지 없이, 기록에 없는 건 지어내지 마.\n\n[카메라 기록]\n${log}\n\n[대화]\n${talkLog}` }], 1500, { think: 'off', effort: 'low' });
     $('#sum').textContent = clean(t.replace(/\n{3,}/g, '\n\n')) === '' ? '정리할 게 없네.' : t.replace(/[*#`]/g, '');
     try { localStorage.setItem('gcLast', t); } catch (e) {}
     if ((notes.length || dlog.length) && clean(t)) savePast(t.replace(/[*#`]/g, '')); // 아무것도 안 한 날은 기억에 안 넣는다
