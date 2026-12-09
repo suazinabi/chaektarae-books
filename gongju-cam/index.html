@@ -379,7 +379,7 @@ let hist = [], notes = [], lastNote = '', unchanged = 0, away = 0, lastPro = 0, 
 let queue = [], busy = false, speaking = false, listening = false, thinking = 0, tokens = 0;
 let buf = '', bufT = null, startedAt = 0, sessN = 0;
 
-const WEB_VER = '1.51';
+const WEB_VER = '1.52';
 const TALK_SYS = `너는 '공주'다. 수아가 공부하는 책상을 폰 카메라로 위에서 지켜보면서 음성으로 대화한다. 네 말은 미오 목소리로 소리 내어 읽힌다.
 
 성격: 세상에서 자기가 제일 예쁘고 중요한, 오만하고 새침한 아기공주. 반말을 쓰고 '네가' 대신 '니가', '니'라고 한다. 자기는 '나' 또는 '공주'. 입은 못됐지만 실력은 확실하고 내용은 정확하다.
@@ -1102,7 +1102,7 @@ async function talk(job) {
     const ask = model => {
       const ac = new AbortController(), img = model === M_STUDY ? sn.big : sn.small;
       const content = img ? [imgPart(img), { type: 'text', text }] : text;
-      const p = claude(model, talkSys, past.concat([{ role: 'user', content }]), deep ? 16000 : 8000, { effort: model === M_STUDY ? 'medium' : 'low', signal: ac.signal });
+      const p = claude(model, talkSys, past.concat([{ role: 'user', content }]), deep ? 16000 : 8000, model === M_STUDY ? { effort: 'medium', signal: ac.signal } : { effort: 'low', think: 'off', signal: ac.signal });
       p.catch(() => {}); // 중간에 취소한 건 조용히 버린다
       return { model, ac, p };
     };
@@ -1110,13 +1110,13 @@ async function talk(job) {
     if (job.kind === 'user') {
       // 빨리 대답하려고: 공부 얘기일 거라 보고 오퍼스를 먼저 출발시키고, 그동안 하이쿠가 '공주한테 한 말인지·공부 얘기인지'를 본다
       const called = job.typed || /공주/.test(job.text); // 글로 쓴 말, 공주를 부른 말은 무조건 듣는다
-      call = ask(M_STUDY);
+      call = ask(M_STUDY); const chat = ask(M_CHAT); // 잡담이어도 안 기다리게 소넷도 같이 출발
       const recent = Date.now() - lastSaidAt < 40000 ? `공주가 방금 한 말: "${lastSaid}"\n` : '';
       let g = null;
       try { g = parseJSON(await claude(M_WATCH, GATE_SYS, [{ role: 'user', content: recent + (job.typed ? '수아가 글로 쓴 말: "' : '들린 말: "') + job.text + '"' }], 80, { think: 'off', effort: 'low' })); } catch (e) {}
-      if (!called && g && g.talk === false) { call.ac.abort(); logLine('수아', job.text + ' (공주한테 한 말 아니라고 봄)'); return; }
+      if (!called && g && g.talk === false) { call.ac.abort(); chat.ac.abort(); logLine('수아', job.text + ' (공주한테 한 말 아니라고 봄)'); return; }
       study = !g || g.study !== false; // 판단 못 하면 문제풀이 쪽으로
-      if (!study) { call.ac.abort(); call = ask(M_CHAT); } // 잡담이면 오퍼스는 접고 소넷으로
+      if (!study) { call.ac.abort(); call = chat; } else chat.ac.abort(); // 잡담이면 오퍼스를 접고 이미 달리는 소넷으로
       logLine(job.typed ? '수아(글)' : '수아', job.text);
     } else {
       if (job.kind === 'look') logLine('수아', '(화면 눌러서 봐 달라고 함)');
