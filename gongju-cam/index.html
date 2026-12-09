@@ -132,6 +132,9 @@ body.scrmode .zb{display:none!important}
 @media(prefers-reduced-motion:reduce){.ring,.ring.out{transition:none}}
 .vrow input{flex:1;height:48px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:16px "Gowun Dodum",sans-serif;padding:0 12px}
 #tcBox{display:flex;flex-direction:column;gap:10px}
+.qrBox{display:grid;place-items:center;background:#fff;border-radius:16px;padding:14px;min-height:240px}
+.qrBox svg{width:100%;max-width:300px;height:auto}
+.scanV{width:100%;aspect-ratio:3/4;max-height:56vh;object-fit:cover;border-radius:16px;background:#140f18}
 .link{background:none;color:var(--mute);text-decoration:underline;font-size:14px;text-align:left;padding:4px 0;min-height:32px}
 .tclist{display:flex;flex-direction:column;gap:8px;max-height:42vh;overflow-y:auto;overscroll-behavior:contain}
 .tclist:empty{display:none}
@@ -229,8 +232,23 @@ body.scrmode .zb{display:none!important}
       </label>
       <div class="small">넣어 두면 끝낼 때마다 기록이 깃허브 비공개 저장소 gongju-logs에 올라가.</div>
     </div>
+    <div class="sec">
+      <label>다른 기기로 옮기기</label>
+      <div class="row"><button id="qrShow">QR 보여 주기</button><button id="qrScan">QR 찍기</button></div>
+      <div class="small">키가 있는 쪽에서 QR을 띄우고, 받을 쪽에서 찍으면 키·미오가 한 번에 넘어가. QR엔 키가 들어 있으니까 남한테는 보여 주지 마.</div>
+    </div>
     <div class="row"><button id="setCancel">닫기</button><button class="ok" id="setSave">저장</button></div>
     <div class="small" id="ver" style="text-align:center;opacity:.45;margin-top:6px"></div>
+  </div>
+</div>
+
+<div class="sheet" id="qrSheet">
+  <div class="panel">
+    <h2 id="qrTitle">QR</h2>
+    <div class="qrBox" id="qrBox"></div>
+    <video class="scanV" id="scanV" autoplay playsinline muted hidden></video>
+    <div class="small" id="qrNote"></div>
+    <div class="row"><button class="ok" id="qrClose">닫기</button></div>
   </div>
 </div>
 
@@ -352,7 +370,7 @@ let hist = [], notes = [], lastNote = '', unchanged = 0, away = 0, lastPro = 0, 
 let queue = [], busy = false, speaking = false, listening = false, thinking = 0, tokens = 0;
 let buf = '', bufT = null, startedAt = 0, sessN = 0;
 
-const WEB_VER = '1.48';
+const WEB_VER = '1.50';
 const TALK_SYS = `너는 '공주'다. 수아가 공부하는 책상을 폰 카메라로 위에서 지켜보면서 음성으로 대화한다. 네 말은 미오 목소리로 소리 내어 읽힌다.
 
 성격: 세상에서 자기가 제일 예쁘고 중요한, 오만하고 새침한 아기공주. 반말을 쓰고 '네가' 대신 '니가', '니'라고 한다. 자기는 '나' 또는 '공주'. 입은 못됐지만 실력은 확실하고 내용은 정확하다.
@@ -1023,7 +1041,9 @@ function buildLog(summary, ended) {
   const lines = dlog.map(l => '- ' + l.replace(/\n/g, ' ').replace(/\[사진 ([0-9-]+\.jpg)\]/g, '[사진](' + shots + '/$1)'));
   const cam = notes.map(n => '- ' + n.t + ' ' + n.state + (n.problem ? ' [' + n.problem + ']' : '') + ' ' + n.page);
   return '# ' + stamp(st) + ' ' + pad(st.getHours()) + ':' + pad(st.getMinutes()) + ' 공부 (' + mins + '분)' + (ended ? '' : ' — 끝내기 안 누르고 꺼짐') + '\n\n'
-    + '## 요약\n' + (summary || '(요약 없음)') + '\n\n## 대화\n' + (lines.join('\n') || '(대화 없음)') + '\n\n## 카메라 기록\n' + (cam.join('\n') || '(없음)') + '\n\n공주캠 ' + WEB_VER + '\n';
+    + '## 요약\n' + (summary || '(요약 없음)') + '\n\n## 대화\n' + (lines.join('\n') || '(대화 없음)') + '\n\n## 카메라 기록\n' + (cam.join('\n') || '(없음)')
+    + (ended && loadWeak().length ? '\n\n## 반복 약점 (누적)\n' + topWeak(10).map(w => '- ' + w.k + ': ' + w.n + '번, 최근 ' + w.d + (w.ex ? ' — ' + w.ex : '')).join('\n') : '')
+    + '\n\n공주캠 ' + WEB_VER + '\n';
 }
 let sessStart = 0;
 // 앱이 그냥 꺼져도 다음에 켤 때 올릴 수 있게 글 기록은 폰에 계속 저장해 둔다
@@ -1154,16 +1174,49 @@ function savePast(t) {
   const a = loadPast().filter(x => x.d); a.push({ d: stamp(new Date()), t: t.trim() });
   try { localStorage.setItem('gcPast', JSON.stringify(a.slice(-PAST_N))); } catch (e) {}
 }
+/* ---------- 반복 약점: 공부를 끝낼 때마다 실제로 한 실수를 세어 둔다 ---------- */
+const WEAK_N = 20;
+function loadWeak() { let a = []; try { a = JSON.parse(localStorage.getItem('gcWeak') || '[]'); } catch (e) {} return Array.isArray(a) ? a : []; }
+function saveWeak(a) { try { localStorage.setItem('gcWeak', JSON.stringify(a)); } catch (e) {} }
+const topWeak = (k) => loadWeak().slice().sort((x, y) => y.n - x.n || String(y.d).localeCompare(String(x.d))).slice(0, k || 5);
+const WEAK_SYS = `공부 기록에서 수아가 실제로 틀린 것만 뽑는 정리 담당이다. JSON 하나만 출력한다: {"hits":[{"k":"실수 이름","ex":"어디서, 한 줄"}]}
+규칙: 기록에 실수로 분명히 나온 것만. 짐작·조언·공주가 의심만 한 건 빼. 많아야 3개. k는 다음에도 같은 실수면 같은 이름이 되게 짧고 일반적으로(예: "음수 괄호 풀 때 부호", "합성함수 미분에서 속미분 빼먹음", "지문 조건 놓침"). [기존 약점 이름] 중 같은 실수가 있으면 그 이름을 글자 그대로 쓴다. 실수가 없으면 {"hits":[]}.`;
+async function updateWeak(log, talkLog) {
+  const have = loadWeak().map(w => w.k);
+  let r = null;
+  try { r = parseJSON(await claude(M_CHAT, WEAK_SYS, [{ role: 'user', content: '[기존 약점 이름]\n' + (have.join('\n') || '(없음)') + '\n\n[카메라 기록]\n' + log + '\n\n[대화]\n' + talkLog }], 600, { think: 'off', effort: 'low' })); } catch (e) { return []; }
+  const hits = r && Array.isArray(r.hits) ? r.hits.filter(h => h && h.k).slice(0, 3) : [];
+  if (!hits.length) return [];
+  const a = loadWeak(), today = stamp(new Date()), out = [];
+  for (const h of hits) {
+    const k = String(h.k).trim().slice(0, 40), ex = String(h.ex || '').trim().slice(0, 80);
+    let w = a.find(x => x.k.replace(/\s/g, '') === k.replace(/\s/g, ''));
+    if (w) { if (w.d !== today) w.n++; w.d = today; if (ex) w.ex = ex; } // 하루에 같은 실수는 한 번만 센다
+    else { w = { k, n: 1, d: today, ex }; a.push(w); }
+    out.push(w);
+  }
+  a.sort((x, y) => y.n - x.n || String(y.d).localeCompare(String(x.d)));
+  saveWeak(a.slice(0, WEAK_N));
+  return out;
+}
 let talkSys = TALK_SYS;
 function buildTalkSys() {
-  const a = loadPast();
-  talkSys = !a.length ? TALK_SYS : TALK_SYS + '\n\n[지난 공부 기록: 지난번 끝낼 때 공주가 정리한 것. 오래된 것부터]\n'
+  const a = loadPast(), w = topWeak(5);
+  const weakTxt = !w.length ? '' : '\n\n[반복 약점: 공주만 아는 기록. 지금까지 이 실수를 한 횟수]\n' + w.map(x => '- ' + x.k + ': ' + x.n + '번 (최근 ' + x.d + (x.ex ? ', 예: ' + x.ex : '') + ')').join('\n')
+    + '\n같은 실수가 지금 공책에 또 보이면 "또"라고, 몇 번째인지까지 콕 짚는다. 이번엔 안 틀렸으면 아까워하면서 알아봐 준다. 상관없을 땐 꺼내지 않는다.';
+  talkSys = !a.length ? TALK_SYS + weakTxt : TALK_SYS + weakTxt + '\n\n[지난 공부 기록: 지난번 끝낼 때 공주가 정리한 것. 오래된 것부터]\n'
     + a.map(x => (x.d ? x.d + '\n' : '') + x.t).join('\n\n')
     + '\n이건 공주만 알고 있는 기억이다. 지난번 막힌 데랑 같은 실수가 지금 공책에 또 보이면 "또" 그거라고 콕 짚는다. 지난번 막힌 걸 이번엔 해냈으면 아까워하면서 알아봐 준다. 지금 공책이랑 상관없으면 꺼내지 않는다. 기록을 읊거나 요약하지 않는다.';
 }
 const clock = () => { const d = new Date(); return d.getHours() + ':' + String(d.getMinutes()).padStart(2, '0'); };
 
 /* ---------- 세션 ---------- */
+const weakOpen = w => {
+  const t = ['시작해. 근데 ' + w.k + '… 벌써 ' + w.n + '번이거든? 오늘도 하면, 공주 진짜 화낸다.',
+    '펜 들어. 아, 그리고 ' + w.k + '. ' + w.n + '번이나 했으니까, 오늘은 눈 크게 떠.',
+    '보고 있을게. ' + w.k + ', 또 하기만 해 봐~ ' + (w.n + 1) + '번째는 없는 거다?'];
+  return t[Math.floor(Math.random() * t.length)];
+};
 const OPEN = ['보고 있을 테니까… 해 봐.', '시작해. 딴짓하면, 다 보이거든?', '펜 들어! 공주가 지켜본다~', '뭐 해? 첫 줄부터 써.'];
 async function start() {
   if (!S.key) { openSettings(); return; }
@@ -1180,7 +1233,9 @@ async function start() {
   $('#heard').textContent = scrMode() ? (IPAD ? '아이패드로 공부해. 공주는 맥에서 보고 듣고 있어.' : '이제 공부할 앱으로 넘어가. 공주는 뒤에서 듣고 있어.') : S.quiet ? '독서실이야. 물어볼 건 여기 눌러서 써.' : manual() ? '공주 대사를 누르면 공책 사진이 가. 글은 여기 눌러서 써.' : '';
   stopTyping(true);
   if (N) { if (!S.quiet) N.startListening(); } else setErr('앱 밖이라 음성은 안 돼.');
-  say(OPEN[Math.floor(Math.random() * OPEN.length)]);
+  const w0 = !scrMode() && topWeak(1)[0];
+  const recentWeak = w0 && w0.n >= 2 && (Date.now() - new Date(w0.d).getTime()) < 14 * 864e5;
+  say(recentWeak && Math.random() < 0.6 ? weakOpen(w0) : OPEN[Math.floor(Math.random() * OPEN.length)]);
   schedule();
   clearInterval(tickT); tickT = setInterval(status, 1000);
   status();
@@ -1213,6 +1268,14 @@ async function end() {
     try { localStorage.setItem('gcLast', t); } catch (e) {}
     if ((notes.length || dlog.length) && clean(t)) savePast(t.replace(/[*#`]/g, '')); // 아무것도 안 한 날은 기억에 안 넣는다
     summary = t.replace(/[*#`]/g, '').trim();
+    if (notes.length || dlog.length) {
+      const hits = await updateWeak(log, talkLog);
+      const again = hits.filter(w => w.n >= 2);
+      if (again.length) {
+        const add = '\n\n또 나온 실수: ' + again.map(w => w.k + ' (' + w.n + '번째)').join(', ');
+        $('#sum').textContent += add; summary += add;
+      }
+    }
     const first = clean(t.split('\n')[0]);
     if (first && N) {
       if (useTc()) speakTc(first, '');
@@ -1360,13 +1423,85 @@ window.onImport = j => {
   const keep = { src: S.src };
   Object.assign(S, d.S, keep); save();
   if (Array.isArray(d.past) && d.past.length) { try { localStorage.setItem('gcPast', JSON.stringify(d.past)); } catch (e) {} }
+  if (Array.isArray(d.weak) && d.weak.length) saveWeak(d.weak);
   if (S.tcKey && !(S.tcVoice && S.tcVoice.name === VOICE_NAME)) ensureMio(S.tcKey);
   $('#setSheet').classList.remove('open'); applyVoice();
   setErr(''); $('#line').textContent = '설정 옮겨 왔어.';
   if (!running) { setErr('설정 옮겨 왔어. 키도, 지난 공부 기억도.'); setTimeout(() => setErr(''), 5000); }
 };
+/* ---------- QR로 다른 기기에 옮기기 ---------- */
+// QR엔 키·미오·간격·장소만 넣는다(글자 수가 많으면 QR이 빽빽해져서 안 찍힌다)
+function loadJs(src) { return new Promise((res, rej) => { const t = document.createElement('script'); t.src = src; t.onload = res; t.onerror = () => rej(new Error('인터넷이 안 돼서 QR 도구를 못 불러왔어.')); document.head.appendChild(t); }); }
+let scanT = 0, scanStream = null, scanOwn = false;
+async function qrShow() {
+  S.key = $('#key').value.trim() || S.key; S.tcKey = $('#tcKey').value.trim() || S.tcKey; S.ghKey = $('#ghKey').value.trim() || S.ghKey || '';
+  if (!S.key && !S.tcKey && !S.ghKey) { $('#qrNote').textContent = ''; setErr('옮길 키가 없어. 키부터 넣어.'); return; }
+  const data = 'GCQR1:' + JSON.stringify({ k: S.key || '', t: S.tcKey || '', v: S.tcVoice ? { i: S.tcVoice.id, m: S.tcVoice.model } : null, g: S.ghKey || '', iv: S.interval, q: !!S.quiet });
+  $('#qrTitle').textContent = 'QR 보여 주기'; $('#scanV').hidden = true; $('#qrBox').hidden = false;
+  $('#qrBox').textContent = '만드는 중…'; $('#qrNote').textContent = '받을 기기에서 설정 > QR 찍기로 이걸 찍어. 다 옮기면 닫아.';
+  $('#qrSheet').classList.add('open');
+  try {
+    if (!window.qrcode) await loadJs('https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js');
+    const q = window.qrcode(0, 'L'); q.addData(data); q.make();
+    $('#qrBox').innerHTML = q.createSvgTag({ cellSize: 6, margin: 2, scalable: true });
+  } catch (e) { $('#qrBox').textContent = e.message; }
+}
+function qrApply(txt) {
+  let d = null; try { d = JSON.parse(txt.slice(6)); } catch (e) {}
+  if (!d) return false;
+  if (d.k) S.key = d.k; if (d.t) S.tcKey = d.t; if (d.g) S.ghKey = d.g;
+  if (d.v && d.v.i) { S.tcVoice = { id: d.v.i, name: VOICE_NAME, model: d.v.m || 'ssfm-v30' }; tcOff = false; }
+  if (typeof d.iv === 'number') S.interval = d.iv; if (typeof d.q === 'boolean') S.quiet = d.q;
+  save(); applyVoice(); if (N && N.setQuiet) N.setQuiet(!!S.quiet);
+  if (S.tcKey && !(S.tcVoice && S.tcVoice.id)) ensureMio(S.tcKey);
+  return true;
+}
+function scanStop() {
+  clearTimeout(scanT); scanT = 0;
+  if (scanOwn && scanStream) { try { scanStream.getTracks().forEach(t => t.stop()); } catch (e) {} if (stream === scanStream) stream = null; }
+  scanStream = null; scanOwn = false; $('#scanV').srcObject = null;
+}
+async function qrScan() {
+  $('#qrTitle').textContent = 'QR 찍기'; $('#qrBox').hidden = true; $('#scanV').hidden = false;
+  $('#qrNote').textContent = '카메라 켜는 중…'; $('#qrSheet').classList.add('open');
+  try {
+    if (stream && stream.active) { scanStream = stream; scanOwn = false; }
+    else { scanStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 960 } }, audio: false }); scanOwn = true; }
+  } catch (e) { $('#qrNote').textContent = '카메라를 못 켰어. 카메라 권한을 허용해.'; return; }
+  const v = $('#scanV'); v.srcObject = scanStream; v.play().catch(() => {});
+  $('#qrNote').textContent = '다른 기기에 띄운 QR을 화면 가운데에 맞춰.';
+  let det = null;
+  try { if ('BarcodeDetector' in window && (await BarcodeDetector.getSupportedFormats()).includes('qr_code')) det = new BarcodeDetector({ formats: ['qr_code'] }); } catch (e) {}
+  if (!det && !window.jsQR) { try { await loadJs('https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js'); } catch (e) { $('#qrNote').textContent = e.message; return; } }
+  const c = document.createElement('canvas'), x = c.getContext('2d', { willReadFrequently: true });
+  const tick = async () => {
+    if (!scanStream) return;
+    let txt = '';
+    try {
+      if (v.videoWidth) {
+        if (det) { const r = await det.detect(v); txt = r[0] && r[0].rawValue || ''; }
+        else { const sc = Math.min(1, 800 / Math.max(v.videoWidth, v.videoHeight)); c.width = Math.round(v.videoWidth * sc); c.height = Math.round(v.videoHeight * sc); x.drawImage(v, 0, 0, c.width, c.height); const r = window.jsQR(x.getImageData(0, 0, c.width, c.height).data, c.width, c.height); txt = r && r.data || ''; }
+      }
+    } catch (e) {}
+    if (txt.startsWith('GCQR1:')) {
+      if (qrApply(txt)) {
+        scanStop(); $('#qrSheet').classList.remove('open');
+        if ($('#setSheet').classList.contains('open')) openSettings();
+        setErr('키 가져왔어. 이제 시작 눌러.'); setTimeout(() => setErr(''), 5000);
+        if (!scrMode() && !stream) camOn();
+        return;
+      }
+    } else if (txt) $('#qrNote').textContent = '그건 공주캠 QR이 아니야.';
+    scanT = setTimeout(tick, 250);
+  };
+  tick();
+}
+$('#qrShow').addEventListener('click', qrShow);
+$('#qrScan').addEventListener('click', qrScan);
+$('#qrClose').addEventListener('click', () => { scanStop(); $('#qrSheet').classList.remove('open'); $('#qrBox').innerHTML = ''; });
 // 폰 뒤로 가기: 열린 창부터 닫는다. 닫을 게 없으면 앱은 뒤로 숨기만 한다(공주는 계속 듣는다)
 window.onBack = () => {
+  if ($('#qrSheet').classList.contains('open')) { $('#qrClose').click(); return true; }
   if ($('#setSheet').classList.contains('open')) { $('#setCancel').click(); return true; }
   if ($('#sumSheet').classList.contains('open')) { $('#sumSheet').classList.remove('open'); return true; }
   if ($('#thumb').classList.contains('zoom')) { $('#thumb').classList.remove('zoom'); return true; }
