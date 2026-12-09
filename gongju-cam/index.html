@@ -403,7 +403,7 @@ let hist = [], notes = [], lastNote = '', unchanged = 0, away = 0, lastPro = 0, 
 let queue = [], busy = false, speaking = false, listening = false, thinking = 0, tokens = 0;
 let buf = '', bufT = null, startedAt = 0, sessN = 0;
 
-const WEB_VER = '1.60';
+const WEB_VER = '1.61';
 const TALK_SYS = `너는 '공주'다. 수아가 공부하는 책상을 폰 카메라로 위에서 지켜보면서 음성으로 대화한다. 네 말은 미오 목소리로 소리 내어 읽힌다.
 
 성격: 세상에서 자기가 제일 예쁘고 중요한, 오만하고 새침한 아기공주. 반말을 쓰고 '네가' 대신 '니가', '니'라고 한다. 자기는 '나' 또는 '공주'. 입은 못됐지만 실력은 확실하고 내용은 정확하다.
@@ -1549,6 +1549,20 @@ $('#endSum').addEventListener('click', () => { $('#endSheet').classList.remove('
 $('#endQuick').addEventListener('click', () => { $('#endSheet').classList.remove('open'); end(true); });
 $('#endBack').addEventListener('click', () => $('#endSheet').classList.remove('open'));
 $('#detail').addEventListener('click', e => e.stopPropagation()); // 화면용 글을 누를 땐 사진 안 보냄
+// 공주가 말하는 중에 화면(버튼·글쓰기 칸 빼고)을 톡 누르면 바로 입 다물고 니 말을 듣는다
+function interrupt() {
+  if (!running || paused || !speaking) return false;
+  hush(); speaking = false; jsRelease();
+  queue = queue.filter(j => j.kind === 'user'); // 밀려 있던 혼잣말 대사는 버리고, 니가 한 말만 남긴다
+  if (N && !S.quiet && !typing) N.startListening();
+  logLine('수아', '(화면 눌러서 공주 말 끊음)');
+  status(); pump();
+  return true;
+}
+$('.sess').addEventListener('click', e => {
+  if (!speaking || e.target.closest('button,#heard,#typeF,#seen')) return;
+  if (interrupt()) { e.stopPropagation(); e.preventDefault(); }
+}, true);
 $('#sayBox').addEventListener('click', look);
 $('#seen').addEventListener('click', e => { e.stopPropagation(); $('#seen').classList.toggle('big'); }); // 말하는 중에 눌러도 안 끊고, 다 말한 다음에 본다
 // 작은 화면: 누르면 크게. 크게 본 화면: 영상을 누르면 그 자리에 초점, 아래 안내 줄이나 영상 바깥을 누르면 작게
