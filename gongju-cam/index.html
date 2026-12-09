@@ -90,6 +90,12 @@ body.typing .detail{max-height:20vh}
 .thumb{width:96px;height:128px;border-radius:14px;overflow:hidden;background:#140f18;border:1px solid var(--line);flex:none;position:relative}
 .thumb video{width:100%;height:100%;object-fit:cover}
 .thumb .tip{display:none}
+/* 카메라 확대 */
+.frame,.thumb.zoom{touch-action:none}
+.zb{position:absolute;top:12px;right:12px;z-index:3;min-width:52px;height:36px;padding:0 12px;border-radius:18px;background:rgba(20,15,24,.72);border:1px solid var(--line);color:var(--ink);font-size:15px}
+.thumb .zb{display:none}
+.thumb.zoom .zb{display:block;top:14px;right:14px}
+body.scrmode .zb{display:none!important}
 .thumb.zoom{position:fixed;inset:12px;width:auto;height:auto;z-index:5;border-radius:22px;background:#0d0a10;box-shadow:0 0 0 100vmax rgba(10,7,12,.75)}
 .thumb.zoom video{object-fit:contain}
 .thumb.zoom .tip{display:block;position:absolute;left:0;right:0;bottom:0;padding:14px 16px;font-size:15px;text-align:center;background:linear-gradient(transparent,rgba(13,10,16,.92))}
@@ -159,6 +165,7 @@ body.typing .detail{max-height:20vh}
 <section class="stage">
   <div class="frame" id="frame">
     <video id="cam" autoplay playsinline muted></video>
+    <button class="zb" type="button" aria-label="카메라 확대">1×</button>
     <div class="empty" id="camEmpty">카메라 켜는 중…</div>
     <div class="hint">공책이 화면에 꽉 차게 맞춰. 글씨가 읽혀야 공주가 봐 주지.</div>
     <div class="scr"><b>니 폰 화면을 볼게</b><span>시작 누르고 '화면 공유'를 허락해. 그다음 공부할 앱으로 넘어가서 말로 물어보면 돼. 공주캠은 뒤에서 계속 듣고 있어.</span><span>화면에 뜬 알림이나 카톡도 같이 보이니까, 볼 거 아니면 알림은 꺼 둬.</span></div>
@@ -179,7 +186,7 @@ body.typing .detail{max-height:20vh}
     </form>
   </div>
   <div class="dock">
-    <div class="thumb" id="thumb" role="button" aria-label="카메라 크게 보기"><img id="scrImg" alt=""><div class="tip">흐린 데 누르면 초점 맞춰. 여기 누르면 작아져.</div></div>
+    <div class="thumb" id="thumb" role="button" aria-label="카메라 크게 보기"><img id="scrImg" alt=""><button class="zb" type="button" aria-label="카메라 확대">1×</button><div class="tip">흐린 데 누르면 초점 맞춰. 여기 누르면 작아져.</div></div>
     <div class="ctl">
       <button id="pause">잠깐 멈춤</button>
       <button class="end" id="end">끝내기</button>
@@ -323,7 +330,7 @@ const M_WATCH = 'claude-haiku-5-5';
 // 잡담은 소넷, 문제풀이는 오퍼스. 알아서 고른다
 const M_CHAT = 'claude-sonnet-5-5', M_STUDY = 'claude-opus-5-5';
 
-const DEF = { key: '', interval: 60, voice: null, pitch: 1, rate: 1.08, brain: 'opus', vmode: 'phone', tcKey: '', tcVoice: null, tcPitch: 0, tcTempo: 1, tcPause: 0.4, quiet: false, tcLike: [], tcHide: [], src: 'cam' };
+const DEF = { key: '', interval: 60, voice: null, pitch: 1, rate: 1.08, brain: 'opus', vmode: 'phone', tcKey: '', tcVoice: null, tcPitch: 0, tcTempo: 1, tcPause: 0.4, quiet: false, tcLike: [], tcHide: [], src: 'cam', zoom: 1 };
 // 설정은 화면 저장소와 안드로이드 저장소 두 군데에 둔다. 한쪽이 비어도 다른 쪽에서 살린다
 const S = (() => {
   let a = null, b = null;
@@ -349,7 +356,7 @@ let hist = [], notes = [], lastNote = '', unchanged = 0, away = 0, lastPro = 0, 
 let queue = [], busy = false, speaking = false, listening = false, thinking = 0, tokens = 0;
 let buf = '', bufT = null, startedAt = 0, sessN = 0;
 
-const WEB_VER = '1.42';
+const WEB_VER = '1.43';
 const TALK_SYS = `너는 '공주'다. 수아가 공부하는 책상을 폰 카메라로 위에서 지켜보면서 음성으로 대화한다. 네 말은 미오 목소리로 소리 내어 읽힌다.
 
 성격: 세상에서 자기가 제일 예쁘고 중요한, 오만하고 새침한 아기공주. 반말을 쓰고 '네가' 대신 '니가', '니'라고 한다. 자기는 '나' 또는 '공주'. 입은 못됐지만 실력은 확실하고 내용은 정확하다.
@@ -453,6 +460,7 @@ async function camOn() {
     $('#cam').srcObject = stream;
     try { stream.getVideoTracks()[0].applyConstraints({ advanced: [{ focusMode: 'continuous' }] }).catch(() => {}); } catch (e) {}
     $('#camEmpty').style.display = 'none';
+    setZoom(S.zoom || 1, true); setTimeout(() => setZoom(S.zoom || 1, true), 400); // 카메라가 막 켜졌을 땐 확대를 안 받기도 해서 한 번 더
     return true;
   } catch (e) {
     $('#camEmpty').textContent = '카메라를 못 켰어. 앱 권한에서 카메라를 허용해.';
@@ -513,6 +521,52 @@ async function tapFocus(box, e) {
   return focusAt(p);
 }
 
+/* ---------- 확대 ---------- */
+// 폰 카메라가 확대를 받아 주면 카메라로(화질 그대로), 안 받아 주거나 한계를 넘으면 나머지는 가운데를 잘라서 키운다
+const ZMAX = 4, ZSTEPS = [1, 1.5, 2, 3];
+let digi = 1, hwBad = false, pinchAt = 0, zSaveT = 0;
+function zoomCaps() {
+  if (hwBad) return null;
+  const tr = stream && stream.getVideoTracks()[0];
+  if (!tr || !tr.getCapabilities) return null;
+  let c = {}; try { c = tr.getCapabilities() || {}; } catch (e) {}
+  return c.zoom && c.zoom.max > c.zoom.min ? { tr, min: c.zoom.min, max: c.zoom.max } : null;
+}
+function setZoom(z, quiet) {
+  z = Math.max(1, Math.min(ZMAX, +z || 1));
+  const h = zoomCaps();
+  if (h) {
+    const hz = Math.max(h.min, Math.min(h.max, z));
+    digi = z / Math.max(1, hz);
+    h.tr.applyConstraints({ advanced: [{ zoom: hz }] }).catch(() => { hwBad = true; setZoom(z, true); });
+  } else digi = z;
+  $('#cam').style.transform = digi > 1.001 ? 'scale(' + digi.toFixed(3) + ')' : '';
+  S.zoom = z;
+  document.querySelectorAll('.zb').forEach(b => b.textContent = (Math.round(z * 10) / 10) + '×');
+  if (!quiet) { clearTimeout(zSaveT); zSaveT = setTimeout(save, 300); }
+}
+document.querySelectorAll('.zb').forEach(b => b.addEventListener('click', e => {
+  e.stopPropagation();
+  const cur = S.zoom || 1, next = ZSTEPS.find(x => x > cur + 0.05);
+  setZoom(next || 1);
+}));
+// 두 손가락으로 벌리고 오므리기
+function pinchable(el) {
+  const pts = new Map(); let d0 = 0, z0 = 1;
+  const dist = () => { const [a, b] = [...pts.values()]; return Math.hypot(a.x - b.x, a.y - b.y); };
+  el.addEventListener('pointerdown', e => { pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); if (pts.size === 2) { d0 = dist(); z0 = S.zoom || 1; } });
+  el.addEventListener('pointermove', e => {
+    if (!pts.has(e.pointerId)) return;
+    pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pts.size === 2 && d0 > 10) { setZoom(z0 * dist() / d0, true); pinchAt = Date.now(); }
+  });
+  const up = e => { pts.delete(e.pointerId); if (pts.size < 2 && d0) { d0 = 0; save(); } };
+  el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
+  // 벌리다 손 뗀 걸 '누르기'(초점·작게 보기)로 치지 않게
+  el.addEventListener('click', e => { if (Date.now() - pinchAt < 500) { e.stopImmediatePropagation(); e.preventDefault(); } }, true);
+}
+pinchable($('#frame')); pinchable($('#thumb'));
+
 /* ---------- 폰 화면 ---------- */
 const canScreen = () => !!(N && N.screenStart && N.screenShot);
 const scrMode = () => S.src === 'screen' && canScreen();
@@ -549,10 +603,11 @@ function grab(maxSide, q) {
   if (scrMode()) return shotScreen(maxSide, q);
   const v = $('#cam');
   if (!v.videoWidth) return null;
-  const sc = Math.min(1, (maxSide || 1568) / Math.max(v.videoWidth, v.videoHeight));
+  const cw = v.videoWidth / digi, ch = v.videoHeight / digi; // 디지털 확대면 화면에 보이는 가운데만
+  const sc = Math.min(1, (maxSide || 1568) / Math.max(cw, ch));
   const c = document.createElement('canvas');
-  c.width = Math.round(v.videoWidth * sc); c.height = Math.round(v.videoHeight * sc);
-  c.getContext('2d').drawImage(v, 0, 0, c.width, c.height);
+  c.width = Math.round(cw * sc); c.height = Math.round(ch * sc);
+  c.getContext('2d').drawImage(v, (v.videoWidth - cw) / 2, (v.videoHeight - ch) / 2, cw, ch, 0, 0, c.width, c.height);
   return c.toDataURL('image/jpeg', q || 0.82).split(',')[1];
 }
 // 말이 끝난 순간(누른 순간)의 공책을 그 자리에서 찍어 둔다. 공주가 앞의 말을 하는 동안 공책이 바뀌어도 이 사진을 본다
