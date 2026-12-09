@@ -242,6 +242,15 @@ body.scrmode .zb{display:none!important}
   </div>
 </div>
 
+<div class="sheet" id="endSheet">
+  <div class="panel">
+    <h2>끝낼 거야?</h2>
+    <div class="small">정리하면 공주가 오늘 한 거랑 또 나온 실수를 짚어 줘(소넷이라 몇 원 수준). 그냥 끝내면 돈 안 들고 바로 끝나. 기록은 둘 다 저장돼.</div>
+    <div class="row"><button id="endQuick">그냥 끝내기</button><button class="ok" id="endSum">정리하고 끝내기</button></div>
+    <button class="link" id="endBack" style="text-align:center">계속할래</button>
+  </div>
+</div>
+
 <div class="sheet" id="qrSheet">
   <div class="panel">
     <h2 id="qrTitle">QR</h2>
@@ -370,7 +379,7 @@ let hist = [], notes = [], lastNote = '', unchanged = 0, away = 0, lastPro = 0, 
 let queue = [], busy = false, speaking = false, listening = false, thinking = 0, tokens = 0;
 let buf = '', bufT = null, startedAt = 0, sessN = 0;
 
-const WEB_VER = '1.50';
+const WEB_VER = '1.51';
 const TALK_SYS = `너는 '공주'다. 수아가 공부하는 책상을 폰 카메라로 위에서 지켜보면서 음성으로 대화한다. 네 말은 미오 목소리로 소리 내어 읽힌다.
 
 성격: 세상에서 자기가 제일 예쁘고 중요한, 오만하고 새침한 아기공주. 반말을 쓰고 '네가' 대신 '니가', '니'라고 한다. 자기는 '나' 또는 '공주'. 입은 못됐지만 실력은 확실하고 내용은 정확하다.
@@ -675,7 +684,7 @@ async function claude(model, system, messages, max_tokens, opt) {
     const r = await fetch('https://api.anthropic.com/v1/messages', {
       method: 'POST',
       headers: { 'content-type': 'application/json', 'x-api-key': S.key, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' },
-      body: JSON.stringify(body)
+      body: JSON.stringify(body), signal: opt.signal
     });
     let j = null; try { j = await r.json(); } catch (e) {}
     if (r.ok && j) {
@@ -1080,33 +1089,42 @@ async function talk(job) {
   const mySess = sessN;
   try {
     if (job.kind === 'user') lastHeard = job.text;
-    let study = true;
-    if (job.kind === 'user') {
-      const recent = Date.now() - lastSaidAt < 40000 ? `공주가 방금 한 말: "${lastSaid}"\n` : '';
-      let g = null;
-      try { g = parseJSON(await claude(M_WATCH, GATE_SYS, [{ role: 'user', content: recent + (job.typed ? '수아가 글로 쓴 말: "' : '들린 말: "') + job.text + '"' }], 80, { think: 'off', effort: 'low' })); } catch (e) {}
-      const called = job.typed || /공주/.test(job.text); // 글로 쓴 말, 공주를 부른 말은 무조건 듣는다
-      if (!called && g && g.talk === false) { logLine('수아', job.text + ' (공주한테 한 말 아니라고 봄)'); return; }
-      study = !g || g.study !== false; // 판단 못 하면 문제풀이 쪽으로
-    }
-    if (job.kind === 'user') logLine(job.typed ? '수아(글)' : '수아', job.text);
-    else if (job.kind === 'look') logLine('수아', '(화면 눌러서 봐 달라고 함)');
-    // 잡담은 소넷·노력 낮음·사진 작게, 공부 얘기는 오퍼스·보통, 풀이를 제대로 봐야 하는 순간(눌러서 보기, 실수, 막힘)은 오퍼스·높음
+    // 공부 얘기는 오퍼스·보통, 잡담은 소넷·사진 작게, 풀이를 제대로 봐야 하는 순간(눌러서 보기, 실수, 막힘)도 오퍼스·보통
     const deep = job.kind === 'look' || (job.kind === 'pro' && /실수|붙잡고|막혔/.test(job.reason));
-    if (job.kind === 'pro') study = !/딴짓/.test(job.reason);
-    const model = deep || study ? M_STUDY : M_CHAT;
+    let study = job.kind === 'pro' ? !/딴짓/.test(job.reason) : true;
     const sn = job.snap || snapAll();
-    const img = model === M_STUDY ? sn.big : sn.small;
-    const shotB64 = model === M_STUDY ? sn.shot : null; // 기록용: 공주한테 보낸 바로 그 화면
     const memo = `[카메라 메모: ${lastNote || '아직 없음'}]\n` + (S.quiet ? '[독서실: 수아는 소리 내 말을 못 한다. 글로 써서 보내거나, 공책에 너한테 쓴 질문이나 물음표 표시로 묻는다. 그게 보이면 그것부터 대답해. 대답은 귓속말처럼 짧게.]\n' : '');
     const text = job.kind === 'user' ? memo + (job.typed ? '수아(글): ' : '수아: ') + job.text
       : job.kind === 'look' ? memo + (scrMode() ? '[시스템: 수아가 공주 대사를 눌러서 지금 화면을 봐 달라고 했다.' : '[시스템: 수아가 화면을 눌러서 지금 공책을 봐 달라고 했다.')+' 사진을 직접 보고 지금 제일 중요한 거 하나만 말해. 틀린 데가 있으면 그게 제일 중요하다. 이번엔 SILENT 금지.]'
       : memo + `[시스템: ${job.reason}. 수아는 아무 말도 안 했다. 지금 말을 걸지 판단해.]`;
     const past = hist.slice(-8);
     while (past.length && past[0].role !== 'user') past.shift();
-    const content = img ? [imgPart(img), { type: 'text', text }] : text;
-    let reply = await claude(model, talkSys, past.concat([{ role: 'user', content }]),
-      deep ? 16000 : 8000, { effort: deep ? 'high' : model === M_STUDY ? 'medium' : 'low' });
+    const ask = model => {
+      const ac = new AbortController(), img = model === M_STUDY ? sn.big : sn.small;
+      const content = img ? [imgPart(img), { type: 'text', text }] : text;
+      const p = claude(model, talkSys, past.concat([{ role: 'user', content }]), deep ? 16000 : 8000, { effort: model === M_STUDY ? 'medium' : 'low', signal: ac.signal });
+      p.catch(() => {}); // 중간에 취소한 건 조용히 버린다
+      return { model, ac, p };
+    };
+    let call;
+    if (job.kind === 'user') {
+      // 빨리 대답하려고: 공부 얘기일 거라 보고 오퍼스를 먼저 출발시키고, 그동안 하이쿠가 '공주한테 한 말인지·공부 얘기인지'를 본다
+      const called = job.typed || /공주/.test(job.text); // 글로 쓴 말, 공주를 부른 말은 무조건 듣는다
+      call = ask(M_STUDY);
+      const recent = Date.now() - lastSaidAt < 40000 ? `공주가 방금 한 말: "${lastSaid}"\n` : '';
+      let g = null;
+      try { g = parseJSON(await claude(M_WATCH, GATE_SYS, [{ role: 'user', content: recent + (job.typed ? '수아가 글로 쓴 말: "' : '들린 말: "') + job.text + '"' }], 80, { think: 'off', effort: 'low' })); } catch (e) {}
+      if (!called && g && g.talk === false) { call.ac.abort(); logLine('수아', job.text + ' (공주한테 한 말 아니라고 봄)'); return; }
+      study = !g || g.study !== false; // 판단 못 하면 문제풀이 쪽으로
+      if (!study) { call.ac.abort(); call = ask(M_CHAT); } // 잡담이면 오퍼스는 접고 소넷으로
+      logLine(job.typed ? '수아(글)' : '수아', job.text);
+    } else {
+      if (job.kind === 'look') logLine('수아', '(화면 눌러서 봐 달라고 함)');
+      call = ask(deep || study ? M_STUDY : M_CHAT);
+    }
+    const model = call.model;
+    const shotB64 = model === M_STUDY ? sn.shot : null; // 기록용: 공주한테 보낸 바로 그 화면
+    let reply = await call.p;
     if (mySess !== sessN || !running) return; // 기다리는 사이에 끝냈으면 버린다
     const silent = !reply || /^\s*SILENT\b/i.test(reply);
     if (job.kind === 'pro') lastPro = Date.now(); // 조용히 넘어가도 3분은 쉰다. 안 그러면 같은 의심으로 매분 오퍼스를 부른다
@@ -1247,7 +1265,7 @@ function togglePause() {
   else { if (N && !S.quiet) N.startListening(); schedule(); lastPro = Date.now(); }
   status();
 }
-async function end() {
+async function end(quick) {
   running = false; paused = false; sessN++;
   stopTyping(true);
   $('#pause').textContent = '잠깐 멈춤';
@@ -1261,15 +1279,18 @@ async function end() {
   const talkLog = dlog.join('\n') || '(대화 없음)';
   let summary = '';
   $('#saveNote').textContent = '';
-  try {
-    const t = await claude(M_STUDY, TALK_SYS.split('\n\n').slice(0, 2).join('\n\n') + '\n이번엔 화면에 글로 보여 주고 짧게 읽어 준다.',
+  if (quick) { $('#sum').textContent = '정리 안 하고 끝냈어. 기록은 남겨 뒀어.'; summary = '(정리 안 하고 끝냄)'; }
+  // 정리는 소넷으로(오퍼스는 돈 아까움). 약점 세기도 같이 출발시켜서 기다리는 시간을 줄인다
+  const weakP = !quick && (notes.length || dlog.length) ? updateWeak(log, talkLog) : Promise.resolve([]);
+  if (!quick) try {
+    const t = await claude(M_CHAT, TALK_SYS.split('\n\n').slice(0, 2).join('\n\n') + '\n이번엔 화면에 글로 보여 주고 짧게 읽어 준다.',
       [{ role: 'user', content: `공부 ${mins}분 끝. 아래 기록으로 정리해.\n형식: 첫 줄에 오늘 한 거 한 줄. 그다음 "막힌 데"로 최대 3개, 각 한 줄. 마지막 줄에 "다음엔" 하나. 공주 말투, 기호·이모지 없이, 기록에 없는 건 지어내지 마.\n\n[카메라 기록]\n${log}\n\n[대화]\n${talkLog}` }], 1500, { think: 'off', effort: 'low' });
     $('#sum').textContent = clean(t.replace(/\n{3,}/g, '\n\n')) === '' ? '정리할 게 없네.' : t.replace(/[*#`]/g, '');
     try { localStorage.setItem('gcLast', t); } catch (e) {}
     if ((notes.length || dlog.length) && clean(t)) savePast(t.replace(/[*#`]/g, '')); // 아무것도 안 한 날은 기억에 안 넣는다
     summary = t.replace(/[*#`]/g, '').trim();
     if (notes.length || dlog.length) {
-      const hits = await updateWeak(log, talkLog);
+      const hits = await weakP;
       const again = hits.filter(w => w.n >= 2);
       if (again.length) {
         const add = '\n\n또 나온 실수: ' + again.map(w => w.k + ' (' + w.n + '번째)').join(', ');
@@ -1404,7 +1425,10 @@ $('#setCancel').addEventListener('click', () => { applyVoice(); $('#setSheet').c
 $('#gear').addEventListener('click', openSettings);
 $('#start').addEventListener('click', start);
 $('#pause').addEventListener('click', togglePause);
-$('#end').addEventListener('click', end);
+$('#end').addEventListener('click', () => { if (running) $('#endSheet').classList.add('open'); });
+$('#endSum').addEventListener('click', () => { $('#endSheet').classList.remove('open'); end(false); });
+$('#endQuick').addEventListener('click', () => { $('#endSheet').classList.remove('open'); end(true); });
+$('#endBack').addEventListener('click', () => $('#endSheet').classList.remove('open'));
 $('#detail').addEventListener('click', e => e.stopPropagation()); // 화면용 글을 누를 땐 사진 안 보냄
 $('#sayBox').addEventListener('click', look); // 말하는 중에 눌러도 안 끊고, 다 말한 다음에 본다
 // 작은 화면: 누르면 크게. 크게 본 화면: 영상을 누르면 그 자리에 초점, 아래 안내 줄이나 영상 바깥을 누르면 작게
@@ -1501,6 +1525,7 @@ $('#qrScan').addEventListener('click', qrScan);
 $('#qrClose').addEventListener('click', () => { scanStop(); $('#qrSheet').classList.remove('open'); $('#qrBox').innerHTML = ''; });
 // 폰 뒤로 가기: 열린 창부터 닫는다. 닫을 게 없으면 앱은 뒤로 숨기만 한다(공주는 계속 듣는다)
 window.onBack = () => {
+  if ($('#endSheet').classList.contains('open')) { $('#endSheet').classList.remove('open'); return true; }
   if ($('#qrSheet').classList.contains('open')) { $('#qrClose').click(); return true; }
   if ($('#setSheet').classList.contains('open')) { $('#setCancel').click(); return true; }
   if ($('#sumSheet').classList.contains('open')) { $('#sumSheet').classList.remove('open'); return true; }
