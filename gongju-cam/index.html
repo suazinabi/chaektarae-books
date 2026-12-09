@@ -379,7 +379,7 @@ let hist = [], notes = [], lastNote = '', unchanged = 0, away = 0, lastPro = 0, 
 let queue = [], busy = false, speaking = false, listening = false, thinking = 0, tokens = 0;
 let buf = '', bufT = null, startedAt = 0, sessN = 0;
 
-const WEB_VER = '1.53';
+const WEB_VER = '1.54';
 const TALK_SYS = `너는 '공주'다. 수아가 공부하는 책상을 폰 카메라로 위에서 지켜보면서 음성으로 대화한다. 네 말은 미오 목소리로 소리 내어 읽힌다.
 
 성격: 세상에서 자기가 제일 예쁘고 중요한, 오만하고 새침한 아기공주. 반말을 쓰고 '네가' 대신 '니가', '니'라고 한다. 자기는 '나' 또는 '공주'. 입은 못됐지만 실력은 확실하고 내용은 정확하다.
@@ -680,12 +680,14 @@ async function claude(model, system, messages, max_tokens, opt) {
     else body.thinking = { type: /sonnet/.test(model) ? 'between_tools' : 'disabled' };
   }
   if (opt.effort) body.output_config = { effort: opt.effort };
+  if (opt.onText) body.stream = true; // 글자가 오는 대로 받는다(요금은 같다)
   for (let tryN = 0; tryN < 3; tryN++) {
     const r = await fetch('https://api.anthropic.com/v1/messages', {
       method: 'POST',
       headers: { 'content-type': 'application/json', 'x-api-key': S.key, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' },
       body: JSON.stringify(body), signal: opt.signal
     });
+    if (r.ok && body.stream && r.body) return readStream(r, opt.onText);
     let j = null; try { j = await r.json(); } catch (e) {}
     if (r.ok && j) {
       if (j.usage) tokens += (j.usage.input_tokens || 0) + (j.usage.output_tokens || 0);
@@ -703,6 +705,28 @@ async function claude(model, system, messages, max_tokens, opt) {
     throw new Error(msg);
   }
   throw new Error('대답을 못 받았어');
+}
+// 스트리밍 대답 읽기: 글자가 올 때마다 onText(지금까지 온 전체 글)
+async function readStream(r, onText) {
+  const rd = r.body.getReader(), dec = new TextDecoder();
+  let buf = '', text = '', stop = '';
+  for (;;) {
+    const { value, done } = await rd.read();
+    if (done) break;
+    buf += dec.decode(value, { stream: true });
+    let i;
+    while ((i = buf.indexOf('\n')) >= 0) {
+      const line = buf.slice(0, i).trim(); buf = buf.slice(i + 1);
+      if (!line.startsWith('data:')) continue;
+      let ev = null; try { ev = JSON.parse(line.slice(5)); } catch (e) { continue; }
+      if (ev.type === 'content_block_delta' && ev.delta && ev.delta.type === 'text_delta') { text += ev.delta.text; try { onText(text); } catch (e) {} }
+      else if (ev.type === 'message_start' && ev.message && ev.message.usage) tokens += ev.message.usage.input_tokens || 0;
+      else if (ev.type === 'message_delta') { if (ev.usage) tokens += ev.usage.output_tokens || 0; if (ev.delta && ev.delta.stop_reason) stop = ev.delta.stop_reason; }
+      else if (ev.type === 'error') throw new Error((ev.error && ev.error.message) || '대답이 중간에 끊겼어');
+    }
+  }
+  text = text.trim();
+  return stop === 'max_tokens' ? wholeSentences(text) : text;
 }
 // 한도에 걸려 잘렸으면 끝난 문장까지만 남긴다
 function wholeSentences(t) {
@@ -1099,10 +1123,22 @@ async function talk(job) {
       : memo + `[시스템: ${job.reason}. 수아는 아무 말도 안 했다. 지금 말을 걸지 판단해.]`;
     const past = hist.slice(-8);
     while (past.length && past[0].role !== 'user') past.shift();
+    // 대답 전체(화면용 긴 풀이까지)를 기다리지 않고, 귀로 듣는 말이 다 오면 바로 말한다
+    let early = false;
+    const onText = t => {
+      if (early || mySess !== sessN || !running || paused) return;
+      const head = t.trimStart();
+      if ('SILENT'.startsWith(head.slice(0, 6).toUpperCase()) || /^SILENT/i.test(head)) return; // SILENT일 수도 있으면 기다린다
+      const cut = t.search(/\n\s*-{3,}/);
+      const spoken = cut >= 0 ? t.slice(0, cut) : wholeSentences(t);
+      if ((cut >= 0 || spoken.length >= 80) && clean(spoken)) { early = true; say(spoken); }
+    };
     const ask = model => {
       const ac = new AbortController(), img = model === M_STUDY ? sn.big : sn.small;
       const content = img ? [imgPart(img), { type: 'text', text }] : text;
-      const p = claude(model, talkSys, past.concat([{ role: 'user', content }]), deep ? 16000 : 8000, model === M_STUDY ? { effort: 'medium', signal: ac.signal } : { effort: 'low', think: 'off', signal: ac.signal });
+      const o = model === M_STUDY ? { effort: 'medium', signal: ac.signal } : { effort: 'low', think: 'off', signal: ac.signal };
+      o.onText = onText;
+      const p = claude(model, talkSys, past.concat([{ role: 'user', content }]), deep ? 16000 : 8000, o);
       p.catch(() => {}); // 중간에 취소한 건 조용히 버린다
       return { model, ac, p };
     };
@@ -1132,7 +1168,10 @@ async function talk(job) {
     logLine(model === M_STUDY ? '공주(오퍼스)' : '공주(소넷)', (silent ? '(말 안 함)' : reply.replace(/\n\s*-{3,}\s*\n?/, '\n[화면] ')) + (shot ? ' [사진 ' + shot + ']' : ''));
     hist.push({ role: 'user', content: text }, { role: 'assistant', content: silent ? '(말 안 함)' : (splitReply(reply).spoken.trim() || reply) }); // 화면용 긴 글은 기록에 안 남겨서 길이를 따라 하지 않게
     if (hist.length > 40) hist = hist.slice(-40);
-    if (!silent && !paused) say(reply);
+    if (!silent && !paused) {
+      if (!early) say(reply);
+      else { const sp = splitReply(reply); $('#line').textContent = clean(sp.spoken) || $('#line').textContent; renderScreen(sp.screen.trim()); } // 말은 이미 시작했으니 글만 마저 채운다
+    }
     else if (job.kind === 'look') { $('#line').textContent = '…'; $('#detail').textContent = ''; } // 눌렀는데 할 말이 없으면 소리 없이 …만
     setErr(tcOff ? tcNote : Date.now() - tcErrAt < 20000 ? tcErr : '');
   } finally { thinking--; status(); }
