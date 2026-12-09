@@ -241,6 +241,81 @@ body.typing .detail{max-height:20vh}
 </div>
 
 <script>
+// 맥 크롬에서 열었을 때: 안드로이드 앱이 해 주던 듣기·말하기·화면 공유를 브라우저 기능으로 대신한다 (아이패드 미러링 창 보기용)
+(() => {
+  if (window.Native || /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent) || !(navigator.mediaDevices && navigator.mediaDevices.getDisplayMedia)) return;
+  const call = (f, ...a) => { try { if (window[f]) window[f](...a); } catch (e) {} };
+  // 듣기
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  let rec = null, want = false, live = false, restartT = 0;
+  function mkRec() {
+    const r = new SR(); r.lang = 'ko-KR'; r.continuous = true; r.interimResults = true;
+    r.onstart = () => { live = true; call('onListenState', true); };
+    r.onspeechstart = () => call('onSpeechBegin');
+    r.onresult = e => {
+      let part = '';
+      for (let i = e.resultIndex; i < e.results.length; i++) {
+        const t = e.results[i][0].transcript.trim(); if (!t) continue;
+        if (e.results[i].isFinal) call('onFinal', t); else part += (part ? ' ' : '') + t;
+      }
+      if (part) call('onPartial', part);
+    };
+    r.onerror = e => { if (e.error === 'not-allowed' || e.error === 'service-not-allowed') { want = false; call('onNativeError', '마이크를 허락해야 니 말을 듣지. 주소창 왼쪽 자물쇠에서 마이크 허용해.'); } };
+    r.onend = () => { live = false; call('onListenState', false); clearTimeout(restartT); if (want) restartT = setTimeout(() => { if (want && !live) try { rec.start(); } catch (e) {} }, 250); };
+    return r;
+  }
+  // 말하기 (미오가 안 될 때 대타)
+  const ss = window.speechSynthesis;
+  let koVoice = null;
+  const pickVoice = () => { const vs = ss ? ss.getVoices() : []; koVoice = vs.find(v => /^ko/i.test(v.lang) && /yuna|유나/i.test(v.name)) || vs.find(v => /^ko/i.test(v.lang)) || null; };
+  if (ss) { pickVoice(); ss.onvoiceschanged = pickVoice; }
+  // 화면 공유
+  let scr = null; const vid = document.createElement('video'); vid.muted = true; vid.playsInline = true;
+  window.Native = {
+    isWeb: true,
+    loadSettings: () => null, saveSettings: () => {}, ready: () => {}, webSource: () => '맥 브라우저',
+    askPerms: () => { navigator.mediaDevices.getUserMedia({ audio: true }).then(s => { s.getTracks().forEach(t => t.stop()); call('onPerms', false, true); }, () => call('onPerms', false, false)); },
+    buzz: () => {}, hasHeadphones: () => true, setQuiet: () => {}, setVoice: () => {}, setPitch: () => {}, setRate: () => {},
+    startListening: () => { if (!SR) return; want = true; if (live) return; if (!rec) rec = mkRec(); try { rec.start(); } catch (e) {} },
+    stopListening: () => { want = false; clearTimeout(restartT); if (rec && live) try { rec.stop(); } catch (e) {} },
+    ttsReady: () => !!ss,
+    speak: t => {
+      if (!ss) { call('onSpeakDone'); return; }
+      ss.cancel();
+      const u = new SpeechSynthesisUtterance(t); u.lang = 'ko-KR'; if (koVoice) u.voice = koVoice; u.rate = 1.05;
+      const held = want; if (held) Native.stopListening(); // 공주 목소리를 마이크가 주워 듣지 않게
+      let done = false; const fin = () => { if (done) return; done = true; if (held) Native.startListening(); call('onSpeakDone'); };
+      u.onstart = () => call('onSpeakStart'); u.onend = fin; u.onerror = fin;
+      ss.speak(u);
+    },
+    stopSpeaking: () => { if (ss) ss.cancel(); },
+    tcSpeak2: () => {}, // 미오는 웹 쪽 연결(speakTcJs)로만 받는다
+    tcGet: (id, path, key) => {
+      fetch('https://api.typecast.ai' + path, { headers: { 'X-API-KEY': key } })
+        .then(async r => call('onTc', id, r.status, await r.text()), () => call('onTc', id, 0, ''));
+    },
+    screenStart: async () => {
+      try {
+        scr = await navigator.mediaDevices.getDisplayMedia({ video: { frameRate: 5, displaySurface: 'window' }, audio: false, selfBrowserSurface: 'exclude', surfaceSwitching: 'include', monitorTypeSurfaces: 'exclude' });
+        vid.srcObject = scr; await vid.play().catch(() => {});
+        scr.getVideoTracks()[0].addEventListener('ended', () => { scr = null; call('onScreenEnded'); });
+        let n = 0; while (!vid.videoWidth && n++ < 40) await new Promise(z => setTimeout(z, 50));
+        call('onScreen', true);
+      } catch (e) { scr = null; call('onScreen', false); }
+    },
+    screenOn: () => !!(scr && scr.active),
+    screenShot: (maxSide, q) => {
+      if (!scr || !vid.videoWidth) return '';
+      const sc = Math.min(1, maxSide / Math.max(vid.videoWidth, vid.videoHeight));
+      const c = document.createElement('canvas'); c.width = Math.round(vid.videoWidth * sc); c.height = Math.round(vid.videoHeight * sc);
+      c.getContext('2d').drawImage(vid, 0, 0, c.width, c.height);
+      return c.toDataURL('image/jpeg', (q || 82) / 100).split(',')[1];
+    },
+    screenStop: () => { if (scr) scr.getTracks().forEach(t => t.stop()); scr = null; }
+  };
+})();
+</script>
+<script>
 {
 const $ = s => document.querySelector(s);
 const N = window.Native || null;
@@ -254,8 +329,11 @@ const S = (() => {
   let a = null, b = null;
   try { a = JSON.parse(localStorage.getItem('gc') || 'null'); } catch (e) {}
   try { b = N && N.loadSettings ? JSON.parse(N.loadSettings() || 'null') : null; } catch (e) {}
-  return Object.assign({}, DEF, b || {}, a || {});
+  const o = Object.assign({}, DEF, b || {}, a || {});
+  if (!a && N && N.isWeb) o.src = 'screen'; // 맥에서 처음 열면 아이패드 미러링 보기부터
+  return o;
 })();
+const IPAD = !!(N && N.isWeb); // 맥 크롬: '화면'은 아이패드 미러링 창
 const manual = () => S.interval === 0;
 const save = () => {
   const j = JSON.stringify(S);
@@ -271,7 +349,7 @@ let hist = [], notes = [], lastNote = '', unchanged = 0, away = 0, lastPro = 0, 
 let queue = [], busy = false, speaking = false, listening = false, thinking = 0, tokens = 0;
 let buf = '', bufT = null, startedAt = 0, sessN = 0;
 
-const WEB_VER = '1.39';
+const WEB_VER = '1.40';
 const TALK_SYS = `너는 '공주'다. 수아가 공부하는 책상을 폰 카메라로 위에서 지켜보면서 음성으로 대화한다. 네 말은 미오 목소리로 소리 내어 읽힌다.
 
 성격: 세상에서 자기가 제일 예쁘고 중요한, 오만하고 새침한 아기공주. 반말을 쓰고 '네가' 대신 '니가', '니'라고 한다. 자기는 '나' 또는 '공주'. 입은 못됐지만 실력은 확실하고 내용은 정확하다.
@@ -323,6 +401,16 @@ const WATCH_SYS = `너는 공부 감시 카메라 판독기다. 사진은 책상
 const WATCH_SCREEN_SYS = `너는 공부 감시 판독기다. 사진은 수아 휴대폰 화면 캡처다. 이전 관찰과 비교해서 JSON 하나만 출력한다. 다른 말은 쓰지 않는다.
 {"page":"지금 화면 한 줄: 무슨 앱, 몇 번 문제, 문제 요지, 수아가 고른 답이나 채점 결과가 보이면 그것까지","problem":"지금 보는 문제 이름, 예: 운전면허 학과 213번. 모르겠으면 빈칸","same_problem":true 또는 false,"changed":true 또는 false,"state":"working|reading|mistake|away|unclear","note":"mistake일 때만 어떤 문제에서 뭘 골랐고 정답은 뭔지"}
 규칙: 문제 풀이·암기·강의 같은 공부 화면이면 working이나 reading. 수아가 고른 답이 틀렸다고 앱이 표시했거나, 고른 답이 확실히 틀렸으면 mistake. 유튜브·SNS·게임·쇼핑·메신저처럼 공부와 상관없는 화면이면 away. 어두운 자두색 바탕에 '공주' 대사가 보이는 화면은 공주캠 자기 화면이니 reading. 화면이 꺼져 있거나 잠금 화면이면 unclear.`;
+
+const WATCH_IPAD_SYS = `너는 공부 감시 판독기다. 사진은 수아 아이패드 화면을 맥으로 미러링한 창의 캡처다. 수아는 아이패드 필기 앱에 펜으로 풀이를 쓰거나, 문제·교재를 띄워 놓고 공부한다. 이전 관찰과 비교해서 JSON 하나만 출력한다. 다른 말은 쓰지 않는다.
+{"page":"지금 보이는 것 한 줄: 과목·문제, 어디까지 썼는지, 마지막으로 쓴 줄","problem":"지금 풀고 있는 문제 이름, 예: 수2 미분 3번. 모르겠으면 빈칸","same_problem":true 또는 false,"changed":true 또는 false,"state":"working|reading|mistake|away|unclear","note":"mistake일 때만 어느 줄이 어떻게 틀렸는지"}
+규칙: same_problem은 이전 문제와 같은 문제를 아직 풀고 있으면 true, 다음 문제로 넘어갔으면 false. 이전 문제가 없거나 판단이 안 서면 true. changed는 이전 관찰보다 필기가 늘었거나 화면이 바뀌었으면 true. 확실한 실수만 mistake, 글씨가 흐리거나 애매하면 working이나 unclear. 문제·지문·강의를 보는 중이고 새로 쓰는 풀이가 없으면 reading. 유튜브·SNS·게임·쇼핑·메신저처럼 공부와 상관없는 화면이면 away. 화면이 까맣거나 잠금 화면이거나 미러링이 끊겨 보이면 unclear.`;
+
+const IPAD_NOTE = `
+
+[지금은 카메라가 아니라 수아 아이패드 화면을 맥 미러링으로 보고 있다. 사진은 아이패드 화면 캡처고, 위 설명의 공책·필기는 아이패드 필기 앱에 펜으로 쓴 풀이로 읽는다. 공주 목소리와 화면용 글은 옆에 둔 맥북에서 나온다.
+- 화면 속 문제나 보기를 소리 내서 다시 읽어 주지 않는다. 수아도 보고 있다.
+- [카메라 메모]는 화면 판독기가 적은 관찰이다.]`;
 
 const SCREEN_NOTE = `
 
@@ -629,13 +717,13 @@ const TC_PITCH = 0, TC_TEMPO = 1, TC_PAUSE = 0.4;
 function speakTc(text, prev, key, voice, semis, tempo, pause, limit) {
   const t = ttsPolish(text);
   let ch = chunkSentences(t); if (limit) ch = ch.slice(0, limit);
-  if (tcJs) return speakTcJs(key || S.tcKey, voice || S.tcVoice, ch, prev || '', semis ?? TC_PITCH, tempo ?? TC_TEMPO, pause ?? TC_PAUSE);
+  if (tcJs || (N && N.isWeb)) return speakTcJs(key || S.tcKey, voice || S.tcVoice, ch, prev || '', semis ?? TC_PITCH, tempo ?? TC_TEMPO, pause ?? TC_PAUSE);
   N.tcSpeak2(key || S.tcKey, (voice || S.tcVoice).id, (voice || S.tcVoice).model, JSON.stringify(ch), prev || '',
     semis ?? TC_PITCH, tempo ?? TC_TEMPO, pause ?? TC_PAUSE);
 }
 const semis = p => Math.max(-12, Math.min(12, Math.round(12 * Math.log2(+p || 1))));
 // 앱 쪽 연결로 미오를 못 받으면 화면(웹) 쪽 연결로 받아서 직접 튼다. 한 번 되면 기억해 둔다
-let tcJs = !!S.tcJs, jsGen = 0, jsAud = null, jsHeld = false;
+let tcJs = !!S.tcJs || !!(N && N.isWeb), jsGen = 0, jsAud = null, jsHeld = false;
 function hush() {
   jsGen++;
   const a = jsAud; jsAud = null;
@@ -948,7 +1036,7 @@ async function watch() {
   thinking++; status();
   let r = null;
   try {
-    r = parseJSON(await claude(M_WATCH, scrMode() ? WATCH_SCREEN_SYS : WATCH_SYS, [{ role: 'user', content: [imgPart(img), { type: 'text', text: '이전 관찰: ' + (lastNote || '(처음)') + '\n이전 문제: ' + (curProblem || '(없음)') }] }], 500, { think: 'off' }));
+    r = parseJSON(await claude(M_WATCH, scrMode() ? (IPAD ? WATCH_IPAD_SYS : WATCH_SCREEN_SYS) : WATCH_SYS, [{ role: 'user', content: [imgPart(img), { type: 'text', text: '이전 관찰: ' + (lastNote || '(처음)') + '\n이전 문제: ' + (curProblem || '(없음)') }] }], 500, { think: 'off' }));
   } catch (e) { setErr(e.message); }
   thinking--; status();
   if (!r || !running || paused) return;
@@ -1004,12 +1092,12 @@ async function start() {
   running = true; paused = false; startedAt = Date.now(); sessN++;
   $('#pause').textContent = '잠깐 멈춤';
   const sd = new Date(); sessStart = sd.getTime(); sessId = stamp(sd) + '/' + hhmm(sd, true); shotN = 0; // 초까지 넣어서 같은 분에 다시 시작해도 기록이 안 겹치게
-  buildTalkSys(); if (scrMode()) talkSys += SCREEN_NOTE;
+  buildTalkSys(); if (scrMode()) talkSys += IPAD ? IPAD_NOTE : SCREEN_NOTE;
   hist = []; dlog = []; notes = []; lastNote = ''; unchanged = 0; away = 0; lastPro = Date.now(); tokens = 0; curProblem = ''; problemSince = Date.now();
   document.body.classList.add('on');
   $('#thumb').prepend($('#cam')); $('#cam').play().catch(() => {});
   if (scrMode()) { $('#scrImg').removeAttribute('src'); grab(784); }
-  $('#heard').textContent = scrMode() ? '이제 공부할 앱으로 넘어가. 공주는 뒤에서 듣고 있어.' : S.quiet ? '독서실이야. 물어볼 건 여기 눌러서 써.' : manual() ? '공주 대사를 누르면 공책 사진이 가. 글은 여기 눌러서 써.' : '';
+  $('#heard').textContent = scrMode() ? (IPAD ? '아이패드로 공부해. 공주는 맥에서 보고 듣고 있어.' : '이제 공부할 앱으로 넘어가. 공주는 뒤에서 듣고 있어.') : S.quiet ? '독서실이야. 물어볼 건 여기 눌러서 써.' : manual() ? '공주 대사를 누르면 공책 사진이 가. 글은 여기 눌러서 써.' : '';
   stopTyping(true);
   if (N) { if (!S.quiet) N.startListening(); } else setErr('앱 밖이라 음성은 안 돼.');
   say(OPEN[Math.floor(Math.random() * OPEN.length)]);
@@ -1215,6 +1303,12 @@ window.onBack = () => {
 };
 $('#copy').addEventListener('click', () => { try { navigator.clipboard.writeText($('#sum').textContent + '\n\n— 오늘 대화 (공주캠 ' + WEB_VER + ') —\n' + (dlog.join('\n') || '(대화 없음)')); $('#copy').textContent = '복사됨'; setTimeout(() => $('#copy').textContent = '복사', 1500); } catch (e) {} });
 
+if (IPAD) {
+  $('#src [data-v=screen]').textContent = '아이패드 화면';
+  $('.frame .scr').innerHTML = '<b>아이패드 화면을 볼게</b><span>아이패드 제어 센터에서 화면 미러링으로 이 맥을 골라 둬. 시작 누르고 뜨는 창에서 \'창\' 탭의 미러링 창을 골라.</span><span>마이크도 허락해. 니 말은 맥이 듣고, 공주 목소리도 맥에서 나와.</span>';
+  // 폰 공주캠에서 '공주캠 2로 설정 옮기기'로 복사한 글을 API 키 칸에 붙여 넣으면 키·미오·지난 기억을 통째로 가져온다
+  $('#key').addEventListener('input', () => { const v = $('#key').value.trim(); if (v.startsWith('GCSET:')) { $('#key').value = ''; window.onImport(v.slice(6)); } });
+}
 srcUI();
 if (!scrMode()) camOn();
 $('#moveBox').hidden = !(N && !canScreen()); // 옛 공주캠에서만 보인다
