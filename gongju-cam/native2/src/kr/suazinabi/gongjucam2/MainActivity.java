@@ -51,6 +51,7 @@ public class MainActivity extends Activity {
     WebView web;
     SharedPreferences sp;
     Speech speech;
+    volatile boolean barge = false;
     Voice voice;
     volatile boolean readyCalled = false, usingAsset = false, quiet = false;
     String source = "내장";
@@ -278,16 +279,9 @@ public class MainActivity extends Activity {
         }
         @JavascriptInterface public void tcGet(String id, String path, String key) { voice.tcGet(id, path, key); }
 
-        @JavascriptInterface public boolean hasHeadphones() {
-            AudioManager am = (AudioManager) getSystemService(AUDIO_SERVICE);
-            for (AudioDeviceInfo d : am.getDevices(AudioManager.GET_DEVICES_OUTPUTS)) {
-                int t = d.getType();
-                if (t == AudioDeviceInfo.TYPE_WIRED_HEADPHONES || t == AudioDeviceInfo.TYPE_WIRED_HEADSET
-                    || t == AudioDeviceInfo.TYPE_BLUETOOTH_A2DP || t == AudioDeviceInfo.TYPE_USB_HEADSET
-                    || (Build.VERSION.SDK_INT >= 31 && t == AudioDeviceInfo.TYPE_BLE_HEADSET)) return true;
-            }
-            return false;
-        }
+        @JavascriptInterface public boolean hasHeadphones() { return headphonesOn(); }
+        /** 이어폰 끼고 있을 때 공주가 말하는 중에도 계속 듣기(끼어들기) */
+        @JavascriptInterface public void setBargeIn(boolean b) { barge = b; }
         @JavascriptInterface public void buzz() {
             try {
                 Vibrator v = (Vibrator) getSystemService(VIBRATOR_SERVICE);
@@ -302,5 +296,16 @@ public class MainActivity extends Activity {
             ScreenService s = ScreenService.inst;
             return s == null ? "" : s.shot((int) maxSide, (int) q);
         }
+    }
+
+    boolean headphonesOn() {
+        AudioManager am = (AudioManager) getSystemService(AUDIO_SERVICE);
+        for (AudioDeviceInfo d : am.getDevices(AudioManager.GET_DEVICES_OUTPUTS)) {
+            int t = d.getType();
+            if (t == AudioDeviceInfo.TYPE_WIRED_HEADPHONES || t == AudioDeviceInfo.TYPE_WIRED_HEADSET
+                || t == AudioDeviceInfo.TYPE_BLUETOOTH_A2DP || t == AudioDeviceInfo.TYPE_USB_HEADSET
+                || (Build.VERSION.SDK_INT >= 31 && t == AudioDeviceInfo.TYPE_BLE_HEADSET)) return true;
+        }
+        return false;
     }
 }

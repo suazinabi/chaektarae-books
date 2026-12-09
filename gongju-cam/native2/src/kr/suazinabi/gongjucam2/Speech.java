@@ -37,6 +37,7 @@ class Speech implements RecognitionListener {
 
     /** 공주가 말하기 시작할 때 */
     void hold() {
+        if (a.barge && a.headphonesOn()) return; // 이어폰이면 공주 목소리가 마이크에 안 들어가니 계속 듣는다(끼어들기)
         hold = true;
         h.removeCallbacks(again);
         if (active) {

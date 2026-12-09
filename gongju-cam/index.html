@@ -379,7 +379,7 @@ let hist = [], notes = [], lastNote = '', unchanged = 0, away = 0, lastPro = 0, 
 let queue = [], busy = false, speaking = false, listening = false, thinking = 0, tokens = 0;
 let buf = '', bufT = null, startedAt = 0, sessN = 0;
 
-const WEB_VER = '1.54';
+const WEB_VER = '1.55';
 const TALK_SYS = `너는 '공주'다. 수아가 공부하는 책상을 폰 카메라로 위에서 지켜보면서 음성으로 대화한다. 네 말은 미오 목소리로 소리 내어 읽힌다.
 
 성격: 세상에서 자기가 제일 예쁘고 중요한, 오만하고 새침한 아기공주. 반말을 쓰고 '네가' 대신 '니가', '니'라고 한다. 자기는 '나' 또는 '공주'. 입은 못됐지만 실력은 확실하고 내용은 정확하다.
@@ -909,7 +909,7 @@ async function speakTcJs(key, voice, ch, prev, semis, tempo, pause) {
   if (!ch.length || !voice) { window.onSpeakDone(); return; }
   const my = ++jsGen;
   speaking = true; status();
-  if (N && !jsHeld) { jsHeld = true; N.stopListening(); } // 공주 목소리를 마이크가 주워 듣지 않게
+  if (N && !jsHeld && !bargeOk()) { jsHeld = true; N.stopListening(); } // 공주 목소리를 마이크가 주워 듣지 않게(이어폰이면 계속 들어서 끼어들 수 있게)
   let next = tcFetchJs2(key, voice, ch, 0, prev, semis, tempo, my);
   for (let i = 0; i < ch.length; i++) {
     const got = await next;
@@ -956,8 +956,15 @@ window.onPerms = (cam, mic) => { if (cam && !scrMode()) camOn(); if (!mic) setEr
 /* ---------- 듣기 ---------- */
 window.onListenState = b => { listening = b; status(); };
 function flushLater(ms) { clearTimeout(bufT); if (buf) bufT = setTimeout(() => { const said = buf.trim(); buf = ''; if (said) enqueue({ kind: 'user', text: said, snap: snapAll() }); }, ms); }
-window.onSpeechBegin = () => flushLater(2600);
-window.onPartial = t => { if (!running || paused || typing) return; flushLater(2600); showHeard(buf ? buf + ' ' + t : t); };
+// 끼어들기: 이어폰을 끼고 있으면 공주가 말하는 중에도 듣고, 수아가 말을 시작하면 공주가 바로 입을 다문다
+const bargeOk = () => !!(N && !N.isWeb && N.setBargeIn && N.hasHeadphones && N.hasHeadphones());
+function bargeIn() {
+  if (!speaking || !running || paused || !bargeOk()) return;
+  hush(); speaking = false; status();
+  logLine('수아', '(공주 말 끊음)');
+}
+window.onSpeechBegin = () => { if (running && !paused && !typing) bargeIn(); flushLater(2600); };
+window.onPartial = t => { if (!running || paused || typing) return; bargeIn(); flushLater(2600); showHeard(buf ? buf + ' ' + t : t); };
 window.onFinal = t => {
   if (!running || paused || typing) return;
   buf = buf ? buf + ' ' + t : t;
@@ -1583,6 +1590,7 @@ srcUI();
 if (!scrMode()) camOn();
 applyVoice();
 if (N && N.setQuiet) N.setQuiet(!!S.quiet);
+if (N && N.setBargeIn) N.setBargeIn(true);
 if (S.tcKey && !(S.tcVoice && S.tcVoice.name === VOICE_NAME)) ensureMio(S.tcKey);
 if (!S.key) openSettings();
 $('#ver').textContent = '공주캠 ' + WEB_VER + (N && N.webSource ? ' · ' + N.webSource() : '');
