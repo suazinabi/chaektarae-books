@@ -1257,7 +1257,9 @@ const NB={name:'',threads:[],lang:''};
 /* a post's time is fixed the first time it is worked out, so '27분' grows into '1시간' instead of staying 27분 forever */
 const fixT=(id,f)=>{S.pt=S.pt||{};return S.pt[id]||(S.pt[id]=f())};
 function sts(id,bid){return fixT(id,()=>{let h=0;for(const c of String(id))h=(h*31+c.charCodeAt(0))|0;h=Math.abs(h);const base=(S.bseen&&S.bseen[bid])||(Date.now()-864e5);return Math.min(Date.now()-(h%47+4)*6e4,base+h%(36*36e5))})}
-const rebuild=()=>{rebuild0();setTimeout(()=>{try{navNoti()}catch(e){}},0)};
+const rebuild=()=>{rebuild0();setTimeout(()=>{try{navNoti()}catch(e){}
+/* a quote drawn before the books arrived said 'gone': fill it in now that its post exists */
+try{document.querySelectorAll('.qe.gone').forEach(g=>{const r=g.closest('.tw[data-id]'),w=r&&TW[r.dataset.id];if(w&&w.q&&TW[w.q]){const h=qEmbed(w.q);if(h)g.outerHTML=h}})}catch(e){}},0)};
 const rebuild0=()=>{BK={};TW={};IDS=[];UK={};for(const u of allUsers())UK[u.id]=u;const hp={},HP=b=>{if(hp[b]==null){const B=BK[b];let m=0;if(B&&B.orig)for(let i=0;i<B.orig.length;i++)if(S.seen[b+'.r.'+i])m=i+1;hp[b]=m}return hp[b]};
 for(const b of allBooks()){BK[b.id]=b;b.threads=b.threads||[];const by=b.user?'me':(UK[b.by]?b.by:USERS[0].id);b._by=by;const pu=x=>x&&UK[x.by]?x.by:by;
 if(b.orig&&b.orig.length){b.read={title:'원문',tw:b.orig};b.orig.forEach((x,i)=>{TW[b.id+'.r.'+i]={b:b.id,t:'r',i,x,n:b.orig.length,u:by}})}
