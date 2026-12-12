@@ -2197,10 +2197,13 @@ const readAt=b=>{const[r,n]=progress(b.id);return b.orig&&b.orig.length?`원문 
 /* the keeper sees her book around where Sua is, not the whole thing: cheaper, and the ending is simply not there to leak. returns [the part that stays put (cached), the part that moves] */
 function bookWin(b,bud){const n=b.orig.length,pos=herPos(b.id),done=fin(b);let lo=done?0:Math.max(0,pos-30),hi=done?n:Math.min(n,pos+15);const len=(a,z)=>{let s=0;for(let i=a;i<z;i++)s+=b.orig[i].length+8;return s};while(lo<hi-1&&len(lo,hi)>bud)lo++;
 return `\n[『${b.name}』 원문 · 전체 ${n}조각 중 조각 ${lo+1}~${hi}]`+(hi>pos&&!done?` 조각 ${pos+1}부터는 수아가 아직 안 읽은 부분: 내용을 말하지 않고 @글로 가리킬 때만 씀.`:'')+' 여기 안 실린 조각은 기억이 흐릿한 걸로 치고 지어내지 않음.\n'+b.orig.slice(lo,hi).map((x,i)=>`조각 ${lo+i+1}: ${x}`).join('\n')}
-function dmPrompt(u,kick,pit){const mine=allBooks().filter(b=>b._by===u.id);let ctx='',bud=24000;
-for(const b of mine){ctx+=`\n- 책id ${b.id}: 『${b.name}』 ${b.author||''} · 수아는 ${readAt(b)}${fin(b)?'(다 읽음)':''}${inLib(b.id)?' · 수아 서재에 있음':' · 수아 서재에 없음(서점에만 있음)'}`;
-if(b.orig&&b.orig.length){const t=bookWin(b,Math.min(9500,bud));ctx+=t;bud=Math.max(1500,bud-t.length)}else ctx+=`\n[네가 올린 『${b.name}』 글]\n`+b.threads.map(th=>th.title+': '+th.tw.join(' ')).join('\n').slice(0,5000);
-const hs=[...(b.hooks||[]),...(S.xh[b.id]||[])];if(hs.length)ctx+=`\n[『${b.name}』로 이미 올린 글]\n`+hs.slice(-20).map(x=>'- '+String(x.x).replace(/\n/g,' ⏎ ')).join('\n')}
+function dmPrompt(u,kick,pit){
+/* the server refuses a system prompt over 24000 chars, and a reader can carry dozens of books now that the whole store is theirs:
+   books she is on or pitched come first with text and old posts; the rest are just named */
+const pid=pit&&pit.m&&pit.m.id,rk=b=>(b.id===pid?0:rdN(b.id)>0&&!fin(b)?1:inLib(b.id)?2:fin(b)?3:4),mine=allBooks().filter(b=>b._by===u.id).sort((a,b)=>rk(a)-rk(b));let ctx='',bud=12000;
+for(const b of mine){ctx+=`\n- 책id ${b.id}: 『${b.name}』 ${b.author||''} · 수아는 ${readAt(b)}${fin(b)?'(다 읽음)':''}${inLib(b.id)?' · 수아 서재에 있음':' · 수아 서재에 없음(서점에만 있음)'}`;if(bud<1200)continue;const c0=ctx.length;
+if(b.orig&&b.orig.length)ctx+=bookWin(b,Math.min(5000,bud));else ctx+=`\n[네가 올린 『${b.name}』 글]\n`+b.threads.map(th=>th.title+': '+th.tw.join(' ')).join('\n').slice(0,Math.min(3000,bud));
+const hs=[...(b.hooks||[]),...(S.xh[b.id]||[])];if(hs.length)ctx+=`\n[『${b.name}』로 이미 올린 글]\n`+hs.slice(-8).map(x=>'- '+String(x.x).replace(/\n/g,' ⏎ ')).join('\n');bud-=ctx.length-c0}
 const posts=Object.keys(TW).filter(k=>TW[k].t==='l'&&TW[k].u===u.id&&TW[k].ts&&!gated(k)).sort((a,b)=>TW[a].ts-TW[b].ts).slice(-8).map(k=>'- '+TW[k].x.replace(/\n/g,' ⏎ ')).join('\n'),hasO=mine.some(b=>b.orig&&b.orig.length);
 const hist=(S.dm[u.id]||[]).slice(-40).map(m=>m.f==='me'?`수아: ${m.x}`:m.f==='u'?`@${u.handle}: ${m.x}`:`(알림: ${m.x})`).join('\n');
 const sys=WHO(u)+'\n[규칙]\n'+RULES+`\n- 지금은 쪽지(DM)임. 메신저처럼 짧게.\n- 네 사생활은 먼저 늘어놓지 않음. 흐름상 자연스러울 때만 조금씩 흘림.\n- 지난 쪽지를 기억하고 이어감. 관계는 대화에 따라 천천히 변함.\n- 아래 글에서 ⏎는 줄바꿈 표시임. 네가 쓸 때는 그냥 줄을 바꿈.`
@@ -2246,7 +2249,9 @@ const IB_TXT=['처음 보는 사이. 네 기본 거리감 그대로.','아는 �
 const ibLine=uid=>uid&&UK[uid]&&!UK[uid].real?`\n\n[수아와의 사이] ${IB_TXT[ibLv(uid)]}`:'';
 /* 하루 한도를 넘으면 그 유저가 직접 거부함(돈 안 드는 미리 써 둔 멘트) */
 function limitLine(uid){const u=UK[uid],L=u&&u.limit&&u.limit[String(ibLv(uid))];if(Array.isArray(L)&&L.length)return L[rnd(L.length)];return['오늘은 여기까지. 나 바빠','이제 잘 거임 내일 말해','배터리 3% 남음 나중에'][rnd(3)]}
-async function srvSample(prompt,o){o=o||{};const who=o.uid!==undefined?o.uid:AIU,wd=o.k==='word',sys=(o.sys?pers(o.sys):'')+(wd?'':ibLine(who)),body={d:S.did,k:wd?'word':'talk',sys,p:pers(prompt),max:Math.min(o.max||600,wd?160:700),bonus:!wd&&who&&ibLv(who)>=4?3:0};let r,j;try{r=await fetch(AIS(),{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});j=await r.json()}catch(e){throw{code:'net'}}
+/* the server turns away a system prompt over 24000 chars or a message over 16000: never send one, cut the middle instead */
+const srvFit=(x,n)=>x.length<=n?x:x.slice(0,Math.floor(n*.45))+'\n…(중간 생략)…\n'+x.slice(-Math.floor(n*.55)+20);
+async function srvSample(prompt,o){o=o||{};const who=o.uid!==undefined?o.uid:AIU,wd=o.k==='word',sys=srvFit((o.sys?pers(o.sys):'')+(wd?'':ibLine(who)),23500),body={d:S.did,k:wd?'word':'talk',sys,p:srvFit(pers(prompt),15500),max:Math.min(o.max||600,wd?160:700),bonus:!wd&&who&&ibLv(who)>=4?3:0};let r,j;try{r=await fetch(AIS(),{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});j=await r.json()}catch(e){throw{code:'net'}}
 if(!j||!j.ok){const c=(j&&j.code)||'api';if((c==='limit'||c==='cap')&&!wd&&who&&!o.noLim){const t=limitLine(who);if(o.onText)o.onText({text:t});return{text:t,stop:'limit'}}throw{code:c==='limit'||c==='cap'?'budget':c}}if(o.onText)o.onText({text:j.text});return{text:j.text,stop:j.stop}}
 srvSample.own=true;
 const smpGet=async()=>{let s=null;try{s=inClaude()?await window.claude.use('sample'):null}catch(e){}if(!s&&S.key)s=apiSample;if(!s&&srvOn())s=srvSample;return s};
