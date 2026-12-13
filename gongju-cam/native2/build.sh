@@ -1,7 +1,7 @@
 #!/bin/bash
 set -eo pipefail
 cd "$(dirname "$0")"
-SDK=/home/claude/android-sdk; BT=$SDK/build-tools/35.0.0; AJ=$SDK/platforms/android-35/android.jar
+SDK=/home/claude/android-sdk; BT=$SDK/build-tools/36.0.0; AJ=$SDK/platforms/android-36/android.jar
 rm -rf build assets && mkdir -p build/res build/classes build/dex build/gen assets && cp ../index.html assets/  # 인터넷 안 될 때 쓰는 화면 파일
 $BT/aapt2 compile --dir res -o build/res/res.zip
 $BT/aapt2 link -I $AJ --manifest AndroidManifest.xml -A assets -o build/base.apk build/res/res.zip --java build/gen --auto-add-overlay
