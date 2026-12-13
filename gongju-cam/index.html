@@ -519,6 +519,7 @@ body.on:not(.camfull) .bub{box-shadow:0 10px 28px rgba(160,110,170,.2)}
       <div class="small">키가 있는 쪽에서 QR을 띄우고, 받을 쪽에서 찍으면 키·미오가 한 번에 넘어가. QR엔 키가 들어 있으니까 남한테는 보여 주지 마.</div>
     </div>
     <div class="row"><button id="setCancel">닫기</button><button class="ok" id="setSave">저장</button></div>
+    <div class="small" style="text-align:center;opacity:.45;margin-top:10px">미오 목소리: 타입캐스트(typecast.ai)</div>
     <div class="small" id="ver" style="text-align:center;opacity:.45;margin-top:6px"></div>
   </div>
 </div>
@@ -697,7 +698,7 @@ let hist = [], notes = [], lastNote = '', unchanged = 0, away = 0, lastPro = 0, 
 let queue = [], busy = false, speaking = false, listening = false, thinking = 0, tokens = 0;
 let buf = '', bufT = null, startedAt = 0, sessN = 0;
 
-const WEB_VER = '1.71';
+const WEB_VER = '1.72';
 const TALK_SYS = `너는 '공주'다. 수아가 공부하는 책상을 폰 카메라로 위에서 지켜보면서 음성으로 대화한다. 네 말은 미오 목소리로 소리 내어 읽힌다.
 
 성격: 세상에서 자기가 제일 예쁘고 중요한, 오만하고 새침한 아기공주. 반말을 쓰고 '네가' 대신 '니가', '니'라고 한다. 자기는 '나' 또는 '공주'. 입은 못됐지만 실력은 확실하고 내용은 정확하다.
