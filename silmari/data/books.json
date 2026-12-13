@@ -122,7 +122,8 @@
    "gift": {
     "love": [
      "ttbk",
-     "macaron"
+     "macaron",
+     "pop"
     ],
     "hate": [
      "candle"
@@ -240,7 +241,8 @@
     "hate": [
      "doll",
      "flower",
-     "macaron"
+     "macaron",
+     "pop"
     ]
    }
   },
@@ -357,7 +359,8 @@
    "gift": {
     "love": [
      "doll",
-     "cake"
+     "cake",
+     "pop"
     ],
     "hate": [
      "ice"
