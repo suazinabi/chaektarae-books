@@ -1,6 +1,7 @@
 {
  "cfg": {
-  "ai": "https://buksil-ai.suazinabi.workers.dev/talk"
+  "ai": "https://buksil-ai.suazinabi.workers.dev/talk",
+  "giftPaid": false
  },
  "users": [
   {
