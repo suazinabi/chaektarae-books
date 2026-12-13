@@ -794,7 +794,7 @@ function status() {
   $('#lcd').classList.toggle('lit', speaking || looking > 0);
   setBun(running && speaking ? (Date.now() < praiseUntil ? 'praise' : 'talk') : running && thinking > 0 ? 'think' : Date.now() < praiseUntil ? 'praise' : 'idle');
   const mins = running ? Math.floor((Date.now() - startedAt) / 60000) : 0;
-  $('#meta').textContent = running ? mins + '분째 · 토큰 ' + (tokens / 1000).toFixed(1) + 'k' : '';
+  $('#meta').textContent = running ? mins + '분째' + (S.key ? ' · 토큰 ' + (tokens / 1000).toFixed(1) + 'k' : '') : ''; // 토큰은 자기 키 쓰는 사람만
 }
 
 /* ---------- 카메라 ---------- */
