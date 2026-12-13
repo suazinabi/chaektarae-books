@@ -1209,7 +1209,10 @@ function ttsPolish(t) {
     .replace(/,$/, '.')
     .replace(/([^.?!…~])$/, '$1.');
 }
-const useTc = () => S.tcKey && S.tcVoice && !tcOff && N && N.tcSpeak2;
+// 키 없는 사람도 미오로: 공주캠 서버가 수아 타입캐스트 키로 대신 받아 준다(하루 한도 넘으면 폰 목소리)
+const FREE_VOICE = { id: 'free', name: '미오', model: 'ssfm-v30' };
+const freeTc = () => !S.tcKey && !!N;
+const useTc = () => ((S.tcKey && S.tcVoice) || freeTc()) && !tcOff && N && N.tcSpeak2;
 // 문장 끝(. ? ! ~)에서 자르고, 너무 짧은 조각(어? 같은)은 다음 문장에 붙인다. …에서는 안 자른다
 function chunkSentences(t) {
   const src = String(t), parts = []; let buf = '';
@@ -1235,6 +1238,7 @@ const TC_PITCH = 0, TC_TEMPO = 1, TC_PAUSE = 0.4;
 function speakTc(text, prev, key, voice, semis, tempo, pause, limit) {
   const t = ttsPolish(text);
   let ch = chunkSentences(t); if (limit) ch = ch.slice(0, limit);
+  if (!(key || S.tcKey)) return speakTcJs('', FREE_VOICE, ch, prev || '', TC_PITCH, TC_TEMPO, pause ?? TC_PAUSE);
   if (tcJs || (N && N.isWeb)) return speakTcJs(key || S.tcKey, voice || S.tcVoice, ch, prev || '', semis ?? TC_PITCH, tempo ?? TC_TEMPO, pause ?? TC_PAUSE);
   N.tcSpeak2(key || S.tcKey, (voice || S.tcVoice).id, (voice || S.tcVoice).model, JSON.stringify(ch), prev || '',
     semis ?? TC_PITCH, tempo ?? TC_TEMPO, pause ?? TC_PAUSE);
@@ -1263,6 +1267,18 @@ async function tcFetchJs(key, voice, ch, i, prev, semis, tempo, smart) {
     if (af) b.prompt.next_text = af;
   }
   const ac = new AbortController(), to = setTimeout(() => ac.abort(), 30000);
+  if (!key) { // 무료판: 서버가 미오로 받아 준다
+    try {
+      if (!S.did) { S.did = (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2) + 'abcdefgh').toLowerCase(); save(); }
+      const pr = b.prompt || {};
+      const r = await fetch(FREE_URL + '/tts', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ d: S.did, text: ch[i], prev: smart ? pr.previous_text || '' : '', next: smart ? pr.next_text || '' : '' }), signal: ac.signal });
+      if (/json/.test(r.headers.get('content-type') || '')) { const j = await r.json().catch(() => ({})); return { code: j.code === 'limit' || j.code === 'cap' ? 429 : j.code === 'notc' ? 404 : r.status >= 500 ? r.status : 400, why: j.code || '' }; }
+      if (!r.ok) return { code: r.status, why: '' };
+      const blob = await r.blob();
+      return blob.size < 100 ? { code: 500, why: '빈 소리 파일' } : { blob };
+    } catch (e) { return { code: 0, why: e.name === 'AbortError' ? '시간 초과' : (e.message || e.name) }; }
+    finally { clearTimeout(to); }
+  }
   try {
     const r = await fetch('https://api.typecast.ai/v1/text-to-speech', { method: 'POST', headers: { 'X-API-KEY': key, 'Content-Type': 'application/json' }, body: JSON.stringify(b), signal: ac.signal });
     if (!r.ok) { let t = ''; try { t = (await r.text()).slice(0, 160); } catch (e) {} return { code: r.status, why: t }; }
@@ -1325,6 +1341,7 @@ window.onTcError = (code, msg) => {
     if (!web && !tcJs) tcJs = true;
     else if (web) { tcJs = false; if (S.tcJs) { S.tcJs = false; save(); } }
   }
+  if (!S.tcKey && (code === 429 || code === 404)) { tcOff = true; if (code === 429) { tcNote = '오늘 미오 목소리는 여기까지. 이제 폰 목소리로 말할게.'; setErr(tcNote); } return; }
   if (code === 402) { tcOff = true; tcNote = '타입캐스트 무료 글자를 다 썼어. 이번 달은 폰 목소리로 말할게.'; setErr(tcNote); }
   else if (code === 401) { tcOff = true; tcNote = '타입캐스트 키가 틀렸대. 설정에서 다시 넣어. 일단 폰 목소리로 말할게.'; setErr(tcNote); }
   else {
