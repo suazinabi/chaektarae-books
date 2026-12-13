@@ -158,7 +158,7 @@ svg{display:block}
 .fx::before{content:"";position:absolute;left:-13px;top:-13px;width:26px;height:26px;border-radius:50%;animation:circ .42s var(--out) forwards}
 @keyframes circ{0%{transform:scale(0);box-shadow:inset 0 0 0 13px #cc8ef5}45%{transform:scale(1);box-shadow:inset 0 0 0 13px #e2264d}100%{transform:scale(1.04);box-shadow:inset 0 0 0 0 #e2264d}}
 .fx i{position:absolute;left:-2.2px;top:-2.2px;width:4.4px;height:4.4px;border-radius:50%;background:var(--c);opacity:0;animation:dot .62s .16s var(--out) forwards}
-.fx i.b{width:3.4px;height:3.4px;left:-1.7px;top:-1.7px}
+.fx i.b{width:3.4px;height:3.4px;left:-1.7px;top:-1.7px}.yfx::before{animation:ycirc .42s var(--out) forwards}.yfx i.t{width:2.2px;height:7px;left:-1.1px;top:-3.5px;border-radius:2px;animation:yfib .6s .14s var(--out) forwards}.yfx i.f{width:3.2px;height:3.2px;left:-1.6px;top:-1.6px;animation:dot .56s .2s var(--out) forwards}@keyframes ycirc{0%{transform:scale(0);box-shadow:inset 0 0 0 13px color-mix(in srgb,var(--acc) 45%,var(--bg))}45%{transform:scale(1);box-shadow:inset 0 0 0 13px var(--acc)}100%{transform:scale(1.04);box-shadow:inset 0 0 0 0 var(--acc)}}@keyframes yfib{0%{opacity:1;transform:rotate(var(--a)) translateY(-9px) rotate(0) scaleY(1)}100%{opacity:0;transform:rotate(var(--a)) translateY(var(--r)) rotate(var(--tw)) scaleY(.5)}}
 @keyframes dot{0%{opacity:1;transform:rotate(var(--a)) translateY(-10px) scale(1)}100%{opacity:0;transform:rotate(var(--a)) translateY(var(--r)) scale(.2)}}
 .more{display:inline-block;color:var(--acc);font-size:15px;padding:2px 0 10px}
 @media(hover:hover){.more:hover{text-decoration:underline}}
@@ -1343,15 +1343,27 @@ const TYS={kongddeok_:"tf",grimm_victim:"tf",basement_reader:"ts",deep_night:"ts
 const TYV={tf:.62,ts:1.6,tq:1.15,t1:.8};
 const TY=(uid,tag,cls)=>{tag=tag||'div';return `<${tag} class="typing ${TYS[uid]||''}${cls?' '+cls:''}"><i></i><i></i><i></i></${tag}>`};
 const sideAt=(b,i)=>(b.side||[]).filter(x=>+x.at===i);
-const sdHTML=(b,x)=>{const u=usr(b._by);return `<div class="sd in" data-sd="${b.id}.${x.at}"><span class="av">${avatar(u)}</span><div class="sdb"><div class="sdh"><b>${esc(u.name)}</b><span>@${esc(u.handle)}</span></div><div class="sdx">${esc(x.x)}</div><button class="sdw" data-rpc="${b.id}.r.${x.at}">답글 달기</button></div></div>`};
+const sdHTML=(b,x,typing)=>{const u=usr(b._by);return `<div class="sd${typing?' typ':' in'}" data-sd="${b.id}.${x.at}"><span class="av">${avatar(u)}</span><div class="sdb"><div class="sdh"><b>${esc(u.name)}</b><span>${typing?'입력 중':'@'+esc(u.handle)}</span></div>${typing?TY(b._by):`<div class="sdx">${esc(x.x)}</div>${x.live?'':`<button class="sdw" data-rpc="${b.id}.r.${x.at}">답글 달기</button>`}`}</div></div>`};
 /* a chunk's reactions sit in its row, folded: the number on the reply icon says how many, tapping it opens them */
-function sdFill(root,b){if(!root||!b||!b.side||!b.side.length)return;for(const x of b.side){const h=root.querySelector(`.rdth .tw[data-id="${b.id}.r.${x.at}"] .rc`);if(h&&!h.querySelector(`[data-sd="${b.id}.${x.at}"]`))h.insertAdjacentHTML('beforeend',sdHTML(b,x))}}
+function sdFill(root,b){if(!root||!b||!b.side||!b.side.length)return;for(const x of b.side){const k=b.id+'.'+x.at;if(sdLive.has(k))continue;const h=root.querySelector(`.rdth .tw[data-id="${b.id}.r.${x.at}"] .rc`);if(!h)continue;if(!h.querySelector(`[data-sd="${k}"]`))h.insertAdjacentHTML('beforeend',sdHTML(b,x));if(S.side&&S.side[k]>0){const row=h.closest('.tw');if(row)row.classList.add('sdo')}}}
 function rpTap(id,row){const w=TW[id],b=BK[w.b],n=b?sideAt(b,w.i).length:0;rpT=id;if(n){sdFill($('#v-thread'),b);const on=!row.classList.contains('sdo');row.classList.toggle('sdo',on);SND.tap();buz(3);return}dockReply()}
 /* timing is deliberately unpredictable: sometimes instant, sometimes she has moved on and it lands later */
 const sdDelay=()=>{const r=Math.random();return r<.22?250+rnd(700):r<.6?1800+rnd(4500):r<.82?8000+rnd(12000):30000+rnd(90000)};
 const sdLive=new Set();let sdAt=0;
 const sdType=(t,uid)=>(700+Math.min(3200,t.length*(40+rnd(45))))*(TYV[TYS[uid]]||1);
-function sideOn(){}
+/* a reader's side note lands live the first time she reaches that piece: typing dots, a hesitation now and then, one line at a time with a tap */
+function sideOn(b,i){if(!b||b.user||!b.side||!b.side.length)return;S.side=S.side||{};for(const x of sideAt(b,i)){const k=b.id+'.'+x.at;if(S.side[k]>0||sdLive.has(k))continue;S.side[k]=-1;sdLive.add(k);store();
+const parts=x.x.split('\n').map(t=>t.trim()).filter(Boolean),row=()=>cur==='thread'&&document.querySelector(`#v-thread .rdth .tw[data-id="${b.id}.r.${x.at}"]`),host=()=>{const r=row();return r&&r.querySelector('.rc')},me=()=>{const h=host();return h&&h.querySelector(`[data-sd="${k}"]`)};
+if(!parts.length){S.side[k]=Date.now();sdLive.delete(k);store();continue}
+const land=()=>{S.side[k]=Date.now();store();const h=host();if(!h){sdLive.delete(k);S.sdot=S.sdot||{};S.sdot[b.id]=1;store();navBooksDot();if(cur==='books')rBooks();return}
+{const old=me();if(old)old.remove()}h.insertAdjacentHTML('beforeend',sdHTML(b,x,true));{const r=row();if(r)r.classList.add('sdo')}{const el=h.lastElementChild;requestAnimationFrame(()=>el.classList.add('in'))}
+let n=0;const shown=[];
+const next=()=>{const t=parts[n++],typeMs=sdType(t,b._by),hes=Math.random()<(TYS[b._by]==='tq'?.55:.18);
+const fin=()=>{shown.push(t);const done=n>=parts.length,e=me(),html=sdHTML(b,{at:x.at,x:shown.join('\n'),live:!done},false);if(e)e.outerHTML=html;else if(host())host().insertAdjacentHTML('beforeend',html);const e2=me();if(e2){e2.classList.add('in','pop');const r=row();if(r)r.classList.add('sdo')}if(done)sdLive.delete(k);SND.tap();buz(6);
+if(!done)setTimeout(()=>{const e3=me();if(e3)e3.querySelector('.sdb').insertAdjacentHTML('beforeend',TY(b._by,'div','sdt'));setTimeout(()=>{const e4=me();const d=e4&&e4.querySelector('.sdt');if(d)d.remove();next()},sdType(parts[n],b._by))},500+rnd(1800))};
+if(hes){setTimeout(()=>{const e=me();if(e)e.classList.add('hush');setTimeout(()=>{const e2=me();if(e2)e2.classList.remove('hush');setTimeout(fin,typeMs*.6)},900+rnd(1600))},typeMs*.5)}else setTimeout(fin,typeMs)};
+next()};
+const at=Math.max(Date.now()+sdDelay(),sdAt+3500+rnd(6500));sdAt=at+parts.length*2600;setTimeout(land,at-Date.now())}}
 const THC=[[null,'책마다'],['#a8452a','붉은 실'],['#5fa89a','민트'],['#e07a5f','코랄'],['#9a86c7','라벤더'],['#c9a227','겨자'],['#c06c84','장미'],['#4a5160','먹']];
 const thc=c=>S.thc||c||'#888';
 function applyFs(){document.body.classList.remove('fs-s','fs-m','fs-l');document.body.classList.add('fs-'+(S.fs||'m'))}applyFs();
@@ -2790,7 +2802,8 @@ $('#drw').addEventListener('change',e=>{if(e.target.id==='imp-f'){importRec(e.ta
 
 /* ---------- like: the heart winds itself in thread ---------- */
 const PAIRS=[['#9cd8c3','#8ce1d4'],['#f48ea7','#f0a5b5'],['#cc8ef5','#b38ef5'],['#91d2fa','#9fc7fa'],['#f5c26b','#f4b45f'],['#f48ea7','#cc8ef5'],['#9fd6f5','#9cd8c3']];
-function likeFx(btn){btn.classList.remove('go','off');void btn.offsetWidth;btn.classList.add('go');setTimeout(()=>{btn.classList.remove('go')},820)}
+/* heart burst, our way: a ring of red thread, then little snipped fibres and fluff flying off */
+function likeFx(btn){btn.classList.remove('go','off');void btn.offsetWidth;btn.classList.add('go');const old=btn.querySelector('.fx');if(old)old.remove();const fx=document.createElement('span');fx.className='fx yfx';const C=['var(--acc)','color-mix(in srgb,var(--acc) 62%,var(--bg))'];for(let k=0;k<7;k++){const a=k*360/7+rnd(14)-7;[[a,-22-rnd(5),'t',C[0],(rnd(50)-25)],[a+22+rnd(8),-17-rnd(4),'f',C[1],0]].forEach(([an,r,cl,c,tw])=>{const i=document.createElement('i');i.className=cl;i.style.setProperty('--a',an+'deg');i.style.setProperty('--r',r+'px');i.style.setProperty('--c',c);i.style.setProperty('--tw',tw+'deg');fx.appendChild(i)})}btn.appendChild(fx);setTimeout(()=>{fx.remove();btn.classList.remove('go')},860)}
 /* unfold a thread right where it sits in the feed */
 function expand(link){const card=link.closest('.card');if(!card||card.dataset.ex)return;const rows=[...card.querySelectorAll('.tw[data-id]')];if(!rows.length)return;card.dataset.ex='1';
 const w=TW[rows[0].dataset.id],n=w.n,base=w.b+'.'+w.t+'.',vis=new Set(rows.map(r=>TW[r.dataset.id].i)),s=Math.min(...vis),top0=rows[0].getBoundingClientRect().top,ctx=card.querySelector('.ctx');
