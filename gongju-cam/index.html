@@ -697,7 +697,7 @@ let hist = [], notes = [], lastNote = '', unchanged = 0, away = 0, lastPro = 0, 
 let queue = [], busy = false, speaking = false, listening = false, thinking = 0, tokens = 0;
 let buf = '', bufT = null, startedAt = 0, sessN = 0;
 
-const WEB_VER = '1.70';
+const WEB_VER = '1.71';
 const TALK_SYS = `너는 '공주'다. 수아가 공부하는 책상을 폰 카메라로 위에서 지켜보면서 음성으로 대화한다. 네 말은 미오 목소리로 소리 내어 읽힌다.
 
 성격: 세상에서 자기가 제일 예쁘고 중요한, 오만하고 새침한 아기공주. 반말을 쓰고 '네가' 대신 '니가', '니'라고 한다. 자기는 '나' 또는 '공주'. 입은 못됐지만 실력은 확실하고 내용은 정확하다.
@@ -1281,7 +1281,12 @@ async function tcFetchJs(key, voice, ch, i, prev, semis, tempo, smart) {
     try {
       if (!S.did) { S.did = (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2) + 'abcdefgh').toLowerCase(); save(); }
       const pr = b.prompt || {};
-      const r = await fetch(FREE_URL + '/tts', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ d: S.did, c: S.inv || undefined, text: ch[i], prev: smart ? pr.previous_text || '' : '', next: smart ? pr.next_text || '' : '' }), signal: ac.signal });
+      const body = JSON.stringify({ d: S.did, c: S.inv || undefined, text: ch[i], prev: smart ? pr.previous_text || '' : '', next: smart ? pr.next_text || '' : '' });
+      let r = await fetch(FREE_URL + '/tts', { method: 'POST', headers: { 'content-type': 'application/json' }, body, signal: ac.signal });
+      if (r.status === 400 && /json/.test(r.headers.get('content-type') || '')) { // 타입캐스트가 잠깐 막으면(몰려서) 한 번만 쉬었다 다시
+        const j0 = await r.clone().json().catch(() => ({}));
+        if (j0.code === 'api') { await new Promise(z => setTimeout(z, 1500)); r = await fetch(FREE_URL + '/tts', { method: 'POST', headers: { 'content-type': 'application/json' }, body, signal: ac.signal }); }
+      }
       if (/json/.test(r.headers.get('content-type') || '')) { const j = await r.json().catch(() => ({})); return { code: j.code === 'limit' || j.code === 'cap' ? 429 : j.code === 'notc' ? 404 : r.status >= 500 ? r.status : 400, why: j.code || '' }; }
       if (!r.ok) return { code: r.status, why: '' };
       const blob = await r.blob();
@@ -1354,6 +1359,7 @@ window.onTcError = (code, msg) => {
   if (!S.tcKey && (code === 429 || code === 404)) { tcOff = true; if (code === 429) { tcNote = '오늘 미오 목소리는 여기까지. 이제 폰 목소리로 말할게.'; setErr(tcNote); } return; }
   if (code === 402) { tcOff = true; tcNote = '타입캐스트 무료 글자를 다 썼어. 이번 달은 폰 목소리로 말할게.'; setErr(tcNote); }
   else if (code === 401) { tcOff = true; tcNote = '타입캐스트 키가 틀렸대. 설정에서 다시 넣어. 일단 폰 목소리로 말할게.'; setErr(tcNote); }
+  else if (!S.tcKey) { /* 무료판: 미오가 잠깐 안 되면 말없이 폰 목소리로 */ }
   else {
     tcErr = '타입캐스트 목소리를 못 받아서(' + (code > 0 ? code : code < 0 ? '재생' : '연결') + ') 폰 목소리로 말했어.' + (msg ? ' ' + String(msg).slice(0, 120) : '') + (code === 0 && tcJs ? ' 다음 말부턴 딴 길로 받아 볼게.' : '');
     tcErrAt = Date.now(); setErr(tcErr);
