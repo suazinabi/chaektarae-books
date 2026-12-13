@@ -1584,7 +1584,8 @@ const clearFeeds=()=>{for(const k in FS){FS[k].el.innerHTML='';FS[k].y=0}};
 /* the feed quietly leans toward books and threads she hearts, saves, writes on or lingers over */
 function affinity(){const bs={},ts={},add=(id,w)=>{if(!TW[id])return;const b=TW[id].b,k=tkey(id);bs[b]=(bs[b]||0)+w;ts[k]=(ts[k]||0)+w};for(const id in S.liked)add(id,1);for(const id in S.marks)add(id,1.3);for(const id in S.notes)add(id,1.6*S.notes[id].length);for(const k in S.stay){const b=k.split('.')[0];if(!BK[b])continue;bs[b]=(bs[b]||0)+.4*S.stay[k];ts[k]=(ts[k]||0)+.6*S.stay[k]}return{bs,ts}}
 function pick(){const avoid=new Set(recent);const ALL=FIDS();let pool=ALL.filter(id=>!S.seen[id]&&!shown.has(id)&&!avoid.has(tkey(id)));if(!pool.length)pool=ALL.filter(id=>!shown.has(id)&&!avoid.has(tkey(id)));if(!pool.length)pool=ALL.filter(id=>!shown.has(id));if(!pool.length)return null;
-const A=AFF||affinity();let tot=0;const ws=pool.map(id=>{const w=TW[id];let v=(1+Math.min(3,.35*(A.bs[w.b]||0)))*(1+Math.min(3,.8*(A.ts[tkey(id)]||0)));if(w.i===0&&w.n>1)v*=1.6;tot+=v;return v});let r=Math.random()*tot,i=0;while(i<ws.length-1&&(r-=ws[i])>0)i++;const id=pool[i];
+/* her own old posts don't lead the feed: kept out of the first few cards, rare after that */const mine=id=>{const w=TW[id];return w.u==='me'||!!(w.r&&TW[w.r]&&TW[w.r].u==='me'&&w.i===0)};if(shown.size<6){const np=pool.filter(id=>!mine(id));if(np.length)pool=np}
+const A=AFF||affinity();let tot=0;const ws=pool.map(id=>{const w=TW[id];let v=(1+Math.min(3,.35*(A.bs[w.b]||0)))*(1+Math.min(3,.8*(A.ts[tkey(id)]||0)));if(w.i===0&&w.n>1)v*=1.6;if(mine(id))v*=.2;tot+=v;return v});let r=Math.random()*tot,i=0;while(i<ws.length-1&&(r-=ws[i])>0)i++;const id=pool[i];
 const tc=new Set(ALL.map(tkey)).size;recent.push(tkey(id));while(recent.length>Math.min(6,tc-1))recent.shift();return id}
 const ENDC='<div class="endc"><b>여기까지 다 왔어</b></div>';
 const inLib=id=>!!S.lib[id];
@@ -1767,7 +1768,7 @@ function refresh(){if(busy)return;busy=true;const k0=IDS.length+((S.lp||[]).leng
 
 /* ---------- header follows the finger, exactly as far as it scrolls ---------- */
 const htop=document.querySelector('#v-home .top');let hy=0,snapT=0,lastSY=0;
-function hdr(v,anim){hy=v;htop.style.transition=anim?'transform .26s var(--out)':'none';htop.style.transform=v?`translate3d(0,${(-v).toFixed(1)}px,0)`:'';document.body.style.setProperty('--o',(1-v/53*.55).toFixed(2))}
+function hdr(v,anim){hy=v;htop.style.transition=anim?'transform .26s var(--out)':'none';htop.style.transform=v?`translate3d(0,${(-v).toFixed(1)}px,0)`:'';document.body.style.setProperty('--o',(1-v/53*.12).toFixed(2))}
 addEventListener('scroll',()=>{const y=scrollY,dy=y-lastSY;lastSY=y;if(cur!=='home'||hg)return;if(y<140){const np=$('#newp');if(!np.hidden)np.hidden=true}if(y<=0){if(hy)hdr(0);return}hdr(Math.max(0,Math.min(53,hy+dy)));clearTimeout(snapT);snapT=setTimeout(()=>{if(hy>0&&hy<53)hdr(hy>26&&scrollY>53?53:0,true)},140);saveSoon()},{passive:true});
 
 /* ---------- tabs: tap or swipe, the underline rides the finger ---------- */
@@ -1973,7 +1974,7 @@ if(i>=0){L.splice(i,1);if(!L.length)delete S.hlw[id];delete S.voc[vocKey(id,w)];
 store();const tx=document.querySelector(`#v-thread .rdth .tw[data-id="${id}"] .tx,#v-thread .rdth .tw[data-pk="${id}"] .tx`);if(tx)tx.innerHTML=vocMark(hl(T.x),id)}
 let vocOK=0;const VMQ=new Set();
 async function vocMean(k){const v=S.voc&&S.voc[k];if(!v||v.m||VMQ.has(k))return;const smp=await smpGet();if(!smp)return;VMQ.add(k);try{const res=await smp(`영어 문장: ${v.s}\n이 문장에서 "${v.w}"의 뜻을 한국어로 아주 짧게(두세 단어). 품사·설명·따옴표 없이 뜻만 한 줄.`,{k:'word',max:40,uid:null,model:SON,effort:'low'});const m=String(res&&res.text||'').trim().split('\n')[0].replace(/^["'『「]+|["'』」.]+$/g,'').trim().slice(0,24);if(m&&S.voc[k]&&!S.voc[k].m){S.voc[k].m=m;store();if(cur==='books'&&shTab==='voc'&&vocOK)rBooks()}}catch(e){}VMQ.delete(k)}
-function vocHTML(){const V=Object.values(S.voc||{}).filter(v=>TW[v.id]).sort((a,c)=>c.ts-a.ts);if(!vocOK)return `<div class="vgate"><b>단어장</b><span>형광펜 칠한 단어 ${V.length}개</span><button class="pill blue" data-go="vocad">${noAds()?'단어장 열기':'광고 보고 단어장 열기'}</button><small>영어 원문에서 모르는 단어를 꾹 누르면 형광펜이 칠해져</small></div>`;
+function vocHTML(){const V=Object.values(S.voc||{}).filter(v=>TW[v.id]).sort((a,c)=>c.ts-a.ts);if(!vocOK&&!noAds())return `<div class="vgate"><b>단어장</b><span>형광펜 칠한 단어 ${V.length}개</span><button class="pill blue" data-go="vocad">${noAds()?'단어장 열기':'광고 보고 단어장 열기'}</button><small>영어 원문에서 모르는 단어를 꾹 누르면 형광펜이 칠해져</small></div>`;
 if(!V.length)return '<div class="empty"><b>단어장이 비었어</b><span>영어 원문에서 모르는 단어를 꾹 누르면 여기 모여</span></div>';
 return `<div class="vocl">${V.map(v=>{const T=TW[v.id],b=BK[T.b];return `<div class="vw" data-open="${v.id}"><div class="vh"><b>${esc(v.w)}</b>${v.m?`<span class="vm">${esc(v.m)}</span>`:''}<button class="vx" data-go="vocdel" data-k="${esc(vocKey(v.id,v.w))}" aria-label="지우기">×</button></div><p>${esc(v.s).replace(vocRe(v.w),'<mark class="hlw">$1</mark>')}</p><small>${esc(b.name)} · ${T.i+1}번째 조각</small></div>`}).join('')}</div>`}
 /* 짤: 원문 한두 문장을 종이 카드로 올림. 글꼴·배경은 고름. 기본은 시스템 글꼴 + 종이 */
