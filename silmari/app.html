@@ -2119,9 +2119,10 @@ const PRE=8*36e5;
 const kickLive=q=>{const c=q&&q.kc;if(!c)return true;if(c.b!=null&&((S.lastRead||{})[c.b]||0)!==c.lr)return false;if(c.dn!=null&&(S.dm[c.u]||[]).filter(x=>x.f!=='sys').length!==c.dn)return false;return true};
 async function askDM(uid,kick,keep,ko){const u=UK[uid];if(!u||u.real||DMP[uid]||DMW[uid]||(S.dq||{})[uid])return;const smp=await smpGet();if(!smp){if(!kick&&!inClaude())dmFail(uid,'nokey');return}
 S.dm[uid]=S.dm[uid]||[];AIU=uid;if(!kick)ibAdd(uid,3);const n0=S.dm[uid].length;DMW[uid]=1;let raw='',co=null;const M0=S.dm[uid],li=M0.map(x=>x.f).lastIndexOf('u'),said=M0.slice(li+1).filter(x=>x.f==='me').map(x=>x.x).join('\n'),urg=!kick&&URG.test(said),pit=kick?null:pitOf(uid,said);
-let W=null;if(!kick){W=urg||!keep?dmWhen(uid,urg,dmLive(uid)):{due:keep.due,rd:keep.rd};if(keep&&W.due>keep.due)W={due:keep.due,rd:Math.min(W.rd,keep.rd)}}
+let W=null,woke=false;if(!kick&&stAt(uid,Date.now())==='s'){const now=Date.now();S.wk=S.wk||{};S.wk0=S.wk0||{};S.wk[uid]=now+(30+rnd(40))*MN;S.wk0[uid]=now;woke=true;W={rd:now+(30+rnd(90))*1e3,due:now+(90+rnd(240))*1e3};store()}
+if(!kick&&!woke){W=urg||!keep?dmWhen(uid,urg,dmLive(uid)):{due:keep.due,rd:keep.rd};if(keep&&W.due>keep.due)W={due:keep.due,rd:Math.min(W.rd,keep.rd)}}
 const kd=kick&&ko&&ko.due>Date.now()+6e4?ko.due:0;
-try{const[sy,va]=dmPrompt(u,kick,pit),tail=(W?hintAt(uid,W.due,urg):kd?hintAt(uid,kd,false):'')+(urg?'\n- 수아가 급해 보임. 짧게 바로 답함.':'')+'\n\n[하트] 쪽지 맨 끝 줄에 [맘찍:0] 또는 [맘찍:1]을 붙임(앱이 지워서 수아는 못 봄). 수아가 마지막에 보낸 쪽지가 진짜 웃기거나 좋아서 네가 하트를 누를 만하면 1, 너무 좋아서 마음이 확 열리면 2(아주 드물게). 무례하거나 네 기분을 진짜 상하게 했으면 -1(드물게). 대부분 0.',own=smp===apiSample||smp===srvSample;
+try{const[sy,va]=dmPrompt(u,kick,pit),tail=(W?hintAt(uid,W.due,urg):kd?hintAt(uid,kd,false):'')+(urg?'\n- 수아가 급해 보임. 짧게 바로 답함.':'')+(woke?'\n- [지금] 너 자고 있었는데 수아 쪽지 알림 때문에 깼음. 너답게 잠 깨웠다고 투덜대거나 잠 덜 깬 티를 내면서 답함(말투·성격은 그대로). 깬 김에 대화는 이어 감.':'')+'\n\n[하트] 쪽지 맨 끝 줄에 [맘찍:0] 또는 [맘찍:1]을 붙임(앱이 지워서 수아는 못 봄). 수아가 마지막에 보낸 쪽지가 진짜 웃기거나 좋아서 네가 하트를 누를 만하면 1, 너무 좋아서 마음이 확 열리면 2(아주 드물게). 무례하거나 네 기분을 진짜 상하게 했으면 -1(드물게). 대부분 0.',own=smp===apiSample||smp===srvSample;
 const res=await smp(own?va+tail:sy+'\n\n'+va+tail,Object.assign({model:MODEL,effort:'medium',uid},own?{sys:sy}:{}));raw=String(res&&res.text||'').trim();{const lv=lkStrip(raw),tg=coTag(lv.x,pit&&pit.m.id);raw=tg.x;co=tg.tag;if(!kick){if(lv.v>=1)ibAdd(uid,3*lv.v);else if(lv.v<0)ibAdd(uid,-5)}if(lv.v>=1){const M=S.dm[uid]||[];for(let i=M.length-1;i>=0;i--)if(M[i].f==='me'){M[i].hl=1;break}}}}catch(err){delete DMW[uid];const c=err&&err.code;if(!kick&&c!=='not_granted')dmFail(uid,c);else paintChat(uid);return}
 const{body,acts}=parseActs(raw),parts=body.split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean).slice(0,3);delete DMW[uid];if(!parts.length){if(!kick)dmFail(uid,'empty');else paintChat(uid);return}
 const now=Date.now(),due=kick?(kd||now):Math.max(now+1500,W.due);S.dq=S.dq||{};S.dq[uid]={due,rd:kick?due:Math.max(now,Math.min(W.rd,due)),parts,acts,co,n:n0};if(kd){S.dq[uid].kick=1;if(ko.kc)S.dq[uid].kc=ko.kc}store();if(kick){if(!kd)dmDeliver(uid);else lnSync()}else{if(S.dm[uid].slice(n0).some(x=>x.f==='me'))dmRe(uid);if(due-now>6e4&&Math.random()<phOf(uid).g){const rd=S.dq[uid].rd;setTimeout(()=>dmGhost(uid),Math.min(rd-now+(due-rd)*(.2+Math.random()*.5),2147e6))}}}
@@ -2435,7 +2436,9 @@ deep_night:{wd:[[0,'i'],[2,'s'],[9,'b'],[12,'p'],[13,'b'],[18,'i'],[22,'g']],we:
 tissue_box:{wd:[[0,'i'],[1,'s'],[7,'g'],[9,'b'],[18,'g'],[19.5,'i']],we:[[0,'i'],[1,'s'],[10,'i']],sp:.9,tw:.9}};
 /* what each one would bring up from the news. never shown */
 const NWI={kongddeok_:"연예·예능·밈, 편의점 신상",mytaste_only:"전시·공연·문학상·출판, 해외 문화",grimm_victim:"책·도서관·말과 언어, 해외 토픽",basement_reader:"기묘한 해외 토막 소식, 우주·심해",deep_night:"계절·날씨, 사회 소식(괜히 철학적으로 받음)",tissue_box:"훈훈한 소식, 동물, 가족 이야기"};
-function stAt(u,t){const d=new Date(t),P=SCH[u],h=d.getHours()+d.getMinutes()/60;if(!P)return h>=2&&h<9?'s':'i';const dw=d.getDay(),L=((dw===0||dw===6)?P.we:P.wd)||P.d;let s=L[L.length-1][1];for(const[a,x]of L)if(h>=a)s=x;return s}
+/* woken by her DM: up for a while, then back to their own hours */
+function stAt(u,t){const s=stAt0(u,t);return s==='s'&&S.wk&&S.wk[u]>t&&(S.wk0||{})[u]<=t?'i':s}
+function stAt0(u,t){const d=new Date(t),P=SCH[u],h=d.getHours()+d.getMinutes()/60;if(!P)return h>=2&&h<9?'s':'i';const dw=d.getDay(),L=((dw===0||dw===6)?P.we:P.wd)||P.d;let s=L[L.length-1][1];for(const[a,x]of L)if(h>=a)s=x;return s}
 const DLY={g:()=>{const r=Math.random();return r<.7?(6+rnd(54))*1e3:r<.95?(1+rnd(4))*MN:(10+rnd(20))*MN},
 p:()=>{const r=Math.random();return r<.5?(30+rnd(150))*1e3:r<.9?(3+rnd(12))*MN:(20+rnd(30))*MN},
 i:()=>{const r=Math.random();return r<.3?(1+rnd(4))*MN:r<.75?(5+rnd(25))*MN:r<.95?(30+rnd(60))*MN:(120+rnd(120))*MN}};
