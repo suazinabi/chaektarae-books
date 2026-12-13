@@ -2488,7 +2488,7 @@ function stAt(u,t){const s=stAt0(u,t);return s==='s'&&S.wk&&S.wk[u]>t&&(S.wk0||{
 function stAt0(u,t){const d=new Date(t),P=SCH[u],h=d.getHours()+d.getMinutes()/60;if(!P)return h>=2&&h<9?'s':'i';const dw=d.getDay(),L=((dw===0||dw===6)?P.we:P.wd)||P.d;let s=L[L.length-1][1];for(const[a,x]of L)if(h>=a)s=x;return s}
 const DLY={g:()=>{const r=Math.random();return r<.7?(6+rnd(54))*1e3:r<.95?(1+rnd(4))*MN:(10+rnd(20))*MN},
 p:()=>{const r=Math.random();return r<.5?(30+rnd(150))*1e3:r<.9?(3+rnd(12))*MN:(20+rnd(30))*MN},
-i:()=>{const r=Math.random();return r<.3?(1+rnd(4))*MN:r<.75?(5+rnd(25))*MN:r<.95?(30+rnd(60))*MN:(120+rnd(120))*MN}};
+i:()=>{const r=Math.random();return r<.5?(15+rnd(105))*1e3:r<.85?(2+rnd(6))*MN:r<.98?(8+rnd(17))*MN:(30+rnd(30))*MN}};
 /* the moment they would next look at their phone: free means soon, busy or out only in a break, asleep never */
 function lookAt(u,t0,o){o=o||{};const P=SCH[u]||{};let t=t0;for(let k=0;k<600;k++){const s=stAt(u,t);if(s==='g'||s==='p'||s==='i'){const d=DLY[s]();return t+(o.fast?Math.min(d,(15+rnd(45))*1e3):d)}if((s==='b'&&Math.random()<(o.fast?.14:.05)*(P.bp||1))||(s==='o'&&Math.random()<(o.fast?.08:.025)*(P.op||1)))return t+(1+rnd(8))*MN;t+=5*MN}return t}
 const URG=/(빨리|얼른|빨랑|당장|지금)\s*(봐|와|답|대답|확인|들어와|좀)|급해|급함|ㅃㄹ|답\s*좀|답장\s*(좀|해|줘|하라고)|보면\s*답|확인\s*(좀|해\s*줘)|씹지\s*마/;
@@ -2498,10 +2498,11 @@ function dmWhen(uid,urg,live){const now=Date.now(),P=SCH[uid]||{},s=stAt(uid,now
 if(!(S.dm[uid]||[]).some(x=>x.f==='u')){const d=(20+rnd(40))*1e3;return{rd:now+(4+rnd(8))*1e3,due:now+d}}
 if(live&&/[gpi]/.test(s)){const d=(P.dmk==='cold'?40+rnd(140):8+rnd(40))*1e3;return{rd:now+d*.4,due:now+d}}
 const see=lookAt(uid,now,{fast:urg});let due=see+(urg?(10+rnd(40))*1e3:(20+rnd(100))*1e3);
-if(P.dmk==='cold'&&!urg&&Math.random()<.7)due=lookAt(uid,see+(1+rnd(5))*36e5)+(30+rnd(90))*1e3;
+if(P.dmk==='cold'&&!urg&&Math.random()<(s==='i'?.25:.7))due=lookAt(uid,see+(1+rnd(5))*36e5)+(30+rnd(90))*1e3;
 if(P.cool&&!urg)due+=(due-see)*.6+(2+rnd(10))*MN;
-const rd=Math.random()<.25?due-(5+rnd(20))*1e3:see;due=now+(due-now)*IB_SPD[ibLv(uid)];return{rd:Math.max(now,Math.min(rd,due)),due}}
-const IB_SPD=[1,.9,.75,.6,.5];function rpWhen(u,live,urg){const now=Date.now(),t=rpWhen0(u,live,urg);return now+(t-now)*IB_SPD[ibLv(u)]}
+const rd=Math.random()<.25?due-(5+rnd(20))*1e3:see;due=now+(due-now)*ibSpd(uid);return{rd:Math.max(now,Math.min(rd,due)),due}}
+/* closer means quicker, as a lean not a rule: the level sets the middle, each time wobbles around it */
+const IB_SPD=[1,.85,.7,.55,.45],ibSpd=u=>{const m=IB_SPD[ibLv(u)]||1,r=Math.random();return Math.min(1.3,m*(r<.15?1.6+Math.random()*.6:.55+Math.random()*.9))};function rpWhen(u,live,urg){const now=Date.now(),t=rpWhen0(u,live,urg);return now+(t-now)*ibSpd(u)}
 function rpWhen0(u,live,urg){const now=Date.now(),s=stAt(u,now),P=SCH[u]||{};if(live&&/[gpi]/.test(s))return now+(20+rnd(70))*1e3;return lookAt(u,now,{fast:urg})+(urg?(5+rnd(30))*1e3:(20+rnd(80))*1e3)+(P.cool&&!urg?(3+rnd(12))*MN:0)}
 const stHint=(u,t)=>{const s=stAt(u,t);return stAt(u,t-50*MN)==='s'&&s!=='s'?'방금 일어남':s==='g'?'폰 붙들고 있음':s==='p'?'할 일 하다가 몰래 폰 봄':s==='b'?'바쁜 틈에 잠깐':s==='o'?'밖이거나 딴 데 있음':'한가함'};
 const tday=d=>{const h=d.getHours();return(h<5?'새벽':h<9?'아침':h<12?'오전':h<18?'오후':h<21?'저녁':'밤')+' '+(h%12||12)+'시'};
