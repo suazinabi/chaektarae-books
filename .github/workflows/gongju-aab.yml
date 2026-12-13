@@ -4,6 +4,8 @@ on:
   push:
     branches: [main]
     paths: ['gongju-cam/native2/**']
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -20,3 +22,8 @@ jobs:
         run: SDK=$ANDROID_HOME BUNDLETOOL=$PWD/bundletool.jar gongju-cam/native2/aab.sh
       - uses: actions/upload-artifact@v4
         with: { name: gongjucam-aab, path: gongju-cam/native2/build/gongjucam.aab }
+      - name: 브랜치에 올리기(서명 전 AAB)
+        run: |
+          mkdir out && cp gongju-cam/native2/build/gongjucam.aab out/ && cd out
+          git init -q -b gongju-aab && git add . && git -c user.name=gha -c user.email=gha@users.noreply.github.com commit -qm "AAB ${GITHUB_SHA::7}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" gongju-aab
