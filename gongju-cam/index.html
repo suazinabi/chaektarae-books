@@ -458,7 +458,7 @@ body.camfull .top{z-index:3}
 .lcd,.lcd.lit,.lcd.off{order:1;flex:1;justify-content:space-between;height:40px;padding:0 3px;border:2px solid var(--wk);border-radius:0;background:#fff;box-shadow:inset 2px 2px 0 #e7dff5;-webkit-backdrop-filter:none;backdrop-filter:none;filter:none;transform:none;overflow:hidden}
 .lcd.lit{background:#fff8fc}
 .lcd .sep{background:#d9cdf8;height:20px;width:2px}
-.lcd .dg+.sep{display:none}
+.lcd .sep{display:none}
 .clock{height:32px;padding:0 6px;font:700 14px var(--sans);gap:6px}
 .clock span{font:700 14px var(--sans);max-width:5.2em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .clock::after{border-color:var(--wmute)}
@@ -472,6 +472,7 @@ body.camfull .top{z-index:3}
 .st{position:fixed;top:50px;left:22px;z-index:6;height:24px;padding:0 9px;background:rgba(42,31,77,.72);color:#fff;font:400 11px/1 var(--px);gap:6px;border-radius:0;pointer-events:none}
 .st i{border-radius:0;width:7px;height:7px}
 body.on:not(.camfull) .st{top:14px}
+body:has(.err:not(:empty)) .st{display:none}
 
 /* 공부 중: camera.exe 창 + 공주.exe 메시지 */
 body.camfull .thumb{inset:12px 10px 164px 10px;padding-top:30px;background:#2a2030;filter:none}
