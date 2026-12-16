@@ -416,6 +416,134 @@ body.on:not(.camfull) .bub{box-shadow:0 10px 28px rgba(160,110,170,.2)}
 .pro span{grid-column:1;font:500 12.5px/1.5 var(--sans);color:var(--sub)}
 .pro em{grid-row:1/3;grid-column:2;font:700 12px var(--sans);font-style:normal;color:var(--pk);background:#fff;border-radius:99px;padding:6px 10px}
 .panel .subj button.sel{background:#fff}
+/* ================= C안 레트로 창 스킨 (1.73) =================
+   토끼 바탕화면: 연보라 모눈 바탕 위에 픽셀 창(camera.exe · 공주.exe · 12월.cal)과 아래 작업표시줄 */
+:root{--wk:#4f4387;--wink:#2a1f4d;--wmute:#6a5f8f;--wtime:#6a48e6;--wsh:4px 4px 0 rgba(79,67,135,.28);--wbtn:inset -2px -2px 0 #e7dff5;
+--wdesk:linear-gradient(#ddd4f6 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,#ddd4f6 1px,transparent 1px) 0 0/24px 24px,#ebe5fc;
+--wtitle:linear-gradient(90deg,#ffc6de,#d9cdf8);
+--wbtns:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='70' height='20' viewBox='0 0 70 20' shape-rendering='crispEdges'%3E%3Cg fill='%23fff' stroke='%234f4387' stroke-width='2'%3E%3Crect x='1' y='1' width='20' height='18'/%3E%3Crect x='25' y='1' width='20' height='18'/%3E%3Crect x='49' y='1' width='20' height='18'/%3E%3C/g%3E%3Cg fill='%23e7dff5'%3E%3Crect x='2' y='16' width='18' height='2'/%3E%3Crect x='26' y='16' width='18' height='2'/%3E%3Crect x='50' y='16' width='18' height='2'/%3E%3C/g%3E%3Cg fill='none' stroke='%232a1f4d' stroke-width='2'%3E%3Cpath d='M7 12h8'/%3E%3Crect x='31' y='6' width='8' height='7'/%3E%3Cpath d='M56 6l7 7M63 6l-7 7'/%3E%3C/g%3E%3C/svg%3E") no-repeat}
+body,body.on,body.on.camfull{background:var(--wdesk)}
+body.camfull .sess::after{display:none}
+.err{order:0;border-radius:0;border:2px solid var(--wk);box-shadow:var(--wsh);font:12px/1.5 var(--px);color:#c2386b}
+body.camfull .err{background:#fff}
+
+/* 창 공통 */
+.sticker,#recCal,#recDay{position:relative}
+.frame,body.camfull .thumb,.sticker,#recCal,#recDay{background:#fffdfe;border:2px solid var(--wk);border-radius:0;box-shadow:var(--wsh)}
+.frame::before,body.camfull .thumb::before,.sticker::before,#recCal::before,#recDay::before{content:'';display:flex;align-items:center;position:absolute;left:0;right:0;top:0;height:30px;z-index:4;box-sizing:border-box;padding:0 84px 0 9px;background:var(--wtitle);border-bottom:2px solid var(--wk);font:400 13px/1 var(--px);color:var(--wink);white-space:nowrap;overflow:hidden;pointer-events:none;transform:none;border-radius:0}
+.frame::after,body.camfull .thumb::after,.sticker::after,#recCal::after,#recDay::after{content:'';display:block;position:absolute;top:5px;right:6px;width:70px;height:20px;z-index:5;background:var(--wbtns);pointer-events:none;transform:none;border:0;border-radius:0;box-shadow:none}
+.frame::before,body.camfull .thumb::before{content:'camera.exe';padding-left:24px;background:linear-gradient(#ff5d7d,#ff5d7d) 9px 50%/9px 9px no-repeat,var(--wtitle)}
+body.scrmode .frame::before{content:'screen.exe'}
+
+/* 시작 화면: camera.exe 창 */
+.frame{background:#2a2030}
+body.scrmode .frame{background:#fffdfe;box-shadow:var(--wsh)}
+.frame video,.frame .empty,.frame .scr{top:30px;height:auto;bottom:0}
+.frame video{height:calc(100% - 30px)}
+.frame .empty{color:#d9cdf8;font:13px/1.6 var(--px)}
+.frame .zb,body.camfull .thumb .zb{top:40px}
+.zb{border-radius:0;border:2px solid var(--wk);background:#fff;color:var(--wink);font:700 13px var(--px);box-shadow:var(--wbtn)}
+.frame .hint{font:12px/1.6 var(--px)}
+.src button,.subj button,.stage .subj button{border-radius:0!important;border:2px solid var(--wk);background:#fff;color:var(--wmute);box-shadow:var(--wbtn)}
+.src button.sel,.subj button.sel,.stage .subj button.sel{background:#ffd6e7;color:var(--wink);box-shadow:inset -2px -2px 0 #f4a8c8}
+.subj .add,.stage .subj .add{border-style:dashed;background:rgba(255,255,255,.6);box-shadow:none}
+.subj button i,.clock i{border-radius:0}
+.big{border-radius:0;border:2px solid var(--wk);background:#ffb3d1;color:var(--wink);font:700 18px var(--px);letter-spacing:0;box-shadow:inset -3px -3px 0 #ef8fb9,var(--wsh)}
+.big:active{transform:translate(2px,2px);box-shadow:inset 3px 3px 0 #ef8fb9}
+
+/* 아래 작업표시줄 */
+.top{order:9;flex:none;display:flex;align-items:center;gap:5px;width:100%;max-width:none;margin:0;padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:#f8f5ff;border-top:2px solid var(--wk);z-index:3}
+body.camfull .top{z-index:3}
+.logo{order:0;flex:none;height:40px;width:auto;padding:3px 5px;border:2px solid var(--wk);background:#ffb3d1;box-shadow:inset -2px -2px 0 #ef8fb9;filter:none!important}
+.lcd,.lcd.lit,.lcd.off{order:1;flex:1;justify-content:space-between;height:40px;padding:0 3px;border:2px solid var(--wk);border-radius:0;background:#fff;box-shadow:inset 2px 2px 0 #e7dff5;-webkit-backdrop-filter:none;backdrop-filter:none;filter:none;transform:none;overflow:hidden}
+.lcd.lit{background:#fff8fc}
+.lcd .sep{background:#d9cdf8;height:20px;width:2px}
+.lcd .sep{display:none}
+.clock{height:32px;padding:0 6px;font:700 14px var(--sans);gap:6px}
+.clock span{font:700 14px var(--sans);max-width:5.2em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.clock::after{border-color:var(--wmute)}
+.dg{padding:0 6px;font:700 17px/1 var(--px);color:var(--wtime);letter-spacing:.5px}
+.lcd.off .dg{color:#b9addb}
+.recB,.gear,body.camfull .recB,body.camfull .gear{flex:none;width:40px;height:40px;border-radius:0;border:2px solid var(--wk);background:#fff;color:var(--wk);box-shadow:var(--wbtn);filter:none}
+.recB{order:2}.gear{order:3}
+.recB svg,.gear svg{width:20px;height:20px}
+.recB:active,.gear:active{background:#efe9ff;box-shadow:inset 2px 2px 0 #e7dff5}
+/* 상태(듣는 중·보는 중): 카메라 창 안 왼쪽 위 칩 */
+.st{position:fixed;top:50px;left:22px;z-index:6;height:24px;padding:0 9px;background:rgba(42,31,77,.72);color:#fff;font:400 11px/1 var(--px);gap:6px;border-radius:0;pointer-events:none}
+.st i{border-radius:0;width:7px;height:7px}
+body.on:not(.camfull) .st{top:14px}
+body:has(.err:not(:empty)) .st{display:none}
+
+/* 공부 중: camera.exe 창 + 공주.exe 메시지 */
+body.camfull .thumb{inset:12px 10px 164px 10px;padding-top:30px;background:#2a2030;filter:none}
+body.camfull .thumb.snap{filter:none;box-shadow:var(--wsh),0 0 0 3px #ffb3d1}
+body.camfull .thumb video,body.camfull .thumb img{height:100%}
+.thumb,body.on:not(.camfull) .thumb{border:2px solid var(--wk);border-radius:0;box-shadow:var(--wsh)}
+.thumb.zoom{border-radius:0}
+.sticker{display:flex;align-items:flex-start;gap:10px;padding:40px 12px 12px;background:#fffdfe}
+.sticker::before{content:'공주.exe 의 메시지'}
+.bun{width:66px;height:66px;margin:0;filter:none}
+.bub,body.on:not(.camfull) .bub{background:none;box-shadow:none;border-radius:0;padding:0;gap:8px}
+.bub::before{display:none}
+.line{font:800 clamp(17px,5vw,20px)/1.4 var(--sans);color:var(--wink)}
+.detail{border-radius:0;background:#f8f5ff;border:2px solid #e7dff5;font:15px/1.6 var(--sans)}
+.heard{font:12px/1.6 var(--px);color:var(--wmute);min-height:20px}
+.heard b{color:#d4588f;font-weight:400}
+.typeF{border-radius:0;border:2px solid var(--wk);background:#fff;box-shadow:inset 2px 2px 0 #e7dff5}
+.typeF button{border-radius:0;border:2px solid var(--wk);background:#ffb3d1;color:var(--wink);box-shadow:inset -2px -2px 0 #ef8fb9}
+.ctl button{height:50px;border-radius:0;border:2px solid var(--wk);background:#fff;color:var(--wink);font:700 14px var(--px);box-shadow:var(--wbtn),3px 3px 0 rgba(79,67,135,.28)}
+.ctl .end{background:#cdbff8;color:var(--wink);border:2px solid var(--wk);box-shadow:inset -2px -2px 0 #ab9cec,3px 3px 0 rgba(79,67,135,.28)}
+.ctl button:active,.ctl .end:active{transform:translate(2px,2px);box-shadow:none}
+.meta,body.camfull .meta,body:not(.camfull) .meta{color:var(--wmute);text-shadow:none;font:11px var(--px)}
+/* 본 장면: 테이프 붙은 폴라로이드 */
+body.hold .seen.on{top:50px;right:22px;border-radius:0;border:2px solid var(--wk);background:#fff;transform:rotate(5deg);box-shadow:var(--wsh);overflow:visible}
+body.hold .seen.on::before{content:'';position:absolute;left:50%;top:-9px;width:40px;height:14px;margin-left:-20px;background:rgba(255,179,209,.85);transform:rotate(-4deg)}
+body.hold .seen img{border-radius:0}
+body.hold .seen span{font:11px/22px var(--px);color:var(--wmute)}
+body.hold .seen.on.big{border-radius:0;transform:none}
+body.hold .seen.on.big::before{display:none}
+body.hold .seen.on.big img{border-radius:0}
+
+/* 시트(설정·끝내기·과목) */
+.panel{border-radius:0;border:2px solid var(--wk);border-bottom:0;box-shadow:0 -4px 0 rgba(79,67,135,.18)}
+.panel h2{flex:none;position:sticky;top:0;z-index:2;margin:-22px -18px 0;height:34px;padding:0 10px;background:var(--wtitle);border-bottom:2px solid var(--wk);font:400 14px var(--px);color:var(--wink)}
+.panel h2::before{width:16px;height:16px}
+.panel input,.panel select,.vrow input{border-radius:0;border:2px solid #cfc3ef;background:#fff}
+.seg button,.tabs button,.row button,.vrow button,.nav button,.sedit button,.tcrow button{border-radius:0;border:2px solid var(--wk);background:#fff;color:var(--wink);box-shadow:var(--wbtn)}
+.seg button.sel,.tabs button.sel{background:#cdbff8;color:var(--wink);box-shadow:inset -2px -2px 0 #ab9cec}
+.row .ok,.picked button{border-radius:0;border:2px solid var(--wk);background:#ffb3d1;color:var(--wink);box-shadow:inset -2px -2px 0 #ef8fb9}
+.picked,.tcrow,.pro{border-radius:0;border:2px solid #e7dff5;background:#f8f5ff}
+.pro em{border-radius:0;border:2px solid #ffb3d1}
+.panel .subj button{background:#fff}
+.panel .subj button.sel{background:#ffd6e7}
+
+/* 공부 기록: 바탕화면 위 12월.cal · 순공.exe */
+#recSheet .panel{background:var(--wdesk);border:0}
+.rhead button{border-radius:0;border:2px solid var(--wk);background:#fff;box-shadow:var(--wbtn);font-size:22px;color:var(--wink)}
+#recCal{padding:40px 12px 12px}
+#recCal::before{content:'calendar.exe'}
+#recDay{padding:40px 14px 14px}
+#recDay::before{content:'순공.exe'}
+#mLbl{font:700 28px/1.1 var(--px);letter-spacing:0;background:none;color:var(--wink);-webkit-text-fill-color:currentColor;filter:none}
+.mword button,.dnav button{border-radius:0;border:2px solid var(--wk);background:#fff;color:var(--wink);box-shadow:var(--wbtn)}
+.mpill{border-radius:0;border:2px solid var(--wk);box-shadow:none;background:#f8f5ff;font-family:var(--px);font-size:11px}
+.mpill b{color:var(--wtime)}
+.cal .w{font:11px var(--px)}
+.cal button{border-radius:0}
+.cal button.today{background:#ffd6e7;box-shadow:inset 0 0 0 2px var(--wk)}
+.cal button.pick{background:#efe9ff;box-shadow:inset 0 0 0 2px var(--wtime)}
+.cal button.today.pick{background:#ffd6e7;box-shadow:inset 0 0 0 2px var(--wtime)}
+#dTot,.dayH b{font:700 32px/1.1 var(--px);color:var(--wtime)}
+.dbye{font:11px/1.5 var(--px);color:var(--wmute)}
+.mt .g{position:relative;height:16px;border:2px solid var(--wk);border-radius:0;background:repeating-linear-gradient(90deg,#fff 0 11px,#e7dff5 11px 13px);overflow:hidden}
+.mt .g i{border-radius:0;min-width:0}
+.mt .g::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 11px,rgba(255,255,255,.75) 11px 13px);pointer-events:none}
+.mt em{font:11px var(--px);color:var(--wmute)}
+.tt i{border-radius:0}
+.rbtns button{border-radius:0;border:2px solid var(--wk);font:700 14px var(--px)}
+.rbtns .ghost{background:#fff;color:var(--wink);box-shadow:var(--wbtn),3px 3px 0 rgba(79,67,135,.28)}
+.rbtns .ok{background:#ffb3d1;color:var(--wink);box-shadow:inset -2px -2px 0 #ef8fb9,3px 3px 0 rgba(79,67,135,.28)}
+@media(max-width:374px){.logo{height:36px;padding:3px 4px}.recB,.gear{width:36px;height:36px}.dg{font-size:15px;padding:0 4px}.clock{padding:0 4px}}
 </style>
 </head>
 <body>
@@ -698,7 +826,7 @@ let hist = [], notes = [], lastNote = '', unchanged = 0, away = 0, lastPro = 0, 
 let queue = [], busy = false, speaking = false, listening = false, thinking = 0, tokens = 0;
 let buf = '', bufT = null, startedAt = 0, sessN = 0;
 
-const WEB_VER = '1.72';
+const WEB_VER = '1.73';
 const TALK_SYS = `너는 '공주'다. 수아가 공부하는 책상을 폰 카메라로 위에서 지켜보면서 음성으로 대화한다. 네 말은 미오 목소리로 소리 내어 읽힌다.
 
 성격: 세상에서 자기가 제일 예쁘고 중요한, 오만하고 새침한 아기공주. 반말을 쓰고 '네가' 대신 '니가', '니'라고 한다. 자기는 '나' 또는 '공주'. 입은 못됐지만 실력은 확실하고 내용은 정확하다.
