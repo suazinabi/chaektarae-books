@@ -1795,11 +1795,11 @@ const lgtPaint=()=>document.querySelectorAll('.lgt').forEach(g=>{if(!g.dataset.y
 function drawThread(v){const E=lgEnd();
 if(!E){const by=Math.max(6,v-9),bx=15+sx*1.15,c=[15+bl+sx*.45,(by-86)/2],e=[bx,by],q0=[15,-80];pth.innerHTML=yBand(plies(crinkle(cubicPts([q0,[q0[0]+(c[0]-q0[0])*2/3,q0[1]+(c[1]-q0[1])*2/3],[e[0]+(c[0]-e[0])*2/3,e[1]+(c[1]-e[1])*2/3],e]),crinkleAmp(v)),YW,YP,ptw(),10),YB,YW);return}
 const sc=E.w/34,ox=E.x-17*sc,oy=E.y-17*sc,k0=Math.min(1,Math.max(0,v)/38),k=k0*k0*(3-2*k0),bs=Math.min(1,k*1.25);
-const an=(52-40*k)*Math.PI/180,Rr=13*sc,ax=E.x+Rr*Math.cos(an),ay=E.y+Rr*Math.sin(an);
+const an=(56+44*k)*Math.PI/180,Rr=13*sc,ax=E.x+Rr*Math.cos(an),ay=E.y+Rr*Math.sin(an);
 const bx=ax+sx*1.15,by=Math.max(ay+10,v-9),ty=by-2*bs,mx=(ax+bx)/2+bl+sx*.45,my=(ay+ty)/2+Math.min(12,v*.1);
 const L=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t],P0=[ax,ay],P3=[mx,my],P6=[bx,ty],len=Math.hypot(bx-ax,ty-ay)||1,dx=(bx-ax)/len,dy=(ty-ay)/len,h=len*.2;
 /* it leaves the ball along its rim, bows through the middle with no corner, and drops straight into the bob */
-const pull=[P0,[ax-Math.sin(an)*len*.3,ay+Math.cos(an)*len*.3],[mx-dx*h,my-dy*h],P3,[mx+dx*h,my+dy*h],[bx+(mx-bx)*.12,ty-len*.3],P6];
+const pull=[P0,[ax,ay+len*.3],[mx-dx*h,my-dy*h],P3,[mx+dx*h,my+dy*h],[bx+(mx-bx)*.12,ty-len*.3],P6];
 const Q=RT.map((r,i)=>{const a=[ox+r[0]*sc,oy+r[1]*sc];return L(a,pull[i],k)}),f=q=>q[0].toFixed(2)+' '+q[1].toFixed(2);
 const tn=Math.max(0,Math.min(1,(v-TH)/36)),yw=YW*(1-.26*tn);pth.innerHTML=`<defs><mask id="lgm" maskUnits="userSpaceOnUse" x="-999" y="-999" width="3000" height="3000"><rect x="-999" y="-999" width="3000" height="3000" fill="#fff"/><circle cx="${E.x}" cy="${E.y}" r="${(15.2*sc).toFixed(2)}" fill="#000"/></mask></defs><g mask="url(#lgm)">`+yBand(plies(crinkle(cubicPts(Q),crinkleAmp(v)),yw,YP,ptw(),10*bs),YB,yw)+'</g>';
 const on=v>.25||busy||reel;pi.style.opacity=on?'1':'0';E.t.classList.toggle('pulling',on);
