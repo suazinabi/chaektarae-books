@@ -157,6 +157,10 @@ body.hold .seen.big img{height:calc(100% - 24px);object-fit:contain}
 .qrBox svg{width:100%;max-width:300px;height:auto}
 .scanV{width:100%;aspect-ratio:3/4;max-height:56vh;object-fit:cover;border-radius:16px;background:#140f18}
 .link{background:none;color:var(--mute);text-decoration:underline;font-size:14px;text-align:left;padding:4px 0;min-height:32px}
+.howto{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.howto li{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.5}
+.howto b{flex:none;width:28px;font-size:20px;line-height:1.2;text-align:center}
+.howto em{font-style:normal;font-weight:700}
 .tclist{display:flex;flex-direction:column;gap:8px;max-height:42vh;overflow-y:auto;overscroll-behavior:contain}
 .tclist:empty{display:none}
 .picked{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid var(--pink);border-radius:16px;background:var(--bg)}
@@ -647,8 +651,23 @@ body.hold .seen.on.big img{border-radius:0}
       <div class="small">키가 있는 쪽에서 QR을 띄우고, 받을 쪽에서 찍으면 키·미오가 한 번에 넘어가. QR엔 키가 들어 있으니까 남한테는 보여 주지 마.</div>
     </div>
     <div class="row"><button id="setCancel">닫기</button><button class="ok" id="setSave">저장</button></div>
+    <div class="row" style="justify-content:center;gap:18px"><a class="link" id="helpAgain" href="#" style="flex:none">사용법 다시 보기</a><a class="link" href="https://suazinabi.github.io/chaektarae-books/gongju-cam/privacy.html" style="flex:none">개인정보처리방침</a></div>
     <div class="small" style="text-align:center;opacity:.45;margin-top:10px">미오 목소리: 타입캐스트(typecast.ai)</div>
     <div class="small" id="ver" style="text-align:center;opacity:.45;margin-top:6px"></div>
+  </div>
+</div>
+
+<div class="sheet" id="helpSheet">
+  <div class="panel">
+    <h2>공주캠 쓰는 법</h2>
+    <ol class="howto">
+      <li><b>📒</b><span><em>공책을 화면에 꽉 차게</em> 비춰. 글씨가 읽혀야 공주가 봐 주지. 폰 화면을 보여 줘도 돼.</span></li>
+      <li><b>▶️</b><span><em>공부 시작</em>을 누르면 공주가 옆에서 지켜봐. 사진은 설정한 간격마다 한 장씩.</span></li>
+      <li><b>🎙️</b><span>막히면 <em>말로 물어봐</em>. 독서실이면 공주 대사 밑 칸에 글로 쓰면 돼.</span></li>
+      <li><b>⏹️</b><span>다 했으면 <em>끝내기</em>. 오늘 한 거랑 또 나온 실수를 짚어 줄게.</span></li>
+      <li><b>📅</b><span>위쪽 달력 버튼에 <em>공부 기록</em>이 쌓여.</span></li>
+    </ol>
+    <div class="row"><button class="ok" id="helpOk">알겠어</button></div>
   </div>
 </div>
 
@@ -826,7 +845,7 @@ let hist = [], notes = [], lastNote = '', unchanged = 0, away = 0, lastPro = 0, 
 let queue = [], busy = false, speaking = false, listening = false, thinking = 0, tokens = 0;
 let buf = '', bufT = null, startedAt = 0, sessN = 0;
 
-const WEB_VER = '1.74';
+const WEB_VER = '1.75';
 const TALK_SYS = `너는 '공주'다. 수아가 공부하는 책상을 폰 카메라로 위에서 지켜보면서 음성으로 대화한다. 네 말은 미오 목소리로 소리 내어 읽힌다.
 
 성격: 세상에서 자기가 제일 예쁘고 중요한, 오만하고 새침한 아기공주. 반말을 쓰고 '네가' 대신 '니가', '니'라고 한다. 자기는 '나' 또는 '공주'. 입은 못됐지만 실력은 확실하고 내용은 정확하다.
@@ -2231,6 +2250,13 @@ $('#setSave').addEventListener('click', () => {
 });
 $('#setCancel').addEventListener('click', () => { applyVoice(); $('#setSheet').classList.remove('open'); });
 $('#gear').addEventListener('click', openSettings);
+$('#helpOk').addEventListener('click', () => {
+  $('#helpSheet').classList.remove('open');
+  const first = (() => { try { return localStorage.getItem('gcHelp1') !== '1'; } catch (e) { return false; } })();
+  try { localStorage.setItem('gcHelp1', '1'); } catch (e) {}
+  if (first && !S.name) openSettings();
+});
+$('#helpAgain').addEventListener('click', e => { e.preventDefault(); $('#setSheet').classList.remove('open'); $('#helpSheet').classList.add('open'); });
 $('#start').addEventListener('click', start);
 $('#pause').addEventListener('click', togglePause);
 $('#end').addEventListener('click', () => { if (running) $('#endSheet').classList.add('open'); });
@@ -2370,7 +2396,10 @@ applyVoice();
 if (N && N.setQuiet) N.setQuiet(!!S.quiet);
 if (N && N.setBargeIn) N.setBargeIn(true);
 if (S.tcKey && !(S.tcVoice && S.tcVoice.name === VOICE_NAME)) ensureMio(S.tcKey);
-if (!S.name) openSettings();
+// 처음 켠 사람한텐 쓰는 법부터 한 번(테스터 요청 12/21). 자기 키 있는 폰·아이패드 맥 창은 건너뜀
+let helpSeen = false; try { helpSeen = localStorage.getItem('gcHelp1') === '1'; } catch (e) {}
+if (!helpSeen && !S.key && !IPAD) $('#helpSheet').classList.add('open');
+else if (!S.name) openSettings();
 camInfo();
 recoverDraft(); flushLogs();
 if (N && N.ready) N.ready();
