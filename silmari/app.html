@@ -1219,8 +1219,8 @@ mark.hlw{background:linear-gradient(transparent 38%,#ffe56b 38%,#ffe56b 88%,tran
 <script src="social.js" defer></script>
 <script>
 {
-/* 광고 ID: 지금은 구글 테스트 ID. 실제 ID는 여기 한 곳만 바꾸면 돼 (앱 ID는 안드로이드 매니페스트에도 같은 값) */
-const AD_APP='ca-app-pub-3940256099942544~3347511713',AD_RW='ca-app-pub-3940256099942544/5224354917',AD_BN='ca-app-pub-3940256099942544/9214589741',AD_N=30,AD_TAIL=10,AD_FREE=10; /* 어느 책이든 처음 10조각은 광고 없이 열려 있음 */ /* 남은 게 10조각 이하면 끝까지 한 번에 연다(마지막에 1~3조각 보려고 광고 또 보는 일 없게) */ /* 600조각 넘는 긴 책은 한 번에 50조각 */ const adStep=b=>b&&b.orig&&b.orig.length>600?50:AD_N,adEnd=(n,o,k)=>{const e=Math.min(n,o+(k||AD_N));return n-e<=AD_TAIL?n:e};
+/* 광고 ID: 애드몹 '북실북실' 앱의 진짜 ID(12/21, 보상형 buksil_rewarded·배너 buksil_banner). 앱 ID는 안드로이드 strings.xml admob_app_id와 같은 값 */
+const AD_APP='ca-app-pub-9503533292108539~5154663171',AD_RW='ca-app-pub-9503533292108539/6084601463',AD_BN='ca-app-pub-9503533292108539/6621300857',AD_N=30,AD_TAIL=10,AD_FREE=10; /* 어느 책이든 처음 10조각은 광고 없이 열려 있음 */ /* 남은 게 10조각 이하면 끝까지 한 번에 연다(마지막에 1~3조각 보려고 광고 또 보는 일 없게) */ /* 600조각 넘는 긴 책은 한 번에 50조각 */ const adStep=b=>b&&b.orig&&b.orig.length>600?50:AD_N,adEnd=(n,o,k)=>{const e=Math.min(n,o+(k||AD_N));return n-e<=AD_TAIL?n:e};
 /* 광고 없애기: 구글 플레이 콘솔의 인앱 상품 ID (둘 다 한 번 사는 상품) */
 const NA_1Y='noads_1y',NA_LIFE='noads_life';
 /* 서점: 첫 출시 30권. 장르 칩 순서 그대로, 장르 안에서도 이 순서 */
