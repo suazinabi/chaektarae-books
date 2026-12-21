@@ -1977,7 +1977,10 @@ async function naRestore(){const P=naP();if(!P||NA.busy)return;NA.busy=1;naPaint
 const adP=()=>{const C=window.Capacitor,P=C&&C.Plugins;return P&&P.AdMob||null};
 let adOK=0,adRdy=0,adT=0,adShow=0,adBusy=0;
 function adPrep(){const A=adP();if(!A)return Promise.reject('none');return Promise.resolve(A.prepareRewardVideoAd({adId:AD_RW,npa:true})).then(()=>{adRdy=1;adT=Date.now()})}
-async function adInit(){const A=adP();if(!A)return;try{await A.initialize({maxAdContentRating:'Teen'})}catch(e){}adOK=1;if(!noAds())adPrep().catch(()=>{});bnInit()}
+/* 유럽 등 동의가 필요한 곳: 애드몹 'GDPR - all apps' 동의 창을 먼저 띄우고, 광고 요청이 허락될 때만 광고를 준비 */
+async function adInit(){const A=adP();if(!A)return;try{await A.initialize({maxAdContentRating:'Teen'})}catch(e){}
+let ok=true;try{if(A.requestConsentInfo){let c=await A.requestConsentInfo();if(c&&c.isConsentFormAvailable&&c.status==='REQUIRED')c=await A.showConsentForm();if(c&&c.canRequestAds===false)ok=false}}catch(e){}
+if(!ok)return;adOK=1;if(!noAds())adPrep().catch(()=>{});bnInit()}
 /* browser test: a 3-second stand-in ad; elsewhere without the plugin it simply opens */
 function adFake(){let t=null;try{t=localStorage.getItem('__t30')||localStorage.getItem('__fakead')}catch(e){}if(!t)return Promise.resolve('free');return new Promise(res=>{const o=document.createElement('div');o.className='advf';o.innerHTML='<div class="advb"><small>광고</small><b>3</b></div><button class="advx" aria-label="닫기">×</button>';document.body.appendChild(o);adShow=1;bnSync();let n=3;const b=o.querySelector('b'),done=v=>{clearInterval(tk);o.remove();adShow=0;bnSync();res(v)},tk=setInterval(()=>{if(--n>0)b.textContent=n;else done('ok')},1000);o.querySelector('.advx').addEventListener('click',e=>{e.stopPropagation();done('no')})})}
 /* ok: reward earned · no: closed before the reward · free: no ad to show (no net, no fill, 10s, no plugin) */
