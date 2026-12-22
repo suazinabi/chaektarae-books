@@ -1267,6 +1267,12 @@ const dstr=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'
 const REMOTE='https://raw.githubusercontent.com/suazinabi/chaektarae-books/silmari/silmari/data/books.json';
 let REM=[];try{REM=JSON.parse(localStorage.getItem(K+'.remote')||'[]')||[]}catch(e){REM=[]}
 let REMU=[];try{REMU=JSON.parse(localStorage.getItem(K+'.remoteu')||'[]')||[]}catch(e){REMU=[]}
+/* 서점 목록(책 95권, 730만 자)은 localStorage 한도(약 520만 자)를 넘어서 저장이 말없이 실패하던 것 → IndexedDB에 둔다. 안 되는 폰만 예전처럼 localStorage.
+   REMH는 받은 그대로의 지문: rebuild가 책에 _by 따위를 붙여서 REM을 다시 글자로 만들어 견주면 늘 '바뀜'으로 나온다 */
+let REMH='';
+const remSig=(a,b)=>{let h=0;for(const s of[a,b])for(let i=0;i<s.length;i++)h=(Math.imul(h,31)+s.charCodeAt(i))|0;return a.length+'.'+b.length+'.'+h};
+const remSave=(b,u,s1,s2,h)=>idbPut('remote',{b,u,h}).then(()=>{try{localStorage.removeItem(K+'.remote');localStorage.removeItem(K+'.remoteu')}catch(e){}}).catch(()=>{try{localStorage.setItem(K+'.remote',s1);localStorage.setItem(K+'.remoteu',s2)}catch(e){}});
+const remBoot=()=>Promise.race([idbGet('remote'),new Promise((_,rej)=>setTimeout(()=>rej('slow'),4000))]).then(r=>{if(!r||!Array.isArray(r.b)||!r.b.length)return false;REM=r.b;REMU=Array.isArray(r.u)?r.u:[];REMH=r.h||'';return true}).catch(()=>false);
 let PST=[];try{PST=JSON.parse(localStorage.getItem(K+'.posts')||'[]')||[]}catch(e){PST=[]}
 const POSTS='',DL_MIN=16,DL_MAX=28; /* 일상 글이 접속한 날 하루에 풀리는 양 */
 let DLQ=[];const dStart=k=>{const[y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d).getTime()},dPrev=k=>{const t=new Date(dStart(k)-12*36e5);return t.getFullYear()+'-'+(t.getMonth()+1)+'-'+t.getDate()};
@@ -1593,8 +1599,12 @@ return `<div class="qe${ob?' bkv':''}" data-open="${qid}"><div class="qe-h">${wh
 /* a comment someone left on a book chunk, quoted into the feed */
 function cmEmbed(c,open){if(!c||!c.x)return'';const b=BK[c.b],u=c.u==='me'?ME:usr(c.u),cid=b?b.id+'.r.'+c.at:'',go=open&&cid&&TW[cid]&&!gated(cid);return `<div class="qe cqe"${go?` data-open="${cid}"`:''}><div class="qe-h"><span class="qe-a">${avatar(u)}</span><b>${esc(u.name)}</b><span class="qe-n">@${esc(u.handle)}</span>${c.ts?`<span class="qe-t">· ${ago(c.ts)}</span>`:''}</div>${b?`<div class="cmw">『${esc(b.name)}』 ${(+c.at||0)+1}번째 조각에 단 댓글</div>`:''}<div class="qe-x">${esc(c.x)}</div></div>`}
 function cmOpen(c){if(!c||!c.x)return;cQuote=null;cBook=null;cZ=null;cCm=c;$('#cs-q').innerHTML=cmEmbed(c);csPv();($('#csheet').classList.remove('out'),$('#csheet').hidden=false);setTimeout(()=>$('#cs-in').focus(),80);buz(5)}
-const repliesOf=id=>Object.keys(TW).filter(k=>TW[k].r===id&&!gated(k)).sort((a,b)=>(TW[a].ts||0)-(TW[b].ts||0));
-const quotesOf=id=>Object.keys(TW).filter(k=>TW[k].q===id&&!gated(k)).sort((a,b)=>(TW[a].ts||0)-(TW[b].ts||0));
+/* 카드 하나 그릴 때마다 글 4만 개를 두 번씩 훑던 것 → 한 번에 그리는 동안만 답글·인용 표를 만들어 같이 쓴다(그리기가 끝나면 바로 버려서 낡은 표가 안 남음) */
+let QRX=null;
+const qrIx=()=>{if(QRX&&QRX.t===TW)return QRX;const x={t:TW,r:new Map(),q:new Map()},ad=(m,v,k)=>{const l=m.get(v);if(l)l.push(k);else m.set(v,[k])};for(const k in TW){const w=TW[k];if(w.r)ad(x.r,w.r,k);if(w.q)ad(x.q,w.q,k)}QRX=x;queueMicrotask(()=>{QRX=null});return x};
+const byTs=(a,b)=>(TW[a].ts||0)-(TW[b].ts||0);
+const repliesOf=id=>(qrIx().r.get(id)||[]).filter(k=>!gated(k)).sort(byTs);
+const quotesOf=id=>(qrIx().q.get(id)||[]).filter(k=>!gated(k)).sort(byTs);
 
 const hl=(x,q)=>{const e=esc(x);if(!q)return e;const qq=esc(q).replace(/[.*+?^${}()|[\]\\]/g,'\\$&');return e.replace(new RegExp(qq,'gi'),m=>`<mark>${m}</mark>`)};
 /* hooks and book-page posts get a stable posting time: spread over the day and a half after the book showed up */
@@ -1708,7 +1718,7 @@ function anchor(){const top=document.querySelector('#v-home .top').getBoundingCl
 let rsT=0;const saveSoon=()=>{clearTimeout(rsT);rsT=setTimeout(saveResume,600)};
 function saveResume(){if(cur==='home'&&!hg)FS[mode].y=scrollY;S.resume={mode,f:{mix:desc(FS.mix.el),order:desc(FS.order.el)},a:cur==='home'&&!hg?anchor():(S.resume&&S.resume.a)||null,od:done};store()}
 function restore(){const R=S.resume;if(!R||!R.f)return false;let any=false;
-for(const m of['mix','order']){const ks=(R.f[m]||[]).filter(k=>card(k));if(!ks.length)continue;any=true;FS[m].el.innerHTML=ks.map(card).join('')+(m==='order'&&R.od?ENDC:'');watch(FS[m].el);
+for(const m of['mix','order']){const ks=[],hs=[];for(const k of R.f[m]||[]){const c=card(k);if(c){ks.push(k);hs.push(c)}}if(!ks.length)continue;any=true;FS[m].el.innerHTML=hs.join('')+(m==='order'&&R.od?ENDC:'');watch(FS[m].el);
 if(m==='mix'){ks.forEach(k=>{const id=k.slice(2);if(k[0]==='s')shown.add(id);if(k[0]==='p'){shown.add(id);shown.add(TW[id].b+'.'+TW[id].t+'.1')}if(k[0]==='c'){shown.add(id);shown.add(TW[id].b+'.'+TW[id].t+'.0')}});recent=ks.slice(-6).map(k=>{const id=k.slice(2);return TW[id]?tkey(id):id})}
 else{buildOList();const last=[...ks].reverse().find(k=>k[0]==='w'||k[0]==='x');oPos=(last?oList.findIndex(([b,t])=>b+'.'+t===last.slice(2)):-1)+1;done=!!R.od||oPos>=oList.length}}
 if(!any)return false;mode=R.mode==='order'&&FS.order.el.children.length?'order':'mix';if(!FS[mode].el.children.length)mode='mix';for(const k in FS)FS[k].el.hidden=k!==mode;document.querySelectorAll('#htabs .tab').forEach(x=>x.classList.toggle('on',x.dataset.mode===mode));return true}
@@ -2383,8 +2393,8 @@ srvSample.own=true;
 const smpGet=async()=>{let s=null;try{s=inClaude()?await window.claude.use('sample'):null}catch(e){}if(!s&&S.key)s=apiSample;if(!s&&srvOn())s=srvSample;return s};
 /* books come from GitHub: a new book shows up on the next pull-to-refresh, no reinstall */
 async function syncBooks(quiet){if(inClaude())return;let nbk=[],np=[],ch=false;const ok=x=>x&&typeof x.id==='string'&&/^[a-z0-9_-]+$/.test(x.id),B=await bundled(),get=async(u,fb)=>{try{const r=await fetch(u,{cache:'no-cache'});if(r.ok)return await r.json()}catch(e){}return fb||null};
-try{const j=await get(REMOTE,REM.length?null:B.a);if(j&&j.cfg&&typeof j.cfg.ai==='string'&&/^https:\/\/[a-z0-9.-]+(\/[a-z0-9]*)*$/i.test(j.cfg.ai)){try{localStorage.setItem(K+'.ai',j.cfg.ai)}catch(e){}}if(j&&j.cfg){try{localStorage.setItem(K+'.gp',j.cfg.giftPaid===true?'1':'')}catch(e){}}if(j){const list=((Array.isArray(j)?j:j&&j.books)||[]).filter(b=>ok(b)&&typeof b.name==='string'),us=(j&&Array.isArray(j.users)?j.users:[]).filter(u=>ok(u)&&typeof u.name==='string'&&u.id!=='me'),s1=JSON.stringify(list),s2=JSON.stringify(us);
-if(s1!==JSON.stringify(REM)||s2!==JSON.stringify(REMU)){const first=!REM.length,before=new Set(allBooks().map(b=>b.id));REM=list;REMU=us;ch=true;try{localStorage.setItem(K+'.remote',s1);localStorage.setItem(K+'.remoteu',s2)}catch(e){}rebuild();if(!first){const now=new Set(allBooks().map(b=>b.id));nbk=REM.filter(b=>!before.has(b.id)&&now.has(b.id)&&!b.hide)}}}}catch(e){}
+try{const j=await get(REMOTE,REM.length?null:B.a);if(j&&j.cfg&&typeof j.cfg.ai==='string'&&/^https:\/\/[a-z0-9.-]+(\/[a-z0-9]*)*$/i.test(j.cfg.ai)){try{localStorage.setItem(K+'.ai',j.cfg.ai)}catch(e){}}if(j&&j.cfg){try{localStorage.setItem(K+'.gp',j.cfg.giftPaid===true?'1':'')}catch(e){}}if(j){const list=((Array.isArray(j)?j:j&&j.books)||[]).filter(b=>ok(b)&&typeof b.name==='string'),us=(j&&Array.isArray(j.users)?j.users:[]).filter(u=>ok(u)&&typeof u.name==='string'&&u.id!=='me'),s1=JSON.stringify(list),s2=JSON.stringify(us),h=remSig(s1,s2);
+if(h!==REMH){const first=!REM.length,before=new Set(allBooks().map(b=>b.id));REM=list;REMU=us;REMH=h;ch=true;remSave(list,us,s1,s2,h);rebuild();if(!first){const now=new Set(allBooks().map(b=>b.id));nbk=REM.filter(b=>!before.has(b.id)&&now.has(b.id)&&!b.hide)}}}}catch(e){}
 try{const j=await get(CATU,CAT.length?null:B.c);if(j){const list=((j&&j.books)||[]).filter(c=>ok(c)&&typeof c.name==='string'),s3=JSON.stringify(list);if(s3!==JSON.stringify(CAT)){CAT=list;ch=true;try{localStorage.setItem(K+'.cat',s3)}catch(e){}}}}catch(e){}
 if(POSTS)try{const r=await fetch(POSTS+'?t='+Date.now(),{cache:'no-store'});if(r.ok){const j=await r.json(),list=((j&&j.posts)||[]).filter(p=>ok(p)&&typeof p.x==='string'&&typeof p.u==='string'&&+p.ts>0).slice(-300),have=new Set(PST.map(p=>p.id));
 np=list.filter(p=>!have.has(p.id));if(np.length||list.length!==PST.length){PST=list;ch=true;try{localStorage.setItem(K+'.posts',JSON.stringify(PST))}catch(e){}}}}catch(e){}
@@ -3122,7 +3132,7 @@ try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt
 async function importRec(f){if(!f)return;let o;try{o=JSON.parse(await f.text())}catch(e){toast('기록 파일이 아니야');return}if(!o||o.app!=='buksil'||!o.S||typeof o.S!=='object'){toast('기록 파일이 아니야');return}
 const key=S.key;S=Object.assign(def(),o.S,{key});try{bkTouch();if(idbOK)await bkFlush()}catch(e){}store();toast('기록 불러왔어');setTimeout(()=>location.reload(),900)}
 delete S.ghk;delete S.bkN;delete S.bkAt;keyWarn();
-bkBoot().then(()=>{if(S.mk||S.ext)rebuild();booted=true;try{dcChk(true)}catch(e){}try{adInit();naInit()}catch(e){}setTimeout(keyRecheck,3000);const resumed=restore();show('home');onbShow();if(resumed)requestAnimationFrame(toAnchor);navDot();navBooksDot();syncBooks();setTimeout(dueTick,2500);setTimeout(()=>gpTick(),9000);setInterval(()=>{if(!document.hidden){gpTick();if(cur==='chat'&&arg){const st=$('#v-chat .cst');if(st)st.innerHTML=chatSt(arg)}}},6e4);document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(()=>gpTick(),4000)})});
+Promise.all([bkBoot(),remBoot()]).then(([,rb])=>{if(S.mk||S.ext||rb)rebuild();booted=true;try{dcChk(true)}catch(e){}try{adInit();naInit()}catch(e){}setTimeout(keyRecheck,3000);const resumed=restore();show('home');onbShow();if(resumed)requestAnimationFrame(toAnchor);navDot();navBooksDot();syncBooks();setTimeout(dueTick,2500);setTimeout(()=>gpTick(),9000);setInterval(()=>{if(!document.hidden){gpTick();if(cur==='chat'&&arg){const st=$('#v-chat .cst');if(st)st.innerHTML=chatSt(arg)}}},6e4);document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(()=>gpTick(),4000)})});
 }
 </script>
 </body>
