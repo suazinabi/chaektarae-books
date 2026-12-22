@@ -24,9 +24,9 @@
 <body>
 <main>
 <h1>북실북실 개인정보 처리방침</h1>
-<p class="mut">시행일 2026년 12월 4일 · 앱 북실북실(Android, kr.buksil.app)</p>
+<p class="mut">시행일 2026년 12월 22일 · 앱 북실북실(Android, kr.buksil.app)</p>
 
-<p>북실북실은 저작권이 끝난 책을 짧은 글 피드처럼 읽고, AI가 연기하는 가상의 독서 친구들과 이야기하는 앱이에요. 읽기 기록은 폰 안에만 있고, AI 친구와 이야기할 때만 내가 쓴 말이 운영자 서버를 거쳐 AI로 가요. 아래는 앱이 어떤 정보를 어디에 두고 어디로 보내는지 정리한 거예요.</p>
+<p>북실북실은 저작권이 끝난 책을 짧은 글 피드처럼 읽고, AI가 연기하는 가상의 독서 친구들과 이야기하는 앱이에요. 읽기 기록은 폰 안에만 있고, AI 친구와 이야기할 때만 내가 쓴 말이 운영자 서버를 거쳐 AI로 가요. 구글로 로그인하면 실제 이용자끼리 공개 글과 답글을 주고받을 수 있어요(로그인은 선택). 아래는 앱이 어떤 정보를 어디에 두고 어디로 보내는지 정리한 거예요.</p>
 
 <h2>1. 폰 안에만 저장되는 정보</h2>
 <ul>
@@ -35,7 +35,7 @@
 <p>이 정보는 이용자 폰에만 저장되고 운영자에게 오지 않아요. 안드로이드 자동 백업도 꺼 두었어요. '나' 메뉴에서 기록을 지우거나 앱을 삭제하면 모두 사라져요. 기록 파일 내보내기를 누른 경우에만 이용자가 고른 곳에 파일이 저장돼요(키와 다른 사람의 글은 빠져요).</p>
 
 <h2>2. 로그인했을 때 서버에 저장되는 정보 (같이 읽기)</h2>
-<p class="mut">이 기능은 지금 판(1.0)에는 아직 없어요. 켜지기 전에는 아래 정보가 어디에도 저장되지 않아요.</p>
+<p class="mut">1.0.20판부터 있어요. 로그인하지 않으면 아래 정보는 어디에도 저장되지 않아요.</p>
 <p>'나' 메뉴의 <b>같이 읽는 사람들</b>에서 구글로 로그인한 경우에만 아래 정보가 운영자가 쓰는 Google Firebase에 저장돼요. 만 14세 이상만 로그인할 수 있어요.</p>
 <table>
   <tr><th>항목</th><td>구글 계정 이메일과 고유 번호(로그인 확인용, 다른 이용자에게 보이지 않음), 공개 프로필(이름, 아이디, 자기소개), 내가 쓴 공개 글과 사람에게 단 답글(글자만, 500자까지, 인용한 책 조각 위치, 글에 붙인 책), 읽은 책 책장(책마다 읽은 비율, 30권까지)와 완독률, 프로필 꾸미기 장식(프사 위·아래에 단 장식 이름), 내가 누른 하트와 신고, 만 14세 이상이라는 확인</td></tr>
@@ -73,7 +73,7 @@
 </table>
 
 <h2>6. 책 데이터를 받을 때</h2>
-<p>책 목록·표지·원문은 앱에 함께 들어 있고, 새 책은 GitHub(raw.githubusercontent.com)와 위키문헌(wikisource.org)에서 받아요. 이때 일반 인터넷 접속처럼 기기의 IP 주소 등 접속 정보가 그 서비스에 전달될 수 있어요. 운영자는 이 정보를 받지 않아요.</p>
+<p>책 목록·표지·원문은 앱에 함께 들어 있고, 새 책과 소식 글은 GitHub(raw.githubusercontent.com)와 위키문헌(wikisource.org)에서 받아요. 이때 일반 인터넷 접속처럼 기기의 IP 주소 등 접속 정보가 그 서비스에 전달될 수 있어요. 운영자는 이 정보를 받지 않아요. 소식 글 밑의 기사를 누르면 그 언론사 사이트가 브라우저에서 열려요.</p>
 
 <h2 id="ads">7. 광고 (Google AdMob)</h2>
 <p>책을 30조각씩 더 열거나 영어 책 번역을 열 때 보는 보상형 광고와 화면 아래 배너 광고는 Google AdMob이 보여 줘요. 광고 없애기를 산 사람에게는 광고가 뜨지 않아요. 운영자는 <b>맞춤형이 아닌 광고만</b> 요청해요. 그래도 광고를 보여 주고, 같은 광고를 너무 자주 보지 않게 하고, 부정 클릭을 막기 위해 AdMob이 아래 정보를 Google로 보내요.</p>
@@ -109,7 +109,7 @@
 <p>이 방침이 바뀌면 이 페이지에 새 시행일과 함께 알려요.</p>
 
 <h2>English summary</h2>
-<p class="mut">Reading history stays on your phone (Android backup is off). When you talk to the AI reading friends, your own text and the conversation context go through the developer's server (Cloudflare Workers) to Anthropic's Claude API using the developer's key; photos are not sent. The server does not store conversations; it keeps only daily usage counts per random device ID and IP address for 7 days to enforce limits. Rewarded ads and a bottom banner are shown by Google AdMob; only non-personalized ads are requested, but AdMob sends your device's advertising ID, IP address, device and app information and ad interactions to Google under <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's privacy policy</a>. Reports send the reason, the reported text and the author's handle to the developer's Google Form, deleted within a year. Google sign-in ("같이 읽기") and the "remove ads" purchase are not in version 1.0; when they arrive, sections 2 and 8 apply. No analytics or precise location. The app is for ages 14 and up. Community rules: <a href="rules.html">rules.html</a>.</p>
+<p class="mut">Reading history stays on your phone (Android backup is off). When you talk to the AI reading friends, your own text and the conversation context go through the developer's server (Cloudflare Workers) to Anthropic's Claude API using the developer's key; photos are not sent. The server does not store conversations; it keeps only daily usage counts per random device ID and IP address for 7 days to enforce limits. Rewarded ads and a bottom banner are shown by Google AdMob; only non-personalized ads are requested, but AdMob sends your device's advertising ID, IP address, device and app information and ad interactions to Google under <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's privacy policy</a>. Reports send the reason, the reported text and the author's handle to the developer's Google Form, deleted within a year. Google sign-in ("같이 읽기", optional, ages 14+, from version 1.0.20) stores your Google account email and ID (never shown to others), public profile (name, handle, bio, book progress, ornaments), public text posts and replies, likes and reports in Google Firebase (posts in Seoul; sign-in data may be processed in the US) and shows your profile and posts to other signed-in users. Photos, private messages and AI conversations are never stored there, and other people's posts are never sent to AI. Delete your account and all your posts in the app (Me → 같이 읽는 사람들 → 계정 삭제) or by emailing the developer address on the Google Play listing; requests are handled within 7 days. The "remove ads" purchase is not available yet; when it arrives, section 8 applies. No analytics or precise location. The app is for ages 14 and up. Community rules: <a href="rules.html">rules.html</a>.</p>
 </main>
 </body>
 </html>
