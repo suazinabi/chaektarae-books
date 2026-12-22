@@ -1226,6 +1226,7 @@ mark.hlw{background:linear-gradient(transparent 38%,#ffe56b 38%,#ffe56b 88%,tran
 <script>window.SOC_CFG=window.SOC_CFG||{};</script>
 <script>/* 태블릿(짧은 변 600 이상)에서는 화면 전체를 알맞게 키움 — 폰은 그대로 */(function(){function fit(){var w=innerWidth,h=innerHeight,z=1;if(Math.min(w,h)>=600)z=Math.max(1,Math.min(w/640,h/900,1.3));z=Math.round(z*100)/100;window.__z=z;document.documentElement.style.zoom=z===1?'':String(z);document.documentElement.classList.toggle('tab',z>1)}fit();addEventListener('resize',fit)})();</script>
 <script src="social.js" defer></script>
+<script src="soc-demo.js" defer></script>
 <script>
 {
 /* 광고 ID: 애드몹 '북실북실' 앱의 진짜 ID(12/21, 보상형 buksil_rewarded·배너 buksil_banner). 앱 ID는 안드로이드 strings.xml admob_app_id와 같은 값 */
@@ -3073,7 +3074,7 @@ if(g==='dmretry'&&cur==='chat'){const uid=arg;S.dm[uid]=(S.dm[uid]||[]).filter(m
 if(g==='resync'){t.disabled=true;t.textContent='받는 중';syncBooks().then(()=>{if(cur==='books')rBooks()});return}
 if(g==='fs'){S.fs=t.dataset.f;store();applyFs();SND.tick();rDrawer();return}
 if(g==='thc'){const c=t.dataset.c||null;if((S.thc||null)!==c){S.thc=c;store();applyThc();SND.tick();rDrawer();if(cur==='thread'&&arg){const y=scrollY;rThread({id:arg.id,keep:true});scrollTo(0,y)}else if(cur==='books')rBooks()}return}
-if(g==='inv'){const v=(($('#inv-in')||{}).value||'').trim().toUpperCase().replace(/\s+/g,'');let h=0;for(const c of v)h=(h*31+c.charCodeAt(0))|0;if(!v){toast('코드를 넣어 줘');return}if(!INV_H.includes(h>>>0)){buz([6,40,6]);toast('없는 코드야');return}S.inv=1;store();buz([5,35,9]);SND.tick();toast('초대 코드 확인 · 이제 광고 없이 읽어');naChanged();rDrawer();return}
+if(g==='inv'){const v=(($('#inv-in')||{}).value||'').trim().toUpperCase().replace(/\s+/g,'');let h=0;for(const c of v)h=(h*31+c.charCodeAt(0))|0;if(!v){toast('코드를 넣어 줘');return}if(v==='BUKSIL-DEMO'){let o=false;try{o=localStorage.getItem('buksil.demo')==='1';if(o){localStorage.removeItem('buksil.demo');localStorage.removeItem('buksil.demo.db')}else localStorage.setItem('buksil.demo','1')}catch(e){}if(S.rl){S.rl=null}store();toast(o?'체험 모드 끔':'체험 모드 켬 · Demo mode on');setTimeout(()=>location.reload(),900);return}if(!INV_H.includes(h>>>0)){buz([6,40,6]);toast('없는 코드야');return}S.inv=1;store();buz([5,35,9]);SND.tick();toast('초대 코드 확인 · 이제 광고 없이 읽어');naChanged();rDrawer();return}
 if(g==='mute'){S.mute=!S.mute;store();rDrawer();if(!S.mute)SND.pop();return}
 if(g==='reset'){if(delArm!=='reset'){delArm='reset';rDrawer();return}S.seen={};S.today={d:dstr(),n:0};store();delArm=null;rDrawer();clearFeeds();resetFeed(true);toast('읽은 기록 지웠어')}
 if(g==='reply'){const inp=$('#rp-in'),x=inp.value.trim();if(!x)return;if(TW[rpT]&&TW[rpT].real){socReply(rpT,x,inp);return}fresh=Date.now();(S.notes[rpT]=S.notes[rpT]||[]).push(Object.assign({x,ts:fresh},rpTo&&rpTo.id===rpT?{to:rpTo.ts}:{}));rpTo=null;save();refreshActs(rpT);SND.send();const tid=rpT,tts=fresh,y=scrollY;rThread({id:arg.id,keep:true});queueReply(tid,tts);scrollTo(0,y);requestAnimationFrame(()=>scrollTo(0,y));const nn=S.notes[rpT].length;roll(document.querySelector(`#v-thread [data-act=reply][data-id="${rpT}"] span`),nn-1,nn)}
@@ -3113,7 +3114,7 @@ function repSend(id,r){S.rep=S.rep||[];let rec;const at=Date.now(),why=REPR[r]||
 if(String(id).startsWith('dm:')){const uid=id.slice(3);rec={k:'dm',u:uid,why,at,x:(S.dm[uid]||[]).slice(-6).map(m=>(m.f==='me'?'나: ':'')+m.x).join('\n')}}
 else{const w=TW[id];if(!w)return;rec={k:'post',id,u:w.u||'',why,at,x:w.x};if(w.real&&w.rid){rec.rid=w.rid;if(socOn())SOC.report(w.rid,why)}S.hid=S.hid||{};S.hid[id]=1}
 S.rep.push(rec);if(S.rep.length>300)S.rep.shift();store();
-if(REPORT_URL)try{fetch(REPORT_URL,{method:'POST',mode:'no-cors',body:new URLSearchParams({[REPORT_FIELD]:`[${rec.k==='dm'?'쪽지':'글'}] @${(UK[rec.u]||{}).handle||rec.u} · ${rec.why}${rec.rid?' · 사람 글 '+rec.rid:''} · v${VER}\n${String(rec.x||'').slice(0,1500)}`})}).catch(()=>{})}catch(e){}
+if(REPORT_URL)try{fetch(REPORT_URL,{method:'POST',mode:'no-cors',body:new URLSearchParams({[REPORT_FIELD]:`[${rec.k==='dm'?'쪽지':'글'}] @${(UK[rec.u]||{}).handle||rec.u} · ${rec.why}${rec.rid?' · 사람 글 '+rec.rid+(window.SOC&&SOC.demo?' (체험 모드)':''):''} · v${VER}\n${String(rec.x||'').slice(0,1500)}`})}).catch(()=>{})}catch(e){}
 if(rec.k==='post'){rebuild();clearFeeds();if(cur==='home')ensure(mode);else if(cur==='thread')back();else if(cur==='profile')show(cur,arg)}
 buz([5,30,5]);toast(rec.k==='post'?'신고했어. 이 글은 이제 안 보여':'신고했어. 고마워')}
 /* ---------- 실제 사람들. 로그인한 사람끼리만, 글은 글자만, 쪽지는 없음.
@@ -3147,10 +3148,11 @@ function socProf(){if(!socLive())return;SOC.setup({name:ME.name,handle:SOC.prof.
 function socPh(){const c=$('#cs-in');if(c)c.placeholder=socLive()?'무슨 생각 해? · 다른 사람들도 봐':'무슨 생각 해?'}
 function socHTML(){if(!socOn())return'';const me=SOC.me;
 const head='<div class="thp soc"><div class="tht">같이 읽는 사람들</div>';
-if(!me)return head+`<p class="sx">로그인하면 내 글이 다른 사람들한테도 보이고, 사람들 글에 답글을 달 수 있어. 쪽지랑 사진은 지금처럼 AI 친구들하고만. 만 14세 이상만 쓸 수 있어.${PRIVACY_URL?` <a href="${PRIVACY_URL.replace('privacy.html','rules.html')}" target="_blank" rel="noopener">이용 규칙</a>`:''}</p><button class="pill blue sm" data-go="soclog">구글로 시작하기</button></div>`;
+const dm=SOC.demo?'<p class="sx"><b>체험 모드 (Demo mode)</b> · 예시 이용자랑 이 폰에서만 돌아가. 구글 로그인도 필요 없고 서버에도 안 올라가.</p>':'';
+if(!me)return head+dm+`<p class="sx">로그인하면 내 글이 다른 사람들한테도 보이고, 사람들 글에 답글을 달 수 있어. 쪽지랑 사진은 지금처럼 AI 친구들하고만. 만 14세 이상만 쓸 수 있어.${PRIVACY_URL?` <a href="${PRIVACY_URL.replace('privacy.html','rules.html')}" target="_blank" rel="noopener">이용 규칙</a>`:''}</p><button class="pill blue sm" data-go="soclog">구글로 시작하기</button></div>`;
 if(!SOC.prof)return head+`<label class="kfld"><span>아이디 · 영어 소문자, 숫자, _</span><input id="soc-hd" maxlength="16" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(String(ME.handle||'').toLowerCase().replace(/[^a-z0-9_]/g,''))}"></label><label class="chk"><input type="checkbox" id="soc-14"><span>만 14세 이상이에요</span></label><div class="dbtn"><button class="pill blue sm" data-go="socsave">시작하기</button><button class="pill line sm" data-go="socout">그만두기</button></div></div>`;
 const B=Object.keys(S.blk||{}),U=(S.rl&&S.rl.u)||{};
-return head+`<p class="sx"><b>@${esc(SOC.prof.handle)}</b>로 로그인했어. 내가 쓴 글은 모두에게 보여.</p>${B.length?`<div class="dbtn">${B.map(u=>`<button class="pill line sm" data-go="socunblk" data-u="${esc(u)}">@${esc((U[u]||{}).handle||'알 수 없음')} 차단 풀기</button>`).join('')}</div>`:''}<div class="dbtn"><button class="pill line sm" data-go="socout">로그아웃</button><button class="pill line sm" data-go="socdel">${socArm==='del'?'한 번 더 누르면 계정이랑 올린 글이 다 지워져':'계정 삭제'}</button></div></div>`}
+return head+dm+`<p class="sx"><b>@${esc(SOC.prof.handle)}</b>로 로그인했어. 내가 쓴 글은 모두에게 보여.</p>${B.length?`<div class="dbtn">${B.map(u=>`<button class="pill line sm" data-go="socunblk" data-u="${esc(u)}">@${esc((U[u]||{}).handle||'알 수 없음')} 차단 풀기</button>`).join('')}</div>`:''}<div class="dbtn"><button class="pill line sm" data-go="socout">로그아웃</button><button class="pill line sm" data-go="socdel">${socArm==='del'?'한 번 더 누르면 계정이랑 올린 글이 다 지워져':'계정 삭제'}</button></div></div>`}
 async function socLogin(){const r=await SOC.login();if(!r.ok){if(r.err!=='cancel')toast(r.err==='web'?'구글 로그인은 앱에서만 돼':'로그인 못 했어 · 다시 해 줘');return}rDrawer();if(SOC.prof){socPull();toast('다시 왔네')}}
 async function socSetup(){if(!$('#soc-14').checked){toast('만 14세 이상만 쓸 수 있어');return}const hd=($('#soc-hd').value||'').trim().toLowerCase();if(!/^[a-z0-9_]{2,16}$/.test(hd)){toast('아이디는 영어 소문자, 숫자, _로 2~16자');return}
 if(/buksil|admin|official|operator/.test(hd)||allUsers().some(u=>!u.real&&u.id!=='me'&&String(u.handle||'').toLowerCase()===hd)){toast('그 아이디는 못 써 · 다른 걸로');return}
