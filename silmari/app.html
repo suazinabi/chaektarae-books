@@ -1228,6 +1228,7 @@ mark.hlw{background:linear-gradient(transparent 38%,#ffe56b 38%,#ffe56b 88%,tran
 <script>
 {
 /* 광고 ID: 애드몹 '북실북실' 앱의 진짜 ID(12/21, 보상형 buksil_rewarded·배너 buksil_banner). 앱 ID는 안드로이드 strings.xml admob_app_id와 같은 값 */
+const ADT=window.AD_TEST?{isTesting:true}:{}; /* 시험판은 구글 시험 광고만 — 진짜 광고를 우리가 누르면 안 됨 */
 const AD_APP='ca-app-pub-9503533292108539~5154663171',AD_RW='ca-app-pub-9503533292108539/6084601463',AD_BN='ca-app-pub-9503533292108539/6621300857',AD_N=30,AD_TAIL=10,AD_FREE=10; /* 어느 책이든 처음 10조각은 광고 없이 열려 있음 */ /* 남은 게 10조각 이하면 끝까지 한 번에 연다(마지막에 1~3조각 보려고 광고 또 보는 일 없게) */ /* 600조각 넘는 긴 책은 한 번에 50조각 */ const adStep=b=>b&&b.orig&&b.orig.length>600?50:AD_N,adEnd=(n,o,k)=>{const e=Math.min(n,o+(k||AD_N));return n-e<=AD_TAIL?n:e};
 /* 광고 없애기: 구글 플레이 콘솔의 인앱 상품 ID (둘 다 한 번 사는 상품) */
 const NA_1Y='noads_1y',NA_LIFE='noads_life';
@@ -1984,7 +1985,7 @@ document.addEventListener('focusout',()=>setTimeout(()=>{try{bnSync()}catch(e){}
 function bnWant(){try{return!!adP()&&!!adOK&&(!naP()||NA.chk)&&!noAds()&&!adShow&&!!S.onb&&!$('#onb')&&$('#csheet').hidden&&$('#sheet').hidden&&$('#drw').hidden&&$('#mos').hidden&&$('#rts').hidden&&$('#imv').hidden&&!naOpen&&!fcOn&&!kbUp()&&!document.body.classList.contains('replying')}catch(e){return false}}
 function bnPaint(){const h=bnOn&&bnH>0?bnH:0,r=document.documentElement.style;r.setProperty('--adb',h+'px');r.setProperty('--adh',h?(h+12)+'px':'0px');document.body.classList.toggle('hasbn',!!h);try{setNavH()}catch(e){}}
 function bnSync(){const A=adP();if(!A||!adOK)return;if(noAds()){if(bnMade){bnMade=0;bnOn=0;bnH=0;Promise.resolve(A.removeBanner()).catch(()=>{})}bnPaint();return}const w=bnWant();if(w===!!bnOn)return;bnOn=w?1:0;
-if(w){const on=bnMade?A.resumeBanner():A.showBanner({adId:AD_BN,adSize:'ADAPTIVE_BANNER',position:'BOTTOM_CENTER',margin:0,npa:true});bnMade=1;Promise.resolve(on).then(()=>{if(!bnH&&A.getBannerSize)return Promise.resolve(A.getBannerSize()).then(s=>{const h=Math.round(+(s&&s.height)||0);if(h&&bnOn){bnH=h;bnPaint()}})}).catch(()=>{bnMade=0;bnOn=0;bnH=0;bnPaint()})}else Promise.resolve(A.hideBanner()).catch(()=>{});bnPaint()}
+if(w){const on=bnMade?A.resumeBanner():A.showBanner(Object.assign({adId:AD_BN,adSize:'ADAPTIVE_BANNER',position:'BOTTOM_CENTER',margin:0,npa:true},ADT));bnMade=1;Promise.resolve(on).then(()=>{if(!bnH&&A.getBannerSize)return Promise.resolve(A.getBannerSize()).then(s=>{const h=Math.round(+(s&&s.height)||0);if(h&&bnOn){bnH=h;bnPaint()}})}).catch(()=>{bnMade=0;bnOn=0;bnH=0;bnPaint()})}else Promise.resolve(A.hideBanner()).catch(()=>{});bnPaint()}
 /* ---------- 광고 없애기 (구글 플레이 인앱 결제, @capgo/native-purchases) ---------- */
 /* 1.0(비공개 테스트)은 결제 없이 광고만: NA_ON을 true로 바꾸면 광고 없애기 결제가 다시 켜짐 */
 const NA_ON=false;
@@ -2016,7 +2017,7 @@ async function naRestore(){const P=naP();if(!P||NA.busy)return;NA.busy=1;naPaint
 /* ---------- 보상형 광고 (AdMob). 못 뜨면 막지 않고 그냥 열어 줌 ---------- */
 const adP=()=>{const C=window.Capacitor,P=C&&C.Plugins;return P&&P.AdMob||null};
 let adOK=0,adRdy=0,adT=0,adShow=0,adBusy=0;
-function adPrep(){const A=adP();if(!A)return Promise.reject('none');return Promise.resolve(A.prepareRewardVideoAd({adId:AD_RW,npa:true})).then(()=>{adRdy=1;adT=Date.now()})}
+function adPrep(){const A=adP();if(!A)return Promise.reject('none');return Promise.resolve(A.prepareRewardVideoAd(Object.assign({adId:AD_RW,npa:true},ADT))).then(()=>{adRdy=1;adT=Date.now()})}
 /* 유럽 등 동의가 필요한 곳: 애드몹 'GDPR - all apps' 동의 창을 먼저 띄우고, 광고 요청이 허락될 때만 광고를 준비 */
 async function adInit(){const A=adP();if(!A)return;try{await A.initialize({maxAdContentRating:'Teen'})}catch(e){}
 let ok=true;try{if(A.requestConsentInfo){let c=await A.requestConsentInfo();if(c&&c.isConsentFormAvailable&&c.status==='REQUIRED')c=await A.showConsentForm();if(c&&c.canRequestAds===false)ok=false}}catch(e){}
