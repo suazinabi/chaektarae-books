@@ -1288,7 +1288,11 @@ let DLQ=[];const dStart=k=>{const[y,m,d]=k.split('-').map(Number);return new Dat
 /* the days she actually opened the app; only the latest 1000 are kept, dd0 counts the ones dropped so numbering never shifts */
 function dlDay(){S.dd=S.dd||[];S.dd0=S.dd0||0;const d=dstr();if(S.dd[S.dd.length-1]!==d){S.dd.push(d);if(S.dd.length>1000){const cut=S.dd.length-1000;S.dd.splice(0,cut);S.dd0+=cut}}}
 /* later today's posts come in on their own time while the app is open */
-setInterval(()=>{if(document.hidden||!booted)return;const now=Date.now();if((S.dd||[]).length&&S.dd[S.dd.length-1]!==dstr()){rebuild();return}if(DLQ.length&&DLQ[0][0]<=now){const ids=DLQ.filter(x=>x[0]<=now).map(x=>x[1]);rebuild();newArrivals(ids.filter(id=>TW[id]))}},45e3);
+/* 마지막으로 확인한 뒤에 올라온 일상 글·티격태격·소식을 피드 맨 위에 얹는다. 껐다 켰을 때(보던 피드를 되살린 다음)와 날짜가 바뀌었을 때도 */
+let ARV=0;const AR_N=6;
+function arrive(){const t0=ARV,now=Date.now();ARV=now;if(!t0)return false;const by={},L=IDS.filter(id=>{const w=TW[id];return w&&w.ts>t0&&w.ts<=now&&(/^l\.[df]\./.test(id)||w.nw)&&!shown.has(id)&&!unfd(id)&&!(S.hid&&S.hid[id])}).sort((a,c)=>TW[c].ts-TW[a].ts).filter(id=>(by[TW[id].u]=(by[TW[id].u]||0)+1)<=2).slice(0,AR_N);if(!L.length)return false;newArrivals(L);return true}
+function arTick(){if(document.hidden||!booted)return;if(((S.dd||[]).length&&S.dd[S.dd.length-1]!==dstr())||(DLQ.length&&DLQ[0][0]<=Date.now())){rebuild();arrive()}}
+setInterval(arTick,45e3);document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(arTick,1200)});
 const CATU='https://raw.githubusercontent.com/suazinabi/chaektarae-books/silmari/silmari/data/catalog.json';
 let CAT=[];try{CAT=JSON.parse(localStorage.getItem(K+'.cat')||'[]')||[]}catch(e){CAT=[]}
 /* the copy that ships inside the app: the store is never empty, even offline on the very first run */
@@ -1758,7 +1762,7 @@ function card(k){const ty=k[0],id=k.slice(2);if(ty==='n')return'';if(ty==='a')re
 const desc=el=>[...el.children].map(c=>c.dataset.k).filter(Boolean).slice(0,150);
 function anchor(){const top=document.querySelector('#v-home .top').getBoundingClientRect().bottom;for(const r of fd().querySelectorAll('.tw[data-id]')){const b=r.getBoundingClientRect();if(b.bottom>top+4)return{id:r.dataset.id,off:b.top}}return null}
 let rsT=0;const saveSoon=()=>{clearTimeout(rsT);rsT=setTimeout(saveResume,600)};
-function saveResume(){if(cur==='home'&&!hg)FS[mode].y=scrollY;S.resume={mode,f:{mix:desc(FS.mix.el),order:desc(FS.order.el)},a:cur==='home'&&!hg?anchor():(S.resume&&S.resume.a)||null,od:done};store()}
+function saveResume(){if(cur==='home'&&!hg)FS[mode].y=scrollY;S.resume={mode,f:{mix:desc(FS.mix.el),order:desc(FS.order.el)},a:cur==='home'&&!hg?anchor():(S.resume&&S.resume.a)||null,od:done,at:Date.now()};store()}
 function restore(){const R=S.resume;if(!R||!R.f)return false;let any=false;
 for(const m of['mix','order']){const ks=[],hs=[];for(const k of R.f[m]||[]){const c=card(k);if(c){ks.push(k);hs.push(c)}}if(!ks.length)continue;any=true;FS[m].el.innerHTML=hs.join('')+(m==='order'&&R.od?ENDC:'');watch(FS[m].el);
 if(m==='mix'){ks.forEach(k=>{const id=k.slice(2);if(k[0]==='s')shown.add(id);if(k[0]==='p'){shown.add(id);shown.add(TW[id].b+'.'+TW[id].t+'.1')}if(k[0]==='c'){shown.add(id);shown.add(TW[id].b+'.'+TW[id].t+'.0')}});recent=ks.slice(-6).map(k=>{const id=k.slice(2);return TW[id]?tkey(id):id})}
@@ -3185,7 +3189,7 @@ try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt
 async function importRec(f){if(!f)return;let o;try{o=JSON.parse(await f.text())}catch(e){toast('기록 파일이 아니야');return}if(!o||o.app!=='buksil'||!o.S||typeof o.S!=='object'){toast('기록 파일이 아니야');return}
 const key=S.key;S=Object.assign(def(),o.S,{key});try{bkTouch();if(idbOK)await bkFlush()}catch(e){}store();toast('기록 불러왔어');setTimeout(()=>location.reload(),900)}
 delete S.ghk;delete S.bkN;delete S.bkAt;keyWarn();
-Promise.all([bkBoot(),remBoot()]).then(([,rb])=>{if(S.mk||S.ext||rb)rebuild();booted=true;try{dcChk(true)}catch(e){}try{adInit();naInit()}catch(e){}setTimeout(keyRecheck,3000);const resumed=restore();show('home');onbShow();if(resumed)requestAnimationFrame(toAnchor);navDot();navBooksDot();syncBooks();setTimeout(dueTick,2500);setTimeout(()=>gpTick(),9000);setInterval(()=>{if(!document.hidden){gpTick();if(cur==='chat'&&arg){const st=$('#v-chat .cst');if(st)st.innerHTML=chatSt(arg)}}},6e4);document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(()=>gpTick(),4000)})});
+Promise.all([bkBoot(),remBoot()]).then(([,rb])=>{if(S.mk||S.ext||rb)rebuild();booted=true;try{dcChk(true)}catch(e){}try{adInit();naInit()}catch(e){}setTimeout(keyRecheck,3000);const at0=+(S.resume&&S.resume.at)||0,resumed=restore();show('home');onbShow();ARV=resumed?at0||Date.now():Date.now();if(resumed)requestAnimationFrame(()=>{toAnchor();const top=mode==='mix'&&scrollY<=300;if(arrive()&&top)scrollTo(0,0)});navDot();navBooksDot();syncBooks();setTimeout(dueTick,2500);setTimeout(()=>gpTick(),9000);setInterval(()=>{if(!document.hidden){gpTick();if(cur==='chat'&&arg){const st=$('#v-chat .cst');if(st)st.innerHTML=chatSt(arg)}}},6e4);document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(()=>gpTick(),4000)})});
 }
 </script>
 </body>
