@@ -2588,8 +2588,8 @@ if(!store()){S.books.pop();toast('너무 커서 저장이 안 돼. 조금 나눠
 
 
 /* ---------- phone notifications: only while she is away ---------- */
-/* the keyboard covers fixed bars on some phones: lift them by what the visible viewport lost. Other phones shrink the window instead, and there the visible part shrinks a moment before the window does: always measure again when it is time to move the page */
-{let vk=0,kb0=0,ih0=innerHeight;const KBX=44,vv=window.visualViewport,now=()=>{const a=vv?Math.max(0,Math.round(innerHeight-vv.height-vv.offsetTop)):0,raw=Math.max(a,vk);return raw>100?raw+KBX:raw},
+/* the keyboard covers fixed bars on some phones: lift them by what the visible viewport lost. Other phones shrink the window instead (some do it and still report the keyboard's height for a moment), so what the window already gave up is taken off, and it is measured again when it is time to move the page */
+{let vk=0,kb0=0,ih0=innerHeight;const KBX=44,vv=window.visualViewport,now=()=>{const a=vv?Math.max(0,Math.round(innerHeight-vv.height-vv.offsetTop)):0,raw=Math.max(a,vk-Math.max(0,kbH0-innerHeight));return raw>100?raw+KBX:raw},
 /* when the keyboard comes up over the page, the last lines must stay above it */
 keep=d=>{if(cur==='chat'){scrollTo(0,document.documentElement.scrollHeight);return}const ae=document.activeElement,kb=now();if(!ae||!/TEXTAREA|INPUT/.test(ae.tagName)||ae.closest('#csheet,#drw,#sheet,#onb'))return;
 /* keep the line she is answering just above the composer, no further */
