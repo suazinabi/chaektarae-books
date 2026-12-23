@@ -1462,10 +1462,11 @@ function sideOn(b,i){if(!b||b.user||!b.side||!b.side.length)return;ownInit(b);S.
 /* "read faster" / "slow down": a keeper or co-reader who agreed to it keeps that pace for a few days */
 const paceM=(uid,bid)=>{const p=(S.pace||{})[uid+'.'+bid];return p&&p.t>Date.now()?p.m:1};
 function paceSet(uid,bid,v){const m=v==='빨리'?2.2:v==='천천히'?.35:0;if(!m||!UK[uid]||!BK[bid])return;S.pace=S.pace||{};S.pace[uid+'.'+bid]={m,t:Date.now()+3*864e5};store()}
-function ownTick(now){now=now||Date.now();if(!S.own)return;let ch=false;
+const ownTick=now=>hpHold(ownTick0)(now);
+function ownTick0(now){now=now||Date.now();if(!S.own)return;let ch=false;
 for(const bid in S.own){const o=S.own[bid],b=BK[bid];if(!b||!b.orig||!inLib(bid))continue;const n=b.orig.length,uid=b._by,P=SCH[uid]||{};let t=Math.max(o.t1||now,now-3*864e5);if(o.pos>=n||t>=now){o.t1=now;continue}const c={pos:o.pos,v:'love'};
 while(t<now&&o.pos<n){const dt=Math.min(10*MN,now-t);c.pos=o.pos;const r=CB.love*(P.sp||1)*RR[stAt(uid,t)]*coDay(uid,bid,t)*coSit(uid,bid,t)*coPace(uid,c,bid)*paceM(uid,bid)*dt/36e5,before=Math.floor(o.pos);o.pos=Math.min(n,o.pos+r);t+=dt;for(let i=before;i<Math.floor(o.pos);i++)ownReach(b,i)}
-o.t1=now;ch=true}if(ch)store()}
+o.t1=now;ch=true}if(ch)save()}
 /* she has caught up to a piece Sua already passed: her note shows up there, and what Sua left there gets answered now */
 function ownReach(b,i){const id=b.id+'.r.'+i;if(!S.seen[id])return;S.side=S.side||{};let any=false;for(const x of sideAt(b,i)){const k=b.id+'.'+x.at;if(S.side[k]>0)continue;S.side[k]=Date.now();any=true;sdOpen(b,x)}
 for(const n of S.notes[id]||[]){if(n.wo&&!n.r&&!n.done){delete n.wo;n.due=lookAt(b._by,Date.now()+(1+rnd(8))*MN);setTimeout(dueTick,Math.max(50,Math.min(n.due-Date.now()+50,2147e6)));any=true}}
@@ -1767,7 +1768,7 @@ if(m==='r'&&P>rd&&P<n){if(P-1>rd){if(P-1>rd+1)h+=`<div class="gap sqg sqt" data-
 const sqRow=(bid,i,m,s,e)=>{const id=bid+'.r.'+i;return m==='r'?row(id,{ln:i<BK[bid].orig.length-1,open:false,cls:(i?' cont':'')+(S.seen[id]?' rd':' opn')}):row(id,{ln:i<e-1,cls:i>s?' cont':''})};
 /* she just read the frontier: the next chunk opens where it stands (reader and 순서대로 alike) */
 function sqAdv(bid){const b=BK[bid];if(!b||!b.orig)return;const rd=rdN(bid);document.querySelectorAll(`[data-sqc="${bid}"]`).forEach(c=>{const m=c.dataset.sqm,s=+c.dataset.s||0,e=Math.min(+c.dataset.e||b.orig.length,b.orig.length),P=c.dataset.pk!==undefined&&c.dataset.pk!==''?+c.dataset.pk:-1,R=c.querySelectorAll(':scope>.tw[data-id]'),last=R.length?+R[R.length-1].dataset.id.split('.')[2]:s-1,to=Math.min(rd,e);
-if(to-1<=last&&c.dataset.rd===String(rd))return;if(m==='r'&&RW.gap&&RW.b===bid)return;c.dataset.rd=rd;let hh='';for(let i=last+1;i<to;i++)hh+=sqRow(bid,i,m,s,e);c.querySelectorAll(':scope>.sqt').forEach(x=>x.remove());c.insertAdjacentHTML('beforeend',hh+sqTail(bid,P,e,m,'',s));if(m==='f')c.hidden=!c.querySelector(':scope>.tw[data-id],:scope>.sqt');
+if(to-1<=last&&c.dataset.rd===String(rd))return;if(m==='r'&&RW.gap&&RW.b===bid)return;if(m==='f'&&c.hidden&&rd<s)return;c.dataset.rd=rd;let hh='';for(let i=last+1;i<to;i++)hh+=sqRow(bid,i,m,s,e);c.querySelectorAll(':scope>.sqt').forEach(x=>x.remove());c.insertAdjacentHTML('beforeend',hh+sqTail(bid,P,e,m,'',s));if(m==='f')c.hidden=!c.querySelector(':scope>.tw[data-id],:scope>.sqt');
 if(m==='r'){sdFill($('#v-thread'),b);YF.dirty=1;yfKick();try{coBeads($('#v-thread'),b)}catch(x){}}else watch(c)})}
 /* the lock goes back to the last chunk she read (or the start) */
 function sqGo(bid){const b=BK[bid];if(!b||!b.orig)return;const i=Math.max(0,front(bid)-1),id=bid+'.r.'+i,go=()=>{const el=document.querySelector(`#v-thread .rdth .tw[data-id="${id}"]`)||(!S.seen[id]&&document.querySelector('#v-thread .rdth>.adg'));if(!el)return false;el.scrollIntoView({block:'center',behavior:'smooth'});if(el.classList.contains('tw')){el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')}return true};buz(3);
@@ -1782,7 +1783,7 @@ if(m==='mix'){if(mixEnd)return'';AFF=affinity();let h='';const hasF=FIDS().lengt
 const take=(s,free)=>{if(s==='a'){const a=pickA();if(!a||(!free&&dup(a)))return'';shown.add(a);lastB=bk(a);return promoC(a)}if(s==='o'){const o=pickO();if(!o||(!free&&dup(o)))return'';shown.add(o);lastB=bk(o);return TW[o].t==='h'?hookC(o):zzalC(o)}if(s==='e'){const x=pickE();if(!x||(!free&&dup(x)))return'';shown.add(x);lastB=bk(x);return TW[x].t==='z'?zzalC(x,false,TW[x].b):sellC(x)}
 const id=hasF?pick():null;if(!id||(!free&&dup(id)))return'';const w=TW[id];if(w.t!=='r'&&(w.q&&lastIds.includes(w.q)||lastIds.some(x=>TW[x]&&TW[x].q===id)))return'';lastB=bk(id);lastIds=[...lastIds.slice(-4),id];if(w.i===0&&w.n>1&&Math.random()<.65){shown.add(id);shown.add(w.b+'.'+w.t+'.1');return pair(id)}shown.add(id);if(w.i>0){shown.add(w.b+'.'+w.t+'.0');return ctxc(id)}return single(id)};
 for(let k=0;k<8;k++){if(mixN<12&&mixN++%3===1){const q=chatC();if(q){h+=q;continue}}const L=W.filter(x=>x[1]>0).map(([s,v])=>[s,Math.random()*v]).sort((a,c)=>c[1]-a[1]).map(x=>x[0]);let c='';for(const s of L)if((c=take(s)))break;if(!c)for(const s of L)if((c=take(s,1)))break;if(!c){mixEnd=true;h+=ENDM();break}h+=c}AFF=null;return h}
-if(done)return'';let h='';for(let k=0;k<3&&oPos<oList.length;k++,oPos++)h+=whole(...oList[oPos]);if(oPos>=oList.length){done=true;h+=oList.length?ENDC:ORDE}return h}
+if(done)return'';let h='';/* 아직 잠겨서 안 보이는 묶음은 세지 않음: 그것만 세 개 붙이고 끝나면 화면엔 아무것도 안 늘어남 */for(let k=0,g=0;k<3&&g<300&&oPos<oList.length;oPos++,g++){const w=whole(...oList[oPos]);h+=w;if(w&&!w.startsWith('<article class="card" hidden'))k++}if(oPos>=oList.length){done=true;h+=oList.length?ENDC:ORDE}return h}
 /* 첫 실행: 맨 위 다섯 장은 이 책들의 첫 영업 글, 이 순서로. 그 뒤로는 늘 하던 대로 */
 const F5=['dongbaek','mermaid','jekyll','haneul','redheaded'];
 /* 앞쪽에 섞는 짧은 잡담: 미리 써 둔 일상 글 가운데 짧은 것. 같은 사람이 연달아 안 나오게 */
@@ -1798,7 +1799,8 @@ const inQ=new Set(ids.map(id=>TW[id].q).filter(Boolean));ids=ids.filter((id,i)=>
 function newPill(ids){const p=$('#newp');const us=[...new Set(ids.map(id=>TW[id]&&TW[id].u).filter(Boolean))].slice(0,3).map(usr);p.innerHTML=`<svg class="npa" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5.5M6 11l6-6 6 6"/></svg><span class="nps">${us.map(u=>`<span class="av">${avatar(u)}</span>`).join('')}</span>새 글`;p.hidden=false;p.classList.remove('on');void p.offsetWidth;p.classList.add('on');SND.tick()}
 function newArrivals(ids,quiet){FRESH.push(...ids);const el=FS.mix.el;if(quiet||!el.children.length)return;const h=freshC();if(!h)return;const nx=el.querySelector(':scope>.nxc');if(nx)nx.insertAdjacentHTML('afterend',h);else el.insertAdjacentHTML('afterbegin',h);const set=new Set(ids);[...el.querySelectorAll(':scope>article')].filter(a=>{const r=a.querySelector('.tw[data-id]');return r&&set.has(r.dataset.id)}).forEach((c,k)=>{c.classList.add('in');c.style.setProperty('--d',k*60+'ms')});watch(el);if(cur==='home'&&mode==='mix'&&scrollY>300)newPill(ids);saveSoon()}
 function more(){if(cur!=='home'||hg||!booted)return false;const h=batch(mode);if(!h)return false;{const e=fd();if(e.dataset.pad){e.style.paddingBottom='';delete e.dataset.pad}}fd().insertAdjacentHTML('beforeend',h);watch(fd());return true}
-function fill(){requestAnimationFrame(()=>{const r=$('#sent').getBoundingClientRect();if(cur==='home'&&!hg&&r.top<innerHeight+600&&!(mode==='order'&&done)){if(more())fill()}})}
+/* 밑의 관찰자(800px)보다 넓게 봐야 함: 600이었을 땐 바닥이 600~800 사이에 걸리면 관찰자도 다시 안 울리고 여기서도 안 채워서 피드가 거기서 끝나 버렸음 */
+function fill(){requestAnimationFrame(()=>{const r=$('#sent').getBoundingClientRect();if(cur==='home'&&!hg&&r.top<innerHeight+850&&!(mode==='order'&&done)){if(more())fill()}})}
 new IntersectionObserver(es=>{if(es[0].isIntersecting){more();fill()}},{rootMargin:'0px 0px 800px 0px'}).observe($('#sent'));
 
 /* ---------- picking up exactly where she left off ---------- */
@@ -1813,7 +1815,7 @@ let LOST=[],RK0='',RA=null,BT0=0;const BTL=Date.now();
 function restore(){const R=S.resume;if(!R||!R.f)return false;let any=false;LOST=[];RK0='';RA=R.a||null;
 for(const m of['mix','order']){const ks=[],hs=[];let pk='';for(const k of R.f[m]||[]){const c=card(k);if(c){ks.push(k);hs.push(c)}else if(m==='mix'&&k.startsWith('s:l.R'))LOST.push([pk,k]);else continue;pk=k}if(m==='mix')RK0=ks[0]||'';if(!ks.length)continue;any=true;FS[m].el.innerHTML=hs.join('')+(m==='order'&&R.od?ENDC:'');watch(FS[m].el);
 if(m==='mix'){ks.forEach(k=>{const id=k.slice(2);if(k[0]==='s')shown.add(id);if(k[0]==='p'){shown.add(id);shown.add(TW[id].b+'.'+TW[id].t+'.1')}if(k[0]==='c'){shown.add(id);shown.add(TW[id].b+'.'+TW[id].t+'.0')}});recent=ks.slice(-6).map(k=>{const id=k.slice(2);return TW[id]?tkey(id):id})}
-else{buildOList();const last=[...ks].reverse().find(k=>k[0]==='w'||k[0]==='x');oPos=(last?oList.findIndex(([b,t])=>b+'.'+t===last.slice(2)):-1)+1;done=!!R.od||oPos>=oList.length}}
+else{buildOList();const last=[...ks].reverse().find(k=>k[0]==='w'||k[0]==='x');oPos=(last?oList.findIndex(([b,t,s0])=>b+'.'+t+(t==='r'?'.'+s0:'')===last.slice(2)):-1)+1;done=!!R.od||oPos>=oList.length}}
 if(!any)return false;mode=R.mode==='order'&&FS.order.el.children.length?'order':'mix';if(!FS[mode].el.children.length)mode='mix';for(const k in FS)FS[k].el.hidden=k!==mode;document.querySelectorAll('#htabs .tab').forEach(x=>x.classList.toggle('on',x.dataset.mode===mode));return true}
 /* 되살린 피드가 끝까지 와서(순서대로 끝 카드 등) 화면이 모자라면 보던 글이 아래로 밀렸음 → 모자란 만큼 밑을 잠깐 띄움(more()가 카드를 더 붙이면 없앰) */
 function toAnchor(){const a=S.resume&&S.resume.a;if(!a)return;const el=fd(),r=el.querySelector(`.tw[data-id="${a.id}"]`);if(!r)return;const y=Math.max(0,r.getBoundingClientRect().top+scrollY-a.off),max=document.documentElement.scrollHeight-innerHeight;if(y>max+1&&y-max<innerHeight){el.style.paddingBottom=Math.ceil(y-max)+'px';el.dataset.pad='1'}scrollTo(0,y);for(let n=0;n<2&&scrollY<y-1&&y-scrollY<innerHeight;n++){el.style.paddingBottom=((parseFloat(el.style.paddingBottom)||0)+Math.ceil(y-scrollY))+'px';el.dataset.pad='1';scrollTo(0,y)}}
@@ -2718,7 +2720,10 @@ if(urg)h+=' 수아가 빨리 보라고 해서 바로 봄.';return h+' 이 상황
 /* nobody says no: whoever she asks reads with her; their taste only decides how keen they are */
 const COV={'입덕':'love','찍먹':'try','시큰둥':'meh','거절':'no'};
 const coOf=bid=>{const o=[];for(const u in S.co||{}){const c=S.co[u][bid];if(c&&c.st!=='x'&&UK[u]&&!gone(u))o.push([u,c])}return o};
-const herPos=bid=>{const b=BK[bid];if(!b||!b.orig)return 0;let m=0;for(let i=0;i<b.orig.length;i++)if(S.seen[bid+'.r.'+i])m=i+1;return m};
+const herPos0=bid=>{const b=BK[bid];if(!b||!b.orig)return 0;let i=b.orig.length;while(i>0&&!S.seen[bid+'.r.'+(i-1)])i--;return i};
+/* 며칠 치를 한꺼번에 따라잡을 때(coTick·ownTick)는 그 사이 내 자리가 안 바뀌니 책마다 한 번만 센다 */
+let HPM=null;const herPos=bid=>HPM?HPM[bid]!=null?HPM[bid]:(HPM[bid]=herPos0(bid)):herPos0(bid);
+const hpHold=f=>now=>{if(HPM)return f(now);HPM={};try{return f(now)}finally{HPM=null}};
 const coCand=b=>{const s=new Set();(b.hooks||[]).forEach(h=>s.add(+h.at));(b.zzal||[]).forEach(z=>s.add(+z.at));(b.side||[]).forEach(x=>s.add(+x.at));return s};
 function coSet(uid,bid,word){const v=COV[word];if(!v||!UK[uid]||!/^[a-z0-9_-]+$/.test(bid||''))return;const B=BK[bid];if(B&&B._by===uid)return;if(!B&&!catOf(bid))return;
 S.co=S.co||{};S.trust=S.trust||{};const L=S.co[uid]=S.co[uid]||{},c=L[bid],now=Date.now();if(c&&(c.st==='r'||c.st==='f'))return;
@@ -2737,10 +2742,11 @@ const coSit=(u,b,t)=>{const d=new Date(t);return hsh(u+b+d.getFullYear()+'.'+d.g
 const coWait=u=>hsh(u+'.wait')%10<6;
 const coPace=(u,c,b)=>{const ah=c.pos-herPos(b);if(ah< -4)return c.v==='love'?1.3:1;if(ah<=5)return 1;return coWait(u)?Math.max(.02,1-(ah-5)/5):ah>50?.25:ah>20?.5:1};
 function coEv(u,b,k,at,ts){S.coq=S.coq||[];S.coq.push({u,b,k,at,ts:Math.round(ts)})}
-function coTick(now){now=now||Date.now();let ch=false;
+const coTick=now=>hpHold(coTick0)(now);
+function coTick0(now){now=now||Date.now();let ch=false;
 for(const uid in S.co||{})for(const bid in S.co[uid]){const c=S.co[uid][bid],b=BK[bid];if(c.st!=='r')continue;if(gone(uid)){c.t1=now;continue}
 if(!b||!b.orig||!b.orig.length){if((c.t1||0)<now){c.t1=now;c.t0=Math.max(c.t0||0,now);ch=true}continue}
-const n=b.orig.length,P=SCH[uid]||{},cand=coCand(b);let t=Math.max(c.t1||now,now-3*864e5);if(t>=now)continue;
+const n=b.orig.length,P=SCH[uid]||{},cand=coCand(b);let t=Math.max(c.t1||now,now-3*864e5);if(t>=now){/* 폰 시계가 앞서 있다가 돌아오면 그때까지 멈춰 있던 것 */if(c.t1>now){c.t1=now;ch=true}continue}
 while(t<now&&c.st==='r'){const dt=Math.min(10*MN,now-t),r=CB[c.v]*(P.sp||1)*RR[stAt(uid,t)]*coDay(uid,bid,t)*coSit(uid,bid,t)*coPace(uid,c,bid)*paceM(uid,bid)*dt/36e5,before=Math.floor(c.pos);c.pos=Math.min(n,c.pos+r);t+=dt;
 for(let i=before;i<Math.floor(c.pos)&&c.st==='r';i++){const ts=t-rnd(dt);
 if(i===c.p0)coEv(uid,bid,c.res?'back':'start',i,ts);else if(cand.has(i)&&Math.random()<CR[c.v])coEv(uid,bid,'rx',i,ts);else if(Math.random()<.03)coEv(uid,bid,'rx',i,ts);
