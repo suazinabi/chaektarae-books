@@ -2658,8 +2658,6 @@ grimm_victim:{d:[[0,'i'],[4,'s'],[12,'i'],[20,'g']],sp:1.1,tw:1},
 basement_reader:{d:[[0,'g'],[6,'s'],[21,'g']],sp:1,tw:.9},
 deep_night:{wd:[[0,'i'],[2,'s'],[9,'b'],[12,'p'],[13,'b'],[18,'i'],[22,'g']],we:[[0,'i'],[3,'s'],[11,'i'],[22,'g']],sp:.7,tw:1,cool:1},
 tissue_box:{wd:[[0,'i'],[1,'s'],[7,'g'],[9,'b'],[18,'g'],[19.5,'i']],we:[[0,'i'],[1,'s'],[10,'i']],sp:.9,tw:.9}};
-/* what each one would bring up from the news. never shown */
-const NWI={kongddeok_:"연예·예능·밈, 편의점 신상",mytaste_only:"전시·공연·문학상·출판, 해외 문화",grimm_victim:"책·도서관·말과 언어, 해외 토픽",basement_reader:"기묘한 해외 토막 소식, 우주·심해",deep_night:"계절·날씨, 사회 소식(괜히 철학적으로 받음)",tissue_box:"훈훈한 소식, 동물, 가족 이야기"};
 /* woken by her DM: up for a while, then back to their own hours */
 function stAt(u,t){const s=stAt0(u,t);return s==='s'&&S.wk&&S.wk[u]>t&&(S.wk0||{})[u]<=t?'i':s}
 function stAt0(u,t){const d=new Date(t),P=SCH[u],h=d.getHours()+d.getMinutes()/60;if(!P)return h>=2&&h<9?'s':'i';const dw=d.getDay(),L=((dw===0||dw===6)?P.we:P.wd)||P.d;let s=L[L.length-1][1];for(const[a,x]of L)if(h>=a)s=x;return s}
@@ -2755,7 +2753,7 @@ let gpBusy=0;
 function gpRecent(n){const now=Date.now();return Object.keys(TW).filter(id=>{const w=TW[id];return w.t==='l'&&w.u!=='me'&&!w.real&&w.ts&&now-w.ts<2*864e5&&w.ts<=now}).sort((a,b)=>TW[b].ts-TW[a].ts).slice(0,n)}
 const hm=t=>{const d=new Date(t);return `${'일월화수목금토'[d.getDay()]} ${tday(d)} ${String(d.getMinutes()).padStart(2,'0')}분`};
 function gpCtx(uids,evs,news){const out=[];
-for(const id of uids){const u=UK[id];if(!u)continue;const mine=allBooks().filter(b=>b._by===id&&b.orig&&b.orig.length);let t=`@${u.handle} (${u.name}) id:${id}\n성격: ${u.soul||''}\n말버릇: ${u.voice||''}`+(u.taste?`\n책 취향: ${u.taste}`:'')+(news&&NWI[id]?`\n관심 있는 소식: ${NWI[id]}`:'');
+for(const id of uids){const u=UK[id];if(!u)continue;const mine=allBooks().filter(b=>b._by===id&&b.orig&&b.orig.length);let t=`@${u.handle} (${u.name}) id:${id}\n성격: ${u.soul||''}\n말버릇: ${u.voice||''}`+(u.taste?`\n책 취향: ${u.taste}`:'');
 if(mine.length)t+=`\n담당 책: `+mine.map(b=>`『${b.name}』(책id ${b.id}, 들어온 ${b.orig.length}조각)`).join(', ');
 const co=Object.keys((S.co||{})[id]||{}).map(bid=>coState(id,bid)&&BK[bid]?`『${BK[bid].name}』: ${coState(id,bid)}`:'').filter(Boolean);if(co.length)t+='\n같이 읽는 책: '+co.join(' / ');
 const mp=gpRecent(60).filter(k=>TW[k].u===id).slice(0,4).map(k=>'· '+TW[k].x.replace(/\n/g,' ⏎ ').slice(0,90));if(mp.length)t+='\n최근 이 사람 트윗:\n'+mp.join('\n');out.push(t)}return out.join('\n\n')}
