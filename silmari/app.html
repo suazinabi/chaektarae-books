@@ -3236,7 +3236,7 @@ function socMerge(){const C=S.rl;if(!C||!C.me||!socLive()||C.me!==SOC.me.uid)ret
 (S.mine||[]).forEach(p=>{if(p.rid)loc[p.rid]='l.'+p.id});
 for(const uid in C.u||{}){if(uid===mine||!okId(uid))continue;const u=C.u[uid];if(!u||!u.handle)continue;UK['r:'+uid]={id:'r:'+uid,name:String(u.name||u.handle).slice(0,20),handle:String(u.handle).slice(0,16),bio:String(u.bio||'').slice(0,160),color:/^#[0-9a-f]{6}$/i.test(u.color||'')?u.color:'#a89a88',real:1,uid,bk:u.bk&&typeof u.bk==='object'&&!Array.isArray(u.bk)?u.bk:null,fr:typeof u.fr==='number'?u.fr:0,dc:dcClean(u.dc)}}
 const ids=new Set((C.p||[]).filter(p=>p&&okId(p.id)).map(p=>p.id));
-for(const p of C.p||[]){if(!p||!okId(p.id)||!okId(p.uid)||(p.r&&!okId(p.r))||blk[p.uid]||(p.rp||[]).length>=10)continue;
+for(const p of C.p||[]){if(!p||!okId(p.id)||!okId(p.uid)||(p.r&&!okId(p.r))||blk[p.uid]||(p.rn||(p.rp||[]).length)>=10)continue;
 if(p.uid===mine&&loc[p.id]){const L=TW[loc[p.id]];if(L)L.lkc=(p.lk||[]).filter(x=>x!==mine).length;continue}
 const u=p.uid===mine?'me':'r:'+p.uid;if(u!=='me'&&!UK[u])continue;let r='';if(p.r){r=loc[p.r]||(ids.has(p.r)?'l.R'+p.r:'');if(!r)continue}
 const id='l.R'+p.id;TW[id]={b:'',t:'l',i:0,x:String(p.x||''),n:1,u,ts:+p.ts||0,real:1,rid:p.id,ruid:p.uid,lkc:(p.lk||[]).filter(x=>x!==mine).length};if(r)TW[id].r=r;
@@ -3258,7 +3258,7 @@ async function socReply(tid,x,inp){const w=TW[tid];if(!w||!w.rid||!socLive())ret
 const r=await SOC.publish({x,r:w.rid,pu:w.ruid});if(!r.ok){inp.value=x;toast(r.err==='net'?'인터넷이 안 돼서 못 보냈어':'답글을 못 보냈어');return}
 S.rl.p.unshift({id:r.id,uid:S.rl.me,x,ts:r.ts,r:w.rid,pu:w.ruid,q:null,lk:[],rp:[]});store();rebuild();if(cur==='thread'&&arg){const y=scrollY;rThread(Object.assign({},arg,{keep:true}));scrollTo(0,y)}}
 function socLike(id,on){const w=TW[id];if(!w||!w.rid||!socLive())return;SOC.like(w.rid,on).then(r=>{const p=S.rl&&(S.rl.p||[]).find(x=>x.id===w.rid);if(r.ok&&p){p.lk=(p.lk||[]).filter(x=>x!==S.rl.me);if(on)p.lk.push(S.rl.me);store()}})}
-function socNotis(){const C=S.rl;if(!socLive()||!C||!C.me)return[];const blk=S.blk||{};return(C.p||[]).filter(p=>p.pu===C.me&&p.uid!==C.me&&!blk[p.uid]&&(p.rp||[]).length<10&&TW['l.R'+p.id]).map(p=>({k:'r',ts:p.ts,u:'r:'+p.uid,x:p.x,id:'l.R'+p.id,key:'',real:1}))}
+function socNotis(){const C=S.rl;if(!socLive()||!C||!C.me)return[];const blk=S.blk||{};return(C.p||[]).filter(p=>p.pu===C.me&&p.uid!==C.me&&!blk[p.uid]&&(p.rn||(p.rp||[]).length)<10&&TW['l.R'+p.id]).map(p=>({k:'r',ts:p.ts,u:'r:'+p.uid,x:p.x,id:'l.R'+p.id,key:'',real:1}))}
 function socProf(){if(!socLive())return;SOC.setup({name:ME.name,handle:SOC.prof.handle,bio:(S.me&&S.me.bio)||'',color:SOC.prof.color,age14:true})}
 function socPh(){const c=$('#cs-in');if(c)c.placeholder=socLive()?'무슨 생각 해? · 다른 사람들도 봐':'무슨 생각 해?'}
 function socHTML(){if(!socOn())return'';const me=SOC.me;
