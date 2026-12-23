@@ -3232,11 +3232,12 @@ buz([5,30,5]);toast(rec.k==='post'?'신고했어. 이 글은 이제 안 보여':
 function socOn(){return!!(window.SOC&&SOC.on)}
 function socLive(){return!!(socOn()&&SOC.me&&SOC.prof)}
 var socBusy=null,socArm='';
-function socMerge(){const C=S.rl;if(!C||!C.me||!socLive()||C.me!==SOC.me.uid)return;const mine=C.me,blk=S.blk||{},loc={};
+function socMerge(){const C=S.rl;if(!C||!C.me||!socLive()||C.me!==SOC.me.uid)return;const mine=C.me,blk=S.blk||{},loc={};const okId=v=>typeof v==='string'&&/^[A-Za-z0-9]{1,40}$/.test(v);/* 남이 서버에 직접 넣은 이상한 글 번호는 버림(번호가 화면 속성에 그대로 들어감) */
+
 (S.mine||[]).forEach(p=>{if(p.rid)loc[p.rid]='l.'+p.id});
-for(const uid in C.u||{}){if(uid===mine)continue;const u=C.u[uid];if(!u||!u.handle)continue;UK['r:'+uid]={id:'r:'+uid,name:String(u.name||u.handle).slice(0,20),handle:String(u.handle).slice(0,16),bio:String(u.bio||'').slice(0,160),color:/^#[0-9a-f]{6}$/i.test(u.color||'')?u.color:'#a89a88',real:1,uid,bk:u.bk&&typeof u.bk==='object'&&!Array.isArray(u.bk)?u.bk:null,fr:typeof u.fr==='number'?u.fr:0,dc:dcClean(u.dc)}}
-const ids=new Set((C.p||[]).map(p=>p.id));
-for(const p of C.p||[]){if(!p||!p.id||blk[p.uid]||(p.rp||[]).length>=10)continue;
+for(const uid in C.u||{}){if(uid===mine||!okId(uid))continue;const u=C.u[uid];if(!u||!u.handle)continue;UK['r:'+uid]={id:'r:'+uid,name:String(u.name||u.handle).slice(0,20),handle:String(u.handle).slice(0,16),bio:String(u.bio||'').slice(0,160),color:/^#[0-9a-f]{6}$/i.test(u.color||'')?u.color:'#a89a88',real:1,uid,bk:u.bk&&typeof u.bk==='object'&&!Array.isArray(u.bk)?u.bk:null,fr:typeof u.fr==='number'?u.fr:0,dc:dcClean(u.dc)}}
+const ids=new Set((C.p||[]).filter(p=>p&&okId(p.id)).map(p=>p.id));
+for(const p of C.p||[]){if(!p||!okId(p.id)||!okId(p.uid)||(p.r&&!okId(p.r))||blk[p.uid]||(p.rp||[]).length>=10)continue;
 if(p.uid===mine&&loc[p.id]){const L=TW[loc[p.id]];if(L)L.lkc=(p.lk||[]).filter(x=>x!==mine).length;continue}
 const u=p.uid===mine?'me':'r:'+p.uid;if(u!=='me'&&!UK[u])continue;let r='';if(p.r){r=loc[p.r]||(ids.has(p.r)?'l.R'+p.r:'');if(!r)continue}
 const id='l.R'+p.id;TW[id]={b:'',t:'l',i:0,x:String(p.x||''),n:1,u,ts:+p.ts||0,real:1,rid:p.id,ruid:p.uid,lkc:(p.lk||[]).filter(x=>x!==mine).length};if(r)TW[id].r=r;
