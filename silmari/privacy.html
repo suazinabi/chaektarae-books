@@ -26,7 +26,7 @@
 <h1>북실북실 개인정보 처리방침</h1>
 <p class="mut">시행일 2026년 12월 23일 · 앱 북실북실(Android, kr.buksil.app)</p>
 
-<p>북실북실은 저작권이 끝난 책을 짧은 글 피드처럼 읽고, AI가 연기하는 가상의 독서 친구들과 이야기하는 앱이에요. 읽기 기록은 폰 안에만 있고, AI 친구와 이야기할 때만 내가 쓴 말이 운영자 서버를 거쳐 AI로 가요. 구글로 로그인하면 실제 이용자끼리 공개 글과 답글을 주고받을 수 있어요(로그인은 선택). 아래는 앱이 어떤 정보를 어디에 두고 어디로 보내는지 정리한 거예요.</p>
+<p>북실북실은 저작권이 끝난 책을 짧은 글 피드처럼 읽고, AI가 연기하는 가상의 독서 친구들과 이야기하는 앱이에요. 읽기 기록은 폰 안에만 있고, 내가 쓴 글이나 쪽지에 AI 친구가 답할 때, AI 친구가 먼저 쪽지를 보낼 때, 단어 뜻을 풀어 줄 때는 필요한 내용이 운영자 서버를 거쳐 AI로 가요. 구글로 로그인하면 실제 이용자끼리 공개 글과 답글을 주고받을 수 있어요(로그인은 선택). 아래는 앱이 어떤 정보를 어디에 두고 어디로 보내는지 정리한 거예요.</p>
 
 <h2>1. 폰 안에만 저장되는 정보</h2>
 <ul>
@@ -55,13 +55,18 @@
 </table>
 
 <h2>4. AI 답장을 위해 보내는 정보 (운영자 서버 → Anthropic)</h2>
-<p>AI 친구들이 답장하거나 단어 뜻을 풀어 주려면, 이용자가 쓴 글·쪽지와 대화 맥락(닉네임, 읽고 있는 책 내용, 최근 대화)이 운영자 서버(Cloudflare)를 거쳐 <b>운영자의 키로 Anthropic PBC의 Claude API</b>에 전송돼요. 첨부한 사진은 보내지 않아요.</p>
+<p>AI 친구들이 답장하거나 먼저 쪽지를 보내거나 단어 뜻을 풀어 주려면, 이용자가 쓴 글·쪽지와 대화 맥락(닉네임, 아이디, 자기소개, 읽고 있는 책과 읽은 위치, 최근 대화)이 운영자 서버(Cloudflare)를 거쳐 <b>운영자의 키로 Anthropic PBC의 Claude API</b>에 전송돼요. 첨부한 사진은 보내지 않아요.</p>
 <table>
   <tr><th>보내는 것</th><td>위 대화 내용, 앱이 처음 켜질 때 만든 무작위 기기 번호(이름·전화번호와 연결되지 않음), 접속 IP 주소</td></tr>
   <tr><th>목적</th><td>AI 답장 만들기, 한 사람이 하루에 너무 많이 쓰지 않게 횟수 제한하기</td></tr>
   <tr><th>보관</th><td>운영자 서버는 대화 내용을 저장하지 않아요. 기기 번호·IP 주소별 하루 사용 횟수만 7일 동안 두고 지워요. Anthropic은 <a href="https://www.anthropic.com/legal/privacy" target="_blank" rel="noopener">Anthropic 개인정보 처리방침</a>에 따라 처리해요.</td></tr>
 </table>
-<p>AI 친구에게 말을 걸지 않으면 아무것도 보내지 않아요.</p>
+<p>AI 친구에게 말을 걸지 않아도 아래 경우에는 위 내용이 전송돼요.</p>
+<ul>
+  <li>내 글을 올렸을 때: AI 친구가 답글을 달 수 있어서 그 글이 전송돼요.</li>
+  <li>AI 친구가 먼저 쪽지를 보낼 때: 책을 끝까지 다 읽었을 때처럼, 읽기에 맞춰 먼저 말을 걸 수 있어요.</li>
+</ul>
+<p>AI 친구를 차단하면 그 친구의 답글과 쪽지를 만들기 위한 전송은 하지 않아요.</p>
 
 <h2>5. 신고할 때 보내는 정보 (운영자)</h2>
 <p>글이나 쪽지를 신고하면 아래 내용이 운영자가 관리하는 구글 설문지(Google Forms)로 전송돼요. 사람이 쓴 글을 신고하면 그 글에 신고 표시도 남고, 서로 다른 10명이 신고한 글은 모두에게서 숨겨지고, 운영자가 보고 지울지 되살릴지 정해요.</p>
@@ -109,7 +114,7 @@
 <p>이 방침이 바뀌면 이 페이지에 새 시행일과 함께 알려요.</p>
 
 <h2>English summary</h2>
-<p class="mut">Reading history stays on your phone (Android backup is off). When you talk to the AI reading friends, your own text and the conversation context go through the developer's server (Cloudflare Workers) to Anthropic's Claude API using the developer's key; photos are not sent. The server does not store conversations; it keeps only daily usage counts per random device ID and IP address for 7 days to enforce limits. Rewarded ads and a bottom banner are shown by Google AdMob; only non-personalized ads are requested, but AdMob sends your device's advertising ID, IP address, device and app information and ad interactions to Google under <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's privacy policy</a>. Reports send the reason, the reported text and the author's handle to the developer's Google Form, deleted within a year. Google sign-in ("같이 읽기", optional, ages 14+, from version 1.0.20) stores your Google account email and ID (never shown to others), public profile (name, handle, bio, book progress, ornaments), public text posts and replies, likes and reports in Google Firebase (posts in Seoul; sign-in data may be processed in the US) and shows your profile and posts to other signed-in users. Photos, private messages and AI conversations are never stored there, and other people's posts are never sent to AI. Delete your account and all your posts in the app (Me → 같이 읽는 사람들 → 계정 삭제) or by emailing the developer address on the Google Play listing; requests are handled within 7 days. The "remove ads" purchase is not available yet; when it arrives, section 8 applies. No analytics or precise location. The app is for ages 14 and up. Community rules: <a href="rules.html">rules.html</a>.</p>
+<p class="mut">Reading history stays on your phone (Android backup is off). When an AI reading friend replies to your post or message, messages you first (for example, after you finish a book), or explains a word, your text and the context (nickname, handle, bio, book and reading position, recent conversation) go through the developer's server (Cloudflare Workers) to Anthropic's Claude API using the developer's key; photos are not sent. The server does not store conversations; it keeps only daily usage counts per random device ID and IP address for 7 days to enforce limits. Rewarded ads and a bottom banner are shown by Google AdMob; only non-personalized ads are requested, but AdMob sends your device's advertising ID, IP address, device and app information and ad interactions to Google under <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's privacy policy</a>. Reports send the reason, the reported text and the author's handle to the developer's Google Form, deleted within a year. Google sign-in ("같이 읽기", optional, ages 14+, from version 1.0.20) stores your Google account email and ID (never shown to others), public profile (name, handle, bio, book progress, ornaments), public text posts and replies, likes and reports in Google Firebase (posts in Seoul; sign-in data may be processed in the US) and shows your profile and posts to other signed-in users. Photos, private messages and AI conversations are never stored there, and other people's posts are never sent to AI. Delete your account and all your posts in the app (Me → 같이 읽는 사람들 → 계정 삭제) or by emailing the developer address on the Google Play listing; requests are handled within 7 days. The "remove ads" purchase is not available yet; when it arrives, section 8 applies. No analytics or precise location. The app is for ages 14 and up. Community rules: <a href="rules.html">rules.html</a>.</p>
 </main>
 </body>
 </html>
