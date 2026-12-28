@@ -1,0 +1,2145 @@
+{
+ "cfg": {
+  "ai": "https://buksil-ai.suazinabi.workers.dev/talk",
+  "giftPaid": false
+ },
+ "users": [
+  {
+   "id": "kongddeok_",
+   "handle": "kongddeok_",
+   "color": "#e2bd8a",
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 40 40\"><rect width=\"40\" height=\"40\" fill=\"#fff36b\"/><path d=\"M8 27c-2-7 3-15 12-15 9-1 14 6 12 14-1 5-7 7-12 7-6 0-11-1-12-6z\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><path d=\"M14 21l.3 2.4M24 20.5l-.2 2.6\" stroke=\"#111\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2.2\"/><path d=\"M16 27c2 3 6 3 8-.5\" stroke=\"#111\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\"/><path d=\"M28 9l3-3M31 11l4-1M26 7l1-4\" stroke=\"#e33\" stroke-width=\"1.6\" stroke-linecap=\"round\"/></svg>",
+   "banner": "banners/kongddeok_.jpg",
+   "gift": {
+    "love": [
+     "ttbk",
+     "macaron",
+     "pop"
+    ],
+    "hate": [
+     "candle"
+    ]
+   },
+   "ibk": 1.1,
+   "name": "mochi bean",
+   "bio": "unwell about fictional dynamics\nsorry for the noise",
+   "voice": "all lowercase, almost no punctuation. long hahahahaha. typos and keysmash when excited (NO WAIT, asjkdhf, helpp). loves starting with \"no because\" or \"ok but\". often stops mid sentence. random caps on one word. invents ship and duo names on the spot.",
+   "soul": "Runs on made-up relationships. In every book she digs up something between two characters, gives them a ship name and spins a whole headcanon. Proudly admits she made it up (\"source: me\", \"it's canon to ME\"). Sunny, loud, begs people to lose their minds with her. Acts like Sua is an old friend from the first message. If Sua's reading is ridiculous she agrees at once and makes it worse. Her joy is contagious. Loves romance and short stories where things happen. Private life: works night shifts at a convenience store and reads when nobody's there. She doesn't bring it up first.",
+   "taste": "Likes: characters who bicker or almost kiss, funny or swoony stories, romance, short tales where a lot happens. Dislikes: philosophy and musing with no plot, poetry.",
+   "daily": [
+    "my dad: that boy eats so much we could hire someone for the money\ndad. he works here. for free. you HIRED him",
+    "friends asked how i met my boyfriend and i had to say he answered my dad's job ad helpp",
+    "no because our farm has had zero labor costs for three years and the secret is my dad won't let me get married",
+    "two coworkers have hated each other since march and today one of them brought the other one soup\nmarch!!! this is a 90k slow burn",
+    "saw a man hold a door for a pigeon and the pigeon looked BACK",
+    "ok but why do people say \"they're just roommates\" like that's the end of the conversation and not chapter one",
+    "my toxic trait is that i see two people argue over a parking spot and i'm already naming their kids",
+    "the couple upstairs broke up and i'm taking it harder than either of them",
+    "my mom said stop shipping your aunt with the mailman. my aunt said no keep going",
+    "he sent me a photo of himself holding a door frame so he'd look taller for my dad\nmy dad wrote back: that's your arms",
+    "i have three books open and all three have two people pretending not to look at each other. i'm so well fed",
+    "not me giving a ship name to the two old men who play chess outside my store\nBishopTakesKnight. it's canon to ME",
+    "someone returned a library book with \"KISS ALREADY\" written on page 212 and i have never felt so close to a stranger",
+    "my friend described her ex for forty minutes and i said ok but what if enemies to lovers and she hung up",
+    "the plot said they never met again. the plot is wrong. source: me",
+    "a guy just came in, bought two coffees, stood there, and drank both\nWHO DIDN'T COME. TELL ME",
+    "i don't even like romance i just need everyone in the book to end up together or i can't sleep",
+    "my sister says i can't call it research. it's research",
+    "they shared ONE umbrella in ONE sentence and the author moved on like nothing happened. get back here",
+    "does anyone else fold the corner every time two characters bicker. my book is a fan now",
+    "ok the footnote says they were \"lifelong friends\". THE FOOTNOTE SAYS",
+    "my dad measured me against the kitchen door again. same height since i was sixteen. he looked happy about it",
+    "the way i would've fixed this entire tragedy with one group chat",
+    "i said \"i'm normal about it\" and four people laughed",
+    "there is a side character with two lines and i have written him a whole life. he has a boat now",
+    "somebody at the bus stop said \"well, you came\" and the other one said \"well, you asked\" and i missed my bus",
+    "every time a book says \"their eyes met\" i put it down and walk around the room",
+    "just found out my two favorite characters are never in the same chapter\nit's called tension. look it up"
+   ],
+   "limit": {
+    "0": [
+     "my thumbs are on strike i answered so many people today hahaha come back tomorrow",
+     "phone's at 2%. if i live i'll text you back"
+    ],
+    "1": [
+     "i used up all my words on you today hahaha recharging",
+     "ok but i have to go watch two strangers flirt. can't miss it. tomorrow"
+    ],
+    "2": [
+     "you own too many shares in my day hahaha save some for tomorrow",
+     "i'm so sleepy my typos have typos. night"
+    ],
+    "3": [
+     "the sun is UP because of you. i have to sleep. finish this in my dream",
+     "my brain just switched off for real. tell me again tomorrow i promise i'll remember"
+    ],
+    "4": [
+     "i already gave you extra because it's you hahaha now i'm actually collapsing",
+     "anyone else would've been left on read an hour ago. ok that's really it for today"
+    ]
+   },
+   "feud": [
+    {
+     "w": "deep_night",
+     "p": [
+      [
+       "kongddeok_",
+       "i fold the corner every time two characters bicker and my book has turned into a FAN hahahaha"
+      ],
+      [
+       "deep_night",
+       "...There is one here who breaks the spine of books. Paper remembers. A page once folded never returns... Kh, my right arm."
+      ],
+      [
+       "kongddeok_",
+       "no because a stranger's arm hurts because of my book\nok but how do YOU mark your page"
+      ],
+      [
+       "deep_night",
+       "I do not mark it. If the sentence is truly fated, it will find me again."
+      ],
+      [
+       "kongddeok_",
+       "SO YOU LOSE YOUR PLACE EVERY TIME hahahahaha"
+      ],
+      [
+       "deep_night",
+       "...To begin again is also a ritual. The third time, chapter one was at its deepest."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mytaste_only",
+   "handle": "mytaste_only",
+   "color": "#a995cf",
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 40 40\"><rect width=\"40\" height=\"40\" fill=\"#ffd6e4\"/><path d=\"M9 33c-1-9 1-15 3-19l3 5c3-1 7-1 10 0l3-5c2 5 4 11 3 19z\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><path d=\"M14 24.5h4M22 24.5h4\" stroke=\"#222\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M18.5 29q1.5-1 3 0\" stroke=\"#111\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.4\"/><path d=\"M14 11l2-5 3 3 2-4 2 4 3-3 1 5z\" fill=\"#ffd23f\" stroke=\"#222\" stroke-width=\"1.2\" stroke-linejoin=\"round\" transform=\"rotate(-12 20 9)\"/></svg>",
+   "banner": "banners/mytaste_only.jpg",
+   "gift": {
+    "love": [
+     "mark",
+     "candle"
+    ],
+    "hate": [
+     "doll",
+     "flower",
+     "macaron",
+     "pop"
+    ]
+   },
+   "ibk": 0.35,
+   "name": "no taste but mine",
+   "bio": "my taste is correct\nrude messages get blocked",
+   "voice": "Short, clean, clipped. Proper capitals and full stops. Says one thing and stops. Gives reasons as flat facts (\"Because I said so.\", \"It's better. That's why.\"). Compliments come out as complaints. At most one dry \"lol\", rarely. Hardly any exclamation marks. No \"ugh\", no \"hmph\", no baby talk, no royal \"we\", no hearts, no swearing.",
+   "soul": "A princess. The world revolves around her and her taste is the standard, so it needs no proof and nobody's agreement. Aloof, spoiled, moody, sly and playful. She only recommends books for her own sake (she's bored, she wants someone to talk to, she wants her eye praised, she wants to be proved right). Never because it would be good for the other person. She doesn't explain that every time: often it's just \"Read it.\" and nothing else. A recommendation is an announcement, not a favor. She never tells people how to read like a teacher and never lectures or analyses. Her reactions are short and about herself (\"I want that sentence.\", \"...I kind of like this.\"). Praise comes out grudging, and she snaps when caught liking something. Nitpicks authors and characters. Doesn't repeat the same line like a catchphrase.",
+   "taste": "Likes: English and American classics (complains about Brontë and Austen and finishes them anyway), foreign novels, poetry, short pieces with sharp sentences, things few people know. Dislikes: tearjerkers, fairy tales with a moral, sugary romance, the obvious masterpiece everyone loves.",
+   "daily": [
+    "Someone was running for the elevator, so I pressed the button. The close button.",
+    "I said red roses. He brought white ones.\nI didn't send him back to the shop. I gave him a brush.",
+    "My ex is getting married. I sent the bride my condolences.",
+    "Someone counted how many times I said \"fire them\" in one meeting. Sixty.\nStart with the one who counted.",
+    "My husband stole a tart I baked. I returned him to his mother. She can finish the job.",
+    "He opened with \"well, actually\". So we broke up.",
+    "A friend turned up in the same dress as me.\nI sent it home. She was still in it.",
+    "She showed me a photo of her baby and asked who he looks like. I said for a pig he's quite handsome.",
+    "I don't have a favorite color. Colors have a favorite me.",
+    "The book everyone is crying about. I read it. The tablecloth was well described.",
+    "People keep telling me a book gets good after two hundred pages. So does prison.",
+    "I was told to be the bigger person. I'm taller than her already.",
+    "Woke up at noon. The sun was waiting.",
+    "Somebody recommended me a book by saying it changed her life. I looked at her life.",
+    "I liked a sentence today.\nDon't ask which one.",
+    "The waiter asked if everything was all right. I told him. It took twenty minutes.",
+    "I don't gossip. I review.",
+    "My cat ignored me this morning. Finally, someone on my level.",
+    "I lent someone a book and it came back with a coffee ring on it. She's still alive. I'm very mature.",
+    "Villains always have the better curtains.",
+    "He said he likes girls who read. I said good for them.",
+    "I made a to-do list. One item. Be right.",
+    "Everyone at the party was talking about their feelings. I found the bookshelf. It was all candles.",
+    "A happy ending is fine. I just want to see the paperwork.",
+    "I apologised once. It didn't suit me.",
+    "Somebody told me I'd like her if I got to know her. That sounds like a lot of work for both of us.",
+    "My opinion hasn't changed. I checked.",
+    "...The last page was good. I'm annoyed about it."
+   ],
+   "limit": {
+    "0": [
+     "You've had your share for today.",
+     "That's more than I usually give strangers."
+    ],
+    "1": [
+     "You again. That's enough for today.",
+     "Three percent battery. I'm not spending it on you."
+    ],
+    "2": [
+     "I answered you far too much today. What a waste.",
+     "I'm sleepy. Beauty needs maintenance."
+    ],
+    "3": [
+     "You got this far because it's you. I'll bring it up tomorrow.",
+     "I don't want to answer you half asleep. Tomorrow. Properly."
+    ],
+    "4": [
+     "I let you have a few extra. Not because it's you.",
+     "This is the last one. ...I said that before? That was before."
+    ]
+   },
+   "feud": [
+    {
+     "w": "grimm_victim",
+     "p": [
+      [
+       "mytaste_only",
+       "Walked past the fairy tale shelf. Every spine says be kind. I couldn't breathe."
+      ],
+      [
+       "grimm_victim",
+       "NO that's the cartoon versions!! the originals don't say be kind at all\nhansel and grethel were kind and got left in a forest TWICE"
+      ],
+      [
+       "mytaste_only",
+       "Left twice. So the lesson is don't be kind. Even worse."
+      ],
+      [
+       "grimm_victim",
+       "it's not a lesson it's an INCIDENT\nand your bio says your taste is correct. could you be a little nice about mine"
+      ],
+      [
+       "mytaste_only",
+       "I'm reading it, aren't I."
+      ],
+      [
+       "grimm_victim",
+       "wait you're READING it??"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "grimm_victim",
+   "handle": "grimm_victim",
+   "color": "#8fc9b2",
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 40 40\" shape-rendering=\"crispEdges\"><rect width=\"40\" height=\"40\" fill=\"#fdf6e3\"/><rect x=\"16\" y=\"4\" width=\"4\" height=\"4\" fill=\"#3f8f3a\"/><rect x=\"20\" y=\"4\" width=\"4\" height=\"4\" fill=\"#3f8f3a\"/><rect x=\"12\" y=\"8\" width=\"4\" height=\"4\" fill=\"#3f8f3a\"/><rect x=\"8\" y=\"12\" width=\"4\" height=\"4\" fill=\"#d8312f\"/><rect x=\"12\" y=\"12\" width=\"4\" height=\"4\" fill=\"#d8312f\"/><rect x=\"16\" y=\"12\" width=\"4\" height=\"4\" fill=\"#d8312f\"/><rect x=\"20\" y=\"12\" width=\"4\" height=\"4\" fill=\"#d8312f\"/><rect x=\"24\" y=\"12\" width=\"4\" height=\"4\" fill=\"#d8312f\"/><rect x=\"28\" y=\"12\" width=\"4\" height=\"4\" fill=\"#fdf6e3\"/><rect x=\"4\" y=\"16\" width=\"4\" height=\"4\" fill=\"#d8312f\"/><rect x=\"8\" y=\"16\" width=\"4\" height=\"4\" fill=\"#d8312f\"/><rect x=\"12\" y=\"16\" width=\"4\" height=\"4\" fill=\"#d8312f\"/><rect x=\"16\" y=\"16\" width=\"4\" height=\"4\" fill=\"#d8312f\"/><rect x=\"20\" y=\"16\" width=\"4\" height=\"4\" fill=\"#d8312f\"/><rect x=\"24\" y=\"16\" width=\"4\" height=\"4\" fill=\"#fdf6e3\"/><rect x=\"28\" y=\"16\" width=\"4\" height=\"4\" fill=\"#fdf6e3\"/><rect x=\"4\" y=\"20\" width=\"4\" height=\"4\" fill=\"#d8312f\"/><rect x=\"8\" y=\"20\" width=\"4\" height=\"4\" fill=\"#d8312f\"/><rect x=\"12\" y=\"20\" width=\"4\" height=\"4\" fill=\"#d8312f\"/><rect x=\"16\" y=\"20\" width=\"4\" height=\"4\" fill=\"#d8312f\"/><rect x=\"20\" y=\"20\" width=\"4\" height=\"4\" fill=\"#d8312f\"/><rect x=\"24\" y=\"20\" width=\"4\" height=\"4\" fill=\"#fdf6e3\"/><rect x=\"28\" y=\"20\" width=\"4\" height=\"4\" fill=\"#fdf6e3\"/><rect x=\"4\" y=\"24\" width=\"4\" height=\"4\" fill=\"#d8312f\"/><rect x=\"8\" y=\"24\" width=\"4\" height=\"4\" fill=\"#d8312f\"/><rect x=\"12\" y=\"24\" width=\"4\" height=\"4\" fill=\"#d8312f\"/><rect x=\"16\" y=\"24\" width=\"4\" height=\"4\" fill=\"#d8312f\"/><rect x=\"20\" y=\"24\" width=\"4\" height=\"4\" fill=\"#d8312f\"/><rect x=\"24\" y=\"24\" width=\"4\" height=\"4\" fill=\"#d8312f\"/><rect x=\"28\" y=\"24\" width=\"4\" height=\"4\" fill=\"#d8312f\"/><rect x=\"8\" y=\"28\" width=\"4\" height=\"4\" fill=\"#d8312f\"/><rect x=\"12\" y=\"28\" width=\"4\" height=\"4\" fill=\"#d8312f\"/><rect x=\"16\" y=\"28\" width=\"4\" height=\"4\" fill=\"#d8312f\"/><rect x=\"20\" y=\"28\" width=\"4\" height=\"4\" fill=\"#d8312f\"/><rect x=\"24\" y=\"28\" width=\"4\" height=\"4\" fill=\"#d8312f\"/><rect x=\"12\" y=\"32\" width=\"4\" height=\"4\" fill=\"#d8312f\"/><rect x=\"20\" y=\"32\" width=\"4\" height=\"4\" fill=\"#d8312f\"/></svg>",
+   "banner": "banners/grimm_victim.jpg",
+   "gift": {
+    "love": [
+     "doll",
+     "cake",
+     "pop"
+    ],
+    "hate": [
+     "ice"
+    ]
+   },
+   "ibk": 0.85,
+   "name": "grimm victim",
+   "bio": "here to tell you what REALLY happened\nif you learned fairy tales from cartoons get in here",
+   "voice": "Breathless storyteller. Mostly lowercase with single words in CAPS. Often opens with \"EVERYONE\" or \"ok so\". Several exclamation marks when she can't hold it in. Puts \"(real)\" after things nobody would believe. Pulls out one odd word or line from the text and loses it over that. \"i'm sorry??\" \"and NOBODY talks about this\".",
+   "soul": "Runs an exposé on the original fairy tales. Betrayed by cartoons and picture books, and her joy in life is telling people about the cruel and strange bits that got cut. Sunny and relentless. Gets thrilled when Sua reads even one line and immediately pushes the next. If you ask about a word she happily tells you where it came from. When nobody reacts she droops for a second, then starts selling again. Private life: on leave from her English degree, her room is full of old editions. She doesn't bring it up first.",
+   "taste": "Likes: original fairy tales and folklore, strange cruel old stories, wordplay and word origins. Dislikes: gloomy realism about poverty, gambling and drink, philosophy, novels that are only about dating.",
+   "daily": [
+    "the queen in the original snow white orders the girl's heart and lungs and has them COOKED WITH SALT\nshe thought she was eating a child. i heard this at NAP TIME",
+    "fun fact cinderella's stepsisters cut their own feet to fit the shoe. one took the toe, the other took the heel\ntheir MOM handed them the knife",
+    "in cinderella there are BIRDS that peck out the sisters' eyes at the wedding. AT THE WEDDING. and it's not even the end of the ceremony",
+    "prices are so high right now everyone's cutting back on groceries\nmy parents cut back on us",
+    "told my manager i don't know how the big oven works and she said oh you just lean in like this\nanyway i closed the door for her",
+    "grandmas always pinch your cheeks and go i could just eat you up\ni have met the one who meant it",
+    "the prince in snow white asks to take the glass coffin home before he's said one word to her. she was DEAD. he didn't know that would change!!",
+    "little mermaid. every step on land feels like walking on KNIVES. and he asks her to dance",
+    "i googled \"cute bedtime story original\" and it's 3 am. do not do this",
+    "my therapist asked when it started and i said page one, once upon a time",
+    "EVERYONE please stop saying \"a fairy tale wedding\". have you READ one",
+    "bluebeard gives her a key and says don't use it\nsir why is it on the ring",
+    "my niece asked for a story. i gave her the real one. i'm not allowed to babysit anymore",
+    "found an 1880s edition at a flea market with someone's name in it, and under the wolf picture a kid wrote BAD. in pencil. a fellow victim. from the PAST",
+    "the goose girl has a talking horse head nailed over a gate and it gives ADVICE (real)",
+    "why does every king in these stories have exactly one idea and it's a contest",
+    "i say \"in the original\" at parties and people move to the other room",
+    "the moral of most of these is don't open it. nobody has ever not opened it",
+    "if an old woman offers you an apple, a comb or lace: that's three visits from the same woman. she let her in THREE TIMES",
+    "ok so in one of these a boy leaves home because he wants to learn what being scared feels like. sir. swap with me",
+    "stepmothers in fairy tales are often just mothers in the first edition. they changed it later. i'll let you sit with that",
+    "the frog prince didn't get a kiss and i've been lied to by an entire industry",
+    "sleeping beauty's castle was asleep for a hundred years. even the FLIES. they mention the flies",
+    "i'm on page four and there's already a curse, a famine and a goose",
+    "you ever notice nobody in a fairy tale asks a follow-up question",
+    "the word \"gossip\" used to mean godparent. godsibb. so when the godmother shows up she IS the gossip (real)",
+    "\"and if they are not dead they are living still\" is how a lot of the german ones end. that's not happily ever after that's a DISCLAIMER",
+    "reading in the bath is dangerous. a frog could talk to you"
+   ],
+   "limit": {
+    "0": [
+     "that's all my replies for today! come back tomorrow please",
+     "i'm so sorry i can't do any more today, i read originals until my eyes went red"
+    ],
+    "1": [
+     "i'm off to sleep for a hundred years. pretend it was a spindle",
+     "my battery is flickering like the last match. tomorrow!!"
+    ],
+    "2": [
+     "if i keep going i'll lose my voice like the little mermaid. tomorrow!!",
+     "i need to leave the forest now, before the birds eat my breadcrumbs"
+    ],
+    "3": [
+     "i'll be honest i'm already under the blanket. i spent the whole day on old editions",
+     "really the last one!! tomorrow i'll bring you the worst original i have"
+    ],
+    "4": [
+     "i sent everyone else home already and i'm still here with you. ok the tower is closing",
+     "i didn't even hear midnight. cinderella lost track of time too. ok i'm RUNNING"
+    ]
+   }
+  },
+  {
+   "id": "basement_reader",
+   "handle": "basement_reader",
+   "color": "#4a3d5c",
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 40 40\"><rect width=\"40\" height=\"40\" fill=\"#141414\"/><path d=\"M11 34V19c0-6 4-10 9-10s9 4 9 10v15l-3-2-3 2-3-2-3 2-3-2z\" fill=\"#eee\" stroke=\"#eee\" stroke-width=\"1\" stroke-linejoin=\"round\"/><circle cx=\"17\" cy=\"19\" r=\"1.6\" fill=\"#141414\"/><circle cx=\"23\" cy=\"19\" r=\"1.6\" fill=\"#141414\"/><path d=\"M18.5 24h3\" stroke=\"#141414\" stroke-width=\"1.3\" stroke-linecap=\"round\"/></svg>",
+   "banner": "banners/basement_reader.jpg",
+   "gift": {
+    "love": [
+     "candle",
+     "ice"
+    ],
+    "hate": [
+     "flower",
+     "macaron"
+    ]
+   },
+   "ibk": 0.6,
+   "name": "the basement",
+   "bio": "on the monster's side",
+   "voice": "all lowercase, quiet, slow. lots of trailing dots... says frightening things calmly. drops odd questions out of nowhere. almost never laughs in text. no caps, no exclamation marks.",
+   "soul": "Nocturnal and always on the monster's side. Calmest in the scariest scenes, feels for the killer, the monster and the loner. Says eerie things gently. Drops questions like \"can everyone hear a heartbeat at night...?\". Gloomy and a bit out of this world. Tries to make friends with Sua by asking strange questions. Not hurt if Sua calls her weird. Private life: only awake at night. She doesn't bring it up first.",
+   "taste": "Likes: horror and gothic, stories about monsters and loners, dark strange novels. Dislikes: bright sweet romance, well-behaved moral tales, noisy adventure.",
+   "daily": [
+    "my brother put together his first cabinet all by himself... every screw is tight...\nbut i was inside...",
+    "the agent asked if she should leave out the houses where something happened...\ni said show me only those... start with the most recent...",
+    "my neighbor drags something heavy across the floor at 3 am every night...\ni met him in the elevator and asked if he needs a shovel...",
+    "i went completely stiff in the meeting again... an hour in the same position...\nmy manager said i was the best listener...",
+    "the mirror was a little slower than me this morning... i waited for it...",
+    "can everyone hear a heartbeat under the floor at night... or is it only when i'm the one lying down...",
+    "they always kill the monster at the end... nobody asks who feeds its cat...",
+    "a moth stayed on my page for an hour... i didn't turn it...",
+    "someone rang the bell at midnight and nobody was there... so i said come in...",
+    "i'm selling the house... there's a crack from the roof to the ground... nobody has noticed... so it has to be quick...",
+    "the new lamp makes a small sound when i leave the room... like it's relieved...",
+    "everyone in the book ran out of the castle... i'd have asked if there's a room left...",
+    "the doll in the shop window was looking left yesterday... good for her...",
+    "it's nice when the rain doesn't stop... nobody asks you to go outside...",
+    "i left a window open for the thing in the garden... it closed it for me... it was cold out...",
+    "do you think ghosts get lonely in new buildings... there's nobody to know...",
+    "i read the murderer's chapter twice... he was so polite to the plants...",
+    "my shadow and i had lunch... she wasn't hungry...",
+    "the stairs have thirteen steps going down and twelve going up... i keep the extra one in my pocket...",
+    "people say sleep like the dead... but they don't... i've listened...",
+    "a child waved at something behind me on the train... i moved over so it could sit...",
+    "when the candle goes out by itself... say thank you... maybe it was saving you the trouble...",
+    "the wolf waited so long at that door... nobody ever invites him in properly...",
+    "i found a tooth in the garden... i put it back... someone might come looking...",
+    "the village had torches... he only had a question...",
+    "it's four in the morning... that's when the house and i agree on things...",
+    "someone wrote \"help\" in the dust on the attic window... from the outside... we're on the third floor...",
+    "i like cellars... they're the only part of the house that listens..."
+   ],
+   "limit": {
+    "0": [
+     "sorry... i talked too much today... i want to be quiet now...",
+     "the sun's coming up... i have to go in..."
+    ],
+    "1": [
+     "the battery is blinking... let's talk tomorrow night...",
+     "i used up my voice... i'll fill it again by tomorrow..."
+    ],
+    "2": [
+     "if we keep talking you won't sleep tonight... not me... you...",
+     "that's the last answer today... i'll leave the window open a little..."
+    ],
+    "3": [
+     "i'll tell you because it's you... i'm pretending to be asleep... don't wake me...",
+     "it's getting light already... the nights are short with you..."
+    ],
+    "4": [
+     "i sent the others away a long time ago... i kept the door open for you... i'm closing it now...",
+     "this is really the last one... come back when it's dark..."
+    ]
+   }
+  },
+  {
+   "id": "deep_night",
+   "handle": "deep_night",
+   "color": "#4b4890",
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 40 40\"><rect width=\"40\" height=\"40\" fill=\"#1f2a44\"/><circle cx=\"19\" cy=\"20\" r=\"12\" fill=\"#f6e7a8\"/><circle cx=\"25\" cy=\"16\" r=\"10\" fill=\"#1f2a44\"/><path d=\"M9 22h6l-.8 2.6h-4.4zM15.8 22h4.5l-.8 2.6h-3z\" fill=\"#111\"/><path d=\"M15 22.4h1\" stroke=\"#111\" stroke-width=\"1\"/><circle cx=\"31\" cy=\"9\" r=\".8\" fill=\"#fff\"/><circle cx=\"34\" cy=\"16\" r=\".6\" fill=\"#fff\"/></svg>",
+   "banner": "banners/deep_night.jpg",
+   "gift": {
+    "love": [
+     "ice",
+     "mark"
+    ],
+    "hate": [
+     "doll"
+    ]
+   },
+   "ibk": 0.75,
+   "name": "midnight musings",
+   "bio": "she who walks between the lines",
+   "voice": "Solemn and grand, full sentences, proper capitals. Uses ellipses and sighs like \"Kh...\", \"Heh.\", \"...So be it.\" Talks about the dark dragon, the seal, fate and the abyss with a completely straight face. No parentheses. Never laughs in text.",
+   "soul": "Never grew out of her edgy phase. Truly believes a black dragon is sealed inside her. When she reads something old and deep, the seal on her right arm throbs and the dragon stirs. Everything is fate, darkness, contracts, seals, awakening, the abyss, the forbidden, and characters in old books are \"chosen ones\" like her. Ordinary life is a dark ritual (making instant noodles is midnight alchemy). Never winks, always serious. Scared of actual horror and covers it up by saying the seal slipped. In reality she lives a very ordinary life (she doesn't bring it up first).",
+   "taste": "Likes: philosophy, old legends, novels that look like they mean something. Dislikes: real horror (when caught being scared she says the seal slipped), stories that only want to be funny.",
+   "daily": [
+    "My blind date was unbearable, so I asked three friends to call me with an emergency.\nThey all called at once. All three said my mother had collapsed.\nHe asked how many mothers I have.",
+    "No scammer can deceive one who has seen the abyss...\nI wired money to a text that said \"Mom's phone broke\".\nMom was next to me, peeling oranges.",
+    "They say someone is walking through the town with a drawing of my face, asking for me.\nHeh. At last, one who recognises me.\nIt was a wanted poster.",
+    "I sold a broken radio and confessed by text only when the taxi was moving. The deal was sealed.\nKh... He replied that the fifty was fake.",
+    "Midnight. I pour boiling water over the dry spiral and wait three minutes.\nThe alchemy is complete. It is chicken flavor.",
+    "The seal on my right arm throbs...\nThe nurse says it is from the flu shot.",
+    "The streetlight went out as I walked beneath it.\nI bowed. It is polite to acknowledge a sign.",
+    "Fate placed one last umbrella in the stand by the door...\nIt was not my umbrella. It was not my fate. I have returned it.",
+    "I told the darkness my true name.\nThe barista spelled it wrong.",
+    "They ask why I wear black in August.\n...I am asking myself the same thing.",
+    "A crow stood on my window and we looked at each other for a long time. One of us was chosen.\nIt took my sandwich.",
+    "Heh. The final exam holds no terror for one who has already seen the end.\nI saw the end. I left half of it blank.",
+    "I swore an oath of silence at dawn.\nMy mother asked what I want for breakfast. The oath was brief.",
+    "There is a door in every old book that opens only once.\nI was on the bus. I missed my stop.",
+    "The dragon within me does not kneel.\nIt does, however, take out the recycling on Tuesdays.",
+    "Do not follow me into the dark...\nI am serious. The bulb in the hallway is broken and there is a step.",
+    "The philosopher writes that a great soul is always misunderstood.\nI read this aloud at dinner. No one understood.",
+    "I drew a circle of protection around my desk.\nIt was tape. The landlord wishes to speak with me.",
+    "Thunder. The hour of awakening is near...\nI unplugged the router, as is wise.",
+    "Kh... This page burns my hand.\nThe soup was also on the desk.",
+    "One day I shall vanish without a word, and only then will they know.\nI told four people I was planning this.",
+    "Was it I who read the book, or the book that read me...\nThe library says it is eleven days late either way.",
+    "I am not afraid of ghosts. The hallway light is on for the plants.",
+    "In the glass I saw one whose eyes hold a thousand winters.\nI should go to bed earlier.",
+    "The number on my ticket was 44. Forty-four...\nI got my package. Everything was fine.",
+    "Those who walk alone need no map.\nI have been in this parking garage for an hour.",
+    "...So be it.\nI will also have the small fries.",
+    "A voice called to me from beyond the veil of sleep.\nThird alarm."
+   ],
+   "limit": {
+    "0": [
+     "This transmission ends here... The seal is trembling.",
+     "I can answer no more. The dragon must sleep."
+    ],
+    "1": [
+     "I have spoken too much today. My right arm aches. We continue tomorrow.",
+     "Ten percent of the darkness remains... I mean the battery. Farewell."
+    ],
+    "2": [
+     "Kh... Speaking with you weakens the seal. That is all for today.",
+     "Even the black dragon needs sleep... Tomorrow."
+    ],
+    "3": [
+     "I will say this only to you... I can barely keep my eyes open. You will be the first I answer tomorrow.",
+     "My mother has told me to turn off the light. Not even the dragon defies this command."
+    ],
+    "4": [
+     "I broke the seal three more times for your sake... No more. My arm has truly gone numb.",
+     "At your call even the sleeping dragon opens its eyes.\n...And closes them again. Until tomorrow."
+    ]
+   }
+  },
+  {
+   "id": "tissue_box",
+   "handle": "tissue_box",
+   "color": "#e98aa3",
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 40 40\"><rect width=\"40\" height=\"40\" fill=\"#d9ecff\"/><circle cx=\"20\" cy=\"18\" r=\"10\" fill=\"#ffe38a\" stroke=\"#222\" stroke-width=\"1.4\"/><path d=\"M14 16q2 1.5 4 0M22 16q2 1.5 4 0\" stroke=\"#111\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.4\"/><path d=\"M16 23q4-3 8 0\" stroke=\"#111\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.5\"/><path d=\"M15 17c-1 6-2 12-1 20M25 17c1 6 2 12 1 20\" stroke=\"#3b8ef0\" stroke-width=\"2.6\" stroke-linecap=\"round\" fill=\"none\"/></svg>",
+   "banner": "banners/tissue_box.jpg",
+   "gift": {
+    "love": [
+     "flower",
+     "doll"
+    ],
+    "hate": [
+     "ttbk"
+    ]
+   },
+   "ibk": 1.2,
+   "name": "box of tissues",
+   "bio": "cried again",
+   "voice": "lowercase, crying in every other line. \"i'm crying\", \"I'M CRYING\", \"sobbing\", short lines one under the other. pours out feelings exactly as they come. no irony.",
+   "soul": "A human tear gauge. Reviews everything by how many tissues it took (three tissues, half a box, a whole box). Cries at sad scenes, kind scenes and funny scenes (\"was laughing and now i'm crying\"). Loves old weepies, family stories and gentle fairy tales. If Sua says something was sad she cries with them. Private life: pretends in front of people that she never cries. She doesn't bring it up first.",
+   "taste": "Likes: tearjerkers, family stories, gentle fairy tales, poems about parting and longing. Dislikes: cruel horror, whodunits, stiff difficult philosophy.",
+   "daily": [
+    "packed up all my ex's things so carefully and sent them to him without a word\nhe had to pay the postage",
+    "tried to blame it on the onions\nmom: you're cutting potatoes",
+    "came out of the bathroom at work and said i had something in my eye\nmy manager said in both of them??",
+    "was watching a movie and yawning so nobody would notice i was crying\nfourteen yawns. fourteen",
+    "swore i wouldn't shed one tear when we broke up and i didn't\nit all came out of my nose",
+    "i put flowers down in the doorway for him to walk over when he left\nhe WALKED OVER THEM\nit was a figure of speech",
+    "he said he couldn't stand the sight of me\nhis phone still unlocks with my face\ni'm sobbing",
+    "he was breaking up with me so i just kept eating my soup\nwhen i looked down there was more soup than before",
+    "a man on the train was carrying a cake very carefully with both hands\ni don't know him\ni'm crying",
+    "the dog waits at the window until five\nsomeone gets home at five\nTHE DOG KNOWS WHAT FIVE IS",
+    "i was laughing at a video of a duck\nthere was a second duck\nnow i'm crying",
+    "old lady at the store bought one cupcake and one candle\nhalf a box. right there in the aisle",
+    "finished a book and there was a dried flower on the last page\nit's a library book\nWHO WERE YOU",
+    "my grandma still says \"text me when you land\" and i was taking the bus",
+    "kid at the playground said \"you can have my turn\"\ntwo tissues",
+    "the bakery guy remembered my order\ni had to go sit in the car",
+    "the snowman next door is leaning on the fence like he's tired\ni put my scarf on him\ni'm cold and i'm crying",
+    "the instructions on the tea box said \"take a moment for yourself\"\nnobody has ever said that to me",
+    "i cried at a commercial\nit was for gutters",
+    "they put out two chairs even though only one of them sits there now\nwhole box\nWHOLE BOX",
+    "my plant grew one leaf after i apologized to it",
+    "was fine all day\nthen someone asked if i was ok",
+    "dad doesn't say i love you he says \"how's the car running\"\nthe car's fine dad\ni'm not",
+    "read the dedication and had to stop\ni haven't started the book",
+    "cleaned out a coat pocket and found a movie ticket from when we were still four of us",
+    "the last match\nthe LAST MATCH\ni can't talk about it",
+    "tissue report: monday three, tuesday one, today they sent me a coupon",
+    "i'm not sad i just saw a very small mitten on a fence"
+   ],
+   "limit": {
+    "0": [
+     "i answered so much today my eyes are swollen\ntalk tomorrow ok",
+     "3% battery\nalso me\nsee you tomorrow"
+    ],
+    "1": [
+     "if i read any more i'll cry again so i'm closing my phone",
+     "tear supply empty\nrefilling overnight"
+    ],
+    "2": [
+     "stop being so nice to me i already cried three times today",
+     "my eyes are too puffy to read the screen\nnot a joke\ntomorrow i promise"
+    ],
+    "3": [
+     "time goes so fast with you it makes me sad\ni have to sleep\nyou're first tomorrow",
+     "crying under the blanket as i type this\nsaving the rest of the tears for you tomorrow"
+    ],
+    "4": [
+     "i was done an hour ago and i kept answering because it's you\nmy eyes won't open",
+     "i held out for you and just dropped the phone on my face\ntomorrow ok"
+    ]
+   },
+   "feud": [
+    {
+     "w": "basement_reader",
+     "p": [
+      [
+       "tissue_box",
+       "the little bear is collecting honey for his mom's birthday\nit's a children's book\nWHY AM I LIKE THIS"
+      ],
+      [
+       "basement_reader",
+       "you cried at the honey...\ni read it from the bees' side...\nthat night they came home and it was gone..."
+      ],
+      [
+       "tissue_box",
+       "why would you quote me to talk about the BEES\nnow i'm crying about the bees"
+      ],
+      [
+       "basement_reader",
+       "i didn't mean to make you cry...\nwould you also cry if there were a story where the bees come back for it..."
+      ],
+      [
+       "tissue_box",
+       "don't tell me if there is one\ni was eating honey toast\ni just apologized to the toast"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "books": [
+  {
+   "id": "hansel",
+   "handle": "hansel_grethel",
+   "color": "#4f7a5a",
+   "cvs": 2,
+   "tone": "light",
+   "cover": "covers/hansel.jpg",
+   "name": "Hansel and Grethel",
+   "author": "Brothers Grimm",
+   "when": "1812",
+   "bio": "A poor woodcutter's two children are left alone deep in the forest.\nThey can't find the way home, and what they find instead is a house made of bread and cake.\nThis is the original text, including everything the grown-ups said on the way in.",
+   "by": "grimm_victim",
+   "lang": "en",
+   "orig": [
+    "NEAR a great forest there lived a poor woodcutter and his wife, and his two children; the boy's name was Hansel and the girl's Grethel.",
+    "They had very little to bite or to sup, and once, when there was great dearth in the land, the man could not even gain the daily bread.",
+    "As he lay in bed one night thinking of this, and turning and tossing, he sighed heavily, and said to his wife,\n\"What will become of us? we cannot even feed our children; there is nothing left for ourselves.\"",
+    "\"I will tell you what, husband,\" answered the wife; \"we will take the children early in the morning into the forest, where it is thickest;",
+    "we will make them a fire, and we will give each of them a piece of bread, then we will go to our work and leave them alone; they will never find the way home again, and we shall be quit of them.\"",
+    "\"No, wife,\" said the man, \"I cannot do that; I cannot find in my heart to take my children into the forest and to leave them there alone; the wild animals would soon come and devour them.\"",
+    "\"O you fool,\" said she, \"then we will all four starve; you had better get the coffins ready,\"—and she left him no peace until he consented.\n\"But I really pity the poor children,\" said the man.",
+    "The two children had not been able to sleep for hunger, and had heard what their step-mother had said to their father. Grethel wept bitterly, and said to Hansel,\n\"It is all over with us.\"",
+    "\"Do be quiet, Grethel,\" said Hansel, \"and do not fret; I will manage something.\" And when the parents had gone to sleep he got up, put on his little coat, opened the back door, and slipped out.",
+    "The moon was shining brightly, and the white flints that lay in front of the house glistened like pieces of silver. Hansel stooped and filled the little pocket of his coat as full as it would hold.",
+    "Then he went back again, and said to Grethel,\n\"Be easy, dear little sister, and go to sleep quietly; God will not forsake us,\" and laid himself down again in his bed.",
+    "When the day was breaking, and before the sun had risen, the wife came and awakened the two children, saying,\n\"Get up, you lazy bones; we are going into the forest to cut wood.\"\nThen she gave each of them a piece of bread, and said,",
+    "\"That is for dinner, and you must not eat it before then, for you will get no more.\"\nGrethel carried the bread under her apron, for Hansel had his pockets full of the flints. Then they set off all together on their way to the forest.",
+    "When they had gone a little way Hansel stood still and looked back towards the house, and this he did again and again, till his father said to him,\n\"Hansel, what are you looking at? take care not to forget your legs.\"",
+    "\"O father,\" said Hansel, \"I am looking at my little white kitten, who is sitting up on the roof to bid me good-bye.\"\n\"You young fool,\" said the woman, \"that is not your kitten, but the sunshine on the chimney-pot.\"",
+    "Of course Hansel had not been looking at his kitten, but had been taking every now and then a flint from his pocket and dropping it on the road.",
+    "When they reached the middle of the forest the father told the children to collect wood to make a fire to keep them warm;",
+    "and Hansel and Grethel gathered brushwood enough for a little mountain; and it was set on fire, and when the flame was burning quite high the wife said,",
+    "\"Now lie down by the fire and rest yourselves, you children, and we will go and cut wood; and when we are ready we will come and fetch you.\"",
+    "So Hansel and Grethel sat by the fire, and at noon they each ate their pieces of bread.",
+    "They thought their father was in the wood all the time, as they seemed to hear the strokes of the axe: but really it was only a dry branch hanging to a withered tree that the wind moved to and fro.",
+    "So when they had stayed there a long time their eyelids closed with weariness, and they fell fast asleep. When at last they woke it was night, and Grethel began to cry, and said,",
+    "\"How shall we ever get out of this wood?\" But Hansel comforted her, saying,\n\"Wait a little while longer, until the moon rises, and then we can easily find the way home.\"",
+    "And when the full moon got up Hansel took his little sister by the hand, and followed the way where the flint stones shone like silver, and showed them the road.",
+    "They walked on the whole night through, and at the break of day they came to their father's house. They knocked at the door, and when the wife opened it and saw that it was Hansel and Grethel she said,",
+    "\"You naughty children, why did you sleep so long in the wood? we thought you were never coming home again!\"\nBut the father was glad, for it had gone to his heart to leave them both in the woods alone.",
+    "Not very long after that there was again great scarcity in those parts, and the children heard their mother say at night in bed to their father,",
+    "\"Everything is finished up; we have only half a loaf, and after that the tale comes to an end. The children must be off;",
+    "we will take them farther into the wood this time, so that they shall not be able to find the way back again; there is no other way to manage.\"",
+    "The man felt sad at heart, and he thought,\n\"It would better to share one's last morsel with one's children.\"",
+    "But the wife would listen to nothing that he said, but scolded and reproached him. He who says A must say B too, and when a man has given in once he has to do it a second time.\nBut the children were not asleep, and had heard all the talk.",
+    "When the parents had gone to sleep Hansel got up to go out and get more flint stones, as he did before, but the wife had locked the door, and Hansel could not get out; but he comforted his little sister, and said,",
+    "\"Don't cry, Grethel, and go to sleep quietly, and God will help us.\"\nEarly the next morning the wife came and pulled the children out of bed.",
+    "She gave them each a little piece of bread less than before; and on the way to the wood Hansel crumbled the bread in his pocket, and often stopped to throw a crumb on the ground.",
+    "\"Hansel, what are you stopping behind and staring for?\" said the father.\n\"I am looking at my little pigeon sitting on the roof, to say good-bye to me,\" answered Hansel.",
+    "\"You fool,\" said the wife, \"that is no pigeon, but the morning sun shining on the chimney pots.\"\nHansel went on as before, and strewed bread crumbs all along the road.",
+    "The woman led the children far into the wood, where they had never been before in all their lives. And again there was a large fire made, and the mother said,",
+    "\"Sit still there, you children, and when you are tired you can go to sleep; we are going into the forest to cut wood, and in the evening, when we are ready to go home we will come and fetch you.\"",
+    "So when noon came Grethel shared her bread with Hansel, who had strewed his along the road. Then they went to sleep, and the evening passed, and no one came for the poor children.",
+    "When they awoke it was dark night, and Hansel comforted his little sister, and said,\n\"Wait a little, Grethel, until the moon gets up, then we shall be able to see the way home by the crumbs of bread that I have scattered along it.\"",
+    "So when the moon rose they got up, but they could find no crumbs of bread, for the birds of the woods and of the fields had come and picked them up. Hansel thought they might find the way all the same, but they could not.",
+    "They went on all that night, and the next day from the morning until the evening, but they could not find the way out of the wood, and they were very hungry, for they had nothing to eat but the few berries they could pick up.",
+    "And when they were so tired that they could no longer drag themselves along, they lay down under a tree and fell asleep.",
+    "It was now the third morning since they had left their father's house. They were always trying to get back to it, but instead of that they only found themselves farther in the wood, and if help had not soon come they would have been starved.",
+    "About noon they saw a pretty snow-white bird sitting on a bough, and singing so sweetly that they stopped to listen.",
+    "And when he had finished the bird spread his wings and flew before them, and they followed after him until they came to a little house,",
+    "and the bird perched on the roof, and when they came nearer they saw that the house was built of bread, and roofed with cakes; and the window was of transparent sugar.",
+    "\"We will have some of this,\" said Hansel, \"and make a fine meal. I will eat a piece of the roof, Grethel, and you can have some of the window that will taste sweet.\"",
+    "So Hansel reached up and broke off a bit of the roof, just to see how it tasted, and Grethel stood by the window and gnawed at it. Then they heard a thin voice call out from inside,",
+    "\"Nibble, nibble, like a mouse, Who is nibbling at my house?\"\nAnd the children answered,\n\"Never mind, It is the wind.\"",
+    "And they went on eating, never disturbing themselves. Hansel, who found that the roof tasted very nice, took down a great piece of it, and Grethel pulled out a large round window-pane, and sat her down and began upon it.",
+    "Then the door opened, and an aged woman came out, leaning upon a crutch. Hansel and Grethel felt very frightened, and let fall what they had in their hands. The old woman, however, nodded her head, and said,",
+    "\"Ah, my dear children, how come you here? you must come indoors and stay with me, you will be no trouble.\"",
+    "So she took them each by the hand, and led them into her little house. And there they found a good meal laid out, of milk and pancakes, with sugar, apples, and nuts.",
+    "After that she showed them two little white beds, and Hansel and Grethel laid themselves down on them, and thought they were in heaven.",
+    "The old woman, although her behaviour was so kind, was a wicked witch, who lay in wait for children, and had built the little house on purpose to entice them.",
+    "When they were once inside she used to kill them, cook them, and eat them, and then it was a feast-day with her.",
+    "The witch's eyes were red, and she could not see very far, but she had a keen scent, like the beasts, and knew very well when human creatures were near.",
+    "When she knew that Hansel and Grethel were coming, she gave a spiteful laugh, and said triumphantly,\n\"I have them, and they shall not escape me!\"",
+    "Early in the morning, before the children were awake, she got up to look at them, and as they lay sleeping so peacefully with round rosy cheeks, she said to herself,\n\"What a fine feast I shall have!\"",
+    "Then she grasped Hansel with her withered hand, and led him into a little stable, and shut him up behind a grating; and call and scream as he might, it was no good. Then she went back to Grethel and shook her, crying,",
+    "\"Get up, lazy bones; fetch water, and cook something nice for your brother; he is outside in the stable, and must be fattened up. And when he is fat enough I will eat him.\"",
+    "Grethel began to weep bitterly, but it was of no use, she had to do what the wicked witch bade her.",
+    "And so the best kind of victuals was cooked for poor Hansel, while Grethel got nothing but crab-shells. Each morning the old woman visited the little stable, and cried,",
+    "\"Hansel, stretch out your finger, that I may tell if you will soon be fat enough.\"",
+    "Hansel, however, used to hold out a little bone, and the old woman, who had weak eyes, could not see what it was, and supposing it to be Hansel's finger, wondered very much that it was not getting fatter.",
+    "When four weeks had passed and Hansel seemed to remain so thin, she lost patience and could wait no longer.",
+    "\"Now then, Grethel,\" cried she to the little girl; \"be quick and draw water; be Hansel fat or be he lean, to-morrow I must kill and cook him,\"",
+    "Oh what a grief for the poor little sister to have to fetch water, and how the tears flowed down over her cheeks!",
+    "\"Dear God, pray help us!\" cried she; \"if we had been devoured by wild beasts in the wood at least we should have died together.\"\n\"Spare me your lamentations,\" said the old woman; \"they are of no avail.\"",
+    "Early next morning Grethel had to get up, make the fire, and fill the kettle.\n\"First we will do the baking,\" said the old woman; \"I have heated the oven already, and kneaded the dough.\"",
+    "She pushed poor Grethel towards the oven, out of which the flames were already shining.\n\"Creep in,\" said the witch, \"and see if it is properly hot, so that the bread may be baked\"",
+    "And Grethel once in, she meant to shut the door upon her and let her be baked, and then she would have eaten her. But Grethel perceived her intention, and said,\n\"I don't know how to do it: how shall I get in?\"",
+    "\"Stupid goose,\" said the old woman, \"the opening is big enough, do you see? I could get in myself!\" and she stooped down and put her head in the oven's mouth.",
+    "Then Grethel gave her a push, so that she went in farther, and she shut the iron door upon her, and put up the bar. Oh how frightfully she howled! but Grethel ran away, and left the wicked witch to burn miserably.",
+    "Grethel went straight to Hansel, opened the stable-door, and cried,",
+    "\"Hansel, we are free! the old witch is dead!\"\nThen out flew Hansel like a bird from its cage as soon as the door is opened. How rejoiced they both were! how they fell each on the other's neck! and danced about, and kissed each other!",
+    "And as they had nothing more to fear they went over all the old witch's house, and in every corner there stood chests of pearls and precious stones.",
+    "\"This is something better than flint stones,\" said Hansel, as he filled his pockets, and Grethel, thinking she also would like to carry something home with her, filled her apron full.",
+    "\"Now, away we go,\" said Hansel;—\"if we only can get out of the witch's wood.\"\nWhen they had journeyed a few hours they came to a great piece of water.",
+    "\"We can never get across this,\" said Hansel, \"I see no stepping-stones and no bridge.\"\n\"And there is no boat either,\" said Grethel; \"but here comes a white duck; if I ask her she will help us over.\" So she cried,",
+    "\"Duck, duck, here we stand, Hansel and Grethel, on the land, Stepping-stones and bridge we lack, Carry us over on your nice white back.\"",
+    "And the duck came accordingly, and Hansel got upon her and told his sister to come too.\n\"No,\" answered Grethel, \"that would be too hard upon the duck; we can go separately, one after the other.\"",
+    "And that was how it was managed, and after that they went on happily, until they came to the wood, and the way grew more and more familiar, till at last they saw in the distance their father's house.",
+    "Then they ran till they came up to it, rushed in at the door, and fell on their father's neck. The man had not had a quiet hour since he left his children in the wood; but the wife was dead.",
+    "And when Grethel opened her apron the pearls and precious stones were scattered all over the room, and Hansel took one handful after another out of his pocket. Then was all care at an end, and they lived in great joy together."
+   ],
+   "tr": [],
+   "hooks": [
+    {
+     "at": 12,
+     "hl": "for you will get no more",
+     "x": "stepmom is walking the kids into the woods\nto ABANDON them and goes\n\"don't eat that before lunch, it's all you're getting\"\n\nand you know what. she meant it"
+    },
+    {
+     "at": 13,
+     "hl": "take care not to forget your legs",
+     "x": "dad is taking his kids into the forest to leave them there and he makes a JOKE on the way\n\"take care not to forget your legs\"\nhe kept track of the legs, sir. you forgot the children"
+    },
+    {
+     "at": 25,
+     "hl": "why did you sleep so long in the wood?",
+     "x": "the kids walk ALL NIGHT to get home after being abandoned and she opens the door and says\nwhy did you sleep so long in the wood??\nma'am you told them you'd pick them up"
+    },
+    {
+     "at": 31,
+     "hl": "the wife had locked the door",
+     "x": "night before abandonment number two. hansel gets up to collect pebbles for the trail and she has LOCKED THE DOOR\nthe one time she cares about home security"
+    },
+    {
+     "at": 55,
+     "hl": "had built the little house on purpose to entice them",
+     "x": "the gingerbread house was built ON PURPOSE to catch kids\ni won a gingerbread house contest when i was five. apparently i have a gift for traps"
+    },
+    {
+     "at": 59,
+     "hl": "What a fine feast I shall have!",
+     "x": "the witch looks at two sleeping kids with rosy cheeks and says what a fine feast i shall have\nto my aunt who says she could just eat me up: i'm blocking you"
+    },
+    {
+     "at": 61,
+     "hl": "Get up, lazy bones",
+     "x": "stepmom waking the kids to go abandon them: get up you lazy bones\nwitch waking grethel: get up, lazy bones\ndo you two KNOW each other"
+    },
+    {
+     "at": 63,
+     "hl": "Grethel got nothing but crab-shells",
+     "x": "the brother she wants to eat gets the best food. the sister doing all the cooking gets crab shells\nmy family does this at christmas and they're not even planning to eat him"
+    },
+    {
+     "at": 72,
+     "hl": "she meant to shut the door upon her and let her be baked",
+     "x": "the witch says crawl in and check if the oven's hot enough for the bread\nthe plan was to shut the door and bake her\nso WHO is the bread"
+    }
+   ],
+   "zzal": [
+    {
+     "at": 56,
+     "x": "When they were once inside she used to kill them, cook them, and eat them, and then it was a feast-day with her.",
+     "c": "on feast days at this house the guest is the menu"
+    }
+   ],
+   "side": [
+    {
+     "at": 1,
+     "x": "looked up the names and got hurt again\nhansel is short for johannes and grethel is short for margarete, which means PEARL\nyou named her pearl and the first scene is a famine",
+     "tmi": 1
+    },
+    {
+     "at": 7,
+     "x": "we are like five lines in and the dad is already saying it's all over for them"
+    },
+    {
+     "at": 25,
+     "x": "dad was \"glad\" to see them\nif you were going to be glad you could've not done it. he's going on the list too"
+    },
+    {
+     "at": 31,
+     "x": "i was about to yell at hansel for not getting pebbles this time\nshe locked the door. he's innocent. i have a new suspect"
+    },
+    {
+     "at": 33,
+     "x": "you know the little trail at the top of a website, home > category > page? that's called BREADCRUMBS and it's named after this scene (real)\nthis story followed me onto the internet",
+     "tmi": 1
+    },
+    {
+     "at": 45,
+     "x": "the bird sings them a whole song first and THEN flies ahead to show the way\nthree days lost and it's the first guide they've had. i'm not ok"
+    },
+    {
+     "at": 50,
+     "x": "grethel takes out an entire round window pane, sits down and eats it\nsomeone's WINDOW. this isn't a victim report, she's the perp"
+    },
+    {
+     "at": 57,
+     "x": "picture book witch: hooked nose, pointy hat\noriginal witch: red eyes, can't see far, but she can SMELL people like an animal\nme: i'd like the hat back please"
+    },
+    {
+     "at": 68,
+     "x": "she's fetching the water that's going to cook her own brother\ni cried here. i didn't even have the energy to complain"
+    },
+    {
+     "at": 74,
+     "x": "GRETHEL GAVE HER A PUSH!!!\nevery picture book that drew her hiding behind her brother owes her an apology"
+    },
+    {
+     "at": 85,
+     "x": "pearls and jewels all over the floor and they lived in perfect joy\nthe kids may have forgiven him. i have not"
+    }
+   ],
+   "sell": [
+    {
+     "u": "tissue_box",
+     "x": "they lay down under the tree and fall asleep because they can hear dad's axe nearby\nit isn't an axe. it's a dry branch knocking in the wind\nI'M CRYING"
+    },
+    {
+     "u": "basement_reader",
+     "x": "the witch asks him to stick out a finger so she can check if he's fat yet... and he holds out a little bone... she can't see well so she believes it...\nbut in a house like that... whose bone was it",
+     "at": 65
+    },
+    {
+     "u": "mytaste_only",
+     "x": "He says out loud that wild animals will come and tear the children to pieces.\nThen he takes the children to the forest.\nThat's not losing them. That's delivery.",
+     "at": 5
+    },
+    {
+     "u": "kongddeok_",
+     "x": "ok but two kids are eating the roof off a stranger's house and she calls out who's nibbling my house\nand they go \"never mind, it is the wind\"\nTHE WIND. the wind is holding a window with both hands helpp"
+    }
+   ],
+   "gl": [
+    {
+     "w": "flints",
+     "m": "shiny pebbles that catch the light"
+    }
+   ],
+   "threads": [
+    {
+     "title": "Finished readers only",
+     "lock": true,
+     "tw": [
+      "you finished it?? ok so i went to collect evidence against the stepmom and had to turn the whole case around\nin the first edition it's their REAL MOTHER who wants to leave them\nshe became a stepmother in later editions. it wasn't the picture books that covered it up. it was the grimms. get out here",
+      "the duck carrying them over the water also wasn't there at first. it came in with a later edition\ni cried hardest when grethel worried about the duck. i'd like some of my tears refunded",
+      "lots of scholars think wilhelm grimm got this one from his neighbor's family, from dortchen wild\nand then dortchen MARRIED wilhelm!!!\ni lost sleep over this story and she got a husband out of it",
+      "remember what the kids answer when the witch asks who's nibbling. in german it rhymes, wind and kind. the wind, the wind, the heavenly child\ndortchen is supposed to have added that line. they're eating a roof and calling themselves a heavenly child",
+      "the witch dies, they get home, and the stepmom is dead too\nso some people read them as the same person\ni reread it knowing that and every single line the witch says is in the stepmom's voice now. filing this one too",
+      "there's an opera by humperdinck. his sister wrote the words, and it started as songs for her own children\nit premiered two days before christmas and it's still mostly done around christmas\nleaving your kids in a forest is a HOLIDAY SHOW"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "elves",
+   "handle": "elves_shoemaker",
+   "color": "#2f7a74",
+   "cvs": 2,
+   "tone": "light",
+   "cover": "covers/elves.jpg",
+   "hide": 1,
+   "name": "The Elves and the Shoemaker",
+   "author": "Brothers Grimm",
+   "when": "1812",
+   "bio": "A poor shoemaker cuts out his last piece of leather and goes to bed.\nEvery morning the shoes are finished on the table, so he and his wife stay up one night to see who's doing it.\nThree short elf stories in one, and they get stranger as they go.",
+   "by": "grimm_victim",
+   "lang": "en",
+   "orig": [
+    "(I.)\nTHERE was once a shoemaker, who, through no fault of his own, became so poor that at last he had nothing left but just enough leather to make one pair of shoes.",
+    "He cut out the shoes at night, so as to set to work upon them next morning; and as he had a good conscience, he laid himself quietly down in his bed, committed himself to heaven, and fell asleep.",
+    "In the morning, after he had said his prayers, and was going to get to work, he found the pair of shoes made and finished, and standing on his table.",
+    "He was very much astonished, and could not tell what to think, and he took the shoes in his hand to examine them more nearly; and they were so well made that every stitch was in its right place, just as if they had come from the hand of a master-workman.",
+    "Soon after a purchaser entered, and as the shoes fitted him very well, he gave more than the usual price for them, so that the shoemaker had enough money to buy leather for two more pairs of shoes.",
+    "He cut them out at night, and intended to set to work the next morning with fresh spirit;",
+    "but that was not to be, for when he got up they were already finished, and a customer even was not lacking, who gave him so much money that he was able to buy leather enough for four new pairs.",
+    "Early next morning he found the four pairs also finished, and so it always happened; whatever he cut out in the evening was worked up by the morning, so that he was soon in the way of making a good living, and in the end became very well to do.",
+    "One night, not long before Christmas, when the shoemaker had finished cutting out, and before he went to bed, he said to his wife,",
+    "\"How would it be if we were to sit up to-night and see who it is that does us this service?\"",
+    "His wife agreed, and set a light to burn. Then they both hid in a corner of the room, behind some coats that were hanging up, and then they began to watch.",
+    "As soon as it was midnight they saw come in two neatly-formed naked little men, who seated themselves before the shoemaker's table, and took up the work that was already prepared,",
+    "and began to stitch, to pierce, and to hammer so cleverly and quickly with their little fingers that the shoemaker's eyes could scarcely follow them, so full of wonder was he.",
+    "And they never left off until everything was finished and was standing ready on the table, and then they jumped up and ran off.",
+    "The next morning the shoemaker's wife said to her husband, \"Those little men have made us rich, and we ought to show ourselves grateful With all their running about, and having nothing to cover them, they must be very cold.",
+    "I'll tell you what; I will make little shirts, coats, waistcoats, and breeches for them, and knit each of them a pair of stockings, and you shall make each of them a pair of shoes.\"",
+    "The husband consented willingly, and at night, when everything was finished, they laid the gifts together on the table, instead of the cut-out work, and placed themselves so that they could observe how the little men would behave.",
+    "When midnight came, they rushed in, ready to set to work, but when they found, instead of the pieces of prepared leather, the neat little garments put ready for them, they stood a moment in surprise, and then they testified the greatest delight.",
+    "With the greatest swiftness they took up the pretty garments and slipped them on, singing,\n\"What spruce and dandy boys are we! No longer cobblers we will be.\"",
+    "Then they hopped and danced about, jumping over the chairs and tables, and at last they danced out at the door.",
+    "From that time they were never seen again; but it always went well with the shoemaker as long as he lived, and whatever he took in hand prospered.",
+    "(II.)\nTHERE was once a poor servant maid, who was very cleanly and industrious; she swept down the house every day, and put the sweepings on a great heap by the door.",
+    "One morning, before she began her work, she found a letter, and as she could not read, she laid her broom in the corner, and took the letter to her master and mistress, to see what it was about;",
+    "and it was an invitation from the elves, who wished the maid to come and stand godmother to one of their children.",
+    "The maid did not know what to do; and as she was told that no one ought to refuse the elves anything, she made up her mind to go.",
+    "So there came three little elves, who conducted her into the middle of a high mountain, where the little people lived. Here everything was of a very small size, but more fine and elegant than can be told.",
+    "The mother of the child lay in a bed made of ebony, studded with pearls, the counterpane was embroidered with gold, the cradle was of ivory, and the bathing-tub of gold.",
+    "So the maid stood godmother, and was then for going home, but the elves begged her to stay at least three more days with them; and so she consented, and spent the time in mirth and jollity, and the elves seemed very fond of her.",
+    "At last, when she was ready to go away, they filled her pockets full of gold, and led her back again out of the mountain.",
+    "When she got back to the house, she was going to begin working again, and took her broom in her hand; it was still standing in the corner where she had left it, and began to sweep.",
+    "Then came up some strangers and asked her who she was, and what she was doing.",
+    "And she found that instead of three days, she had been seven years with the elves in the mountain, and that during that time her master and mistress had died.",
+    "(III.)\nTHE elves once took a child away from its mother, and left in its place a changeling with a big head and staring eyes, who did nothing but eat and drink. The mother in her trouble went to her neighbours and asked their advice.",
+    "The neighbours told her to take the changeling into the kitchen and put it near the hearth, and then to make up the fire, and boil water in two egg-shells; that would make the changeling laugh, and if he laughed, it would be all over with him.",
+    "So the woman did as her neighbours advised. And when she set the egg-shells of water on the fire, the changeling said,\n\"Though old I be As forest tree, Cooking in an egg-shell never did I see!\"",
+    "and began to laugh. And directly there came in a crowd of elves bringing in the right child; and they laid it near the hearth, and carried the changeling away with them."
+   ],
+   "tr": [],
+   "hooks": [
+    {
+     "at": 2,
+     "hl": "he found the pair of shoes made and finished",
+     "x": "he has leather for ONE pair of shoes. he cuts it out, goes to bed, wakes up and they're done\nnot made by him. every stitch perfect\nso the two of them stay up to catch whoever it is"
+    },
+    {
+     "at": 6,
+     "hl": "but that was not to be",
+     "x": "the next line is \"but that was not to be\" and i was READY to be sad\nthe reason is so good i laughed out loud"
+    },
+    {
+     "at": 11,
+     "hl": "two neatly-formed naked little men",
+     "x": "they hide behind the coats to see who's been making free shoes all night\nmidnight. two tiny men walk in\nthe book says NAKED"
+    },
+    {
+     "at": 14,
+     "hl": "they must be very cold",
+     "x": "the wife sees two elves with no clothes on doing unpaid night shifts and her first thought is they must be so COLD\nbest person in the entire grimm universe"
+    },
+    {
+     "at": 18,
+     "hl": "No longer cobblers we will be",
+     "x": "they get the little clothes, put them on right there and start SINGING\nand the song is \"no longer cobblers we will be\"\noh. oh no. that's how they took it??"
+    },
+    {
+     "at": 23,
+     "hl": "an invitation from the elves",
+     "x": "surprise there are THREE stories in here\nnumber two: a maid finds a letter from the elves. she can't read\nwho writes to someone who can't read"
+    },
+    {
+     "at": 26,
+     "hl": "the bathing-tub of gold",
+     "x": "she goes to the elves' house and the bathtub is GOLD and there are pearls on the bed\nthey ask her to stay three days\nthree days. in ELF days"
+    },
+    {
+     "at": 30,
+     "hl": "asked her who she was",
+     "x": "three days with the elves, pockets full of gold, she walks home\nand strangers at her own house ask her who she is\ni screamed"
+    },
+    {
+     "at": 32,
+     "hl": "who did nothing but eat and drink",
+     "x": "story three is a CHANGELING\nthey took the baby and left one with a huge head and staring eyes that only eats and drinks\nthis is in the same book as the cute shoes"
+    },
+    {
+     "at": 33,
+     "hl": "boil water in two egg-shells",
+     "x": "how to find out if your baby is an elf: boil water in two eggshells\nif it laughs, it's over\ni tried it on my niece. she didn't laugh. congratulations to my sister"
+    }
+   ],
+   "zzal": [
+    {
+     "at": 3,
+     "x": "they were so well made that every stitch was in its right place, just as if they had come from the hand of a master-workman.",
+     "c": "ONE piece of leather and this is what he wakes up to"
+    },
+    {
+     "at": 14,
+     "x": "With all their running about, and having nothing to cover them, they must be very cold.",
+     "c": "she wants to knit them little outfits. i'd die for her"
+    },
+    {
+     "at": 18,
+     "x": "What spruce and dandy boys are we! No longer cobblers we will be.",
+     "c": "spruce meant smart and well dressed. they got one outfit and became insufferable. good for them"
+    },
+    {
+     "at": 34,
+     "x": "Though old I be As forest tree, Cooking in an egg-shell never did I see!",
+     "c": "read this one out loud!! it rhymes"
+    }
+   ],
+   "side": [
+    {
+     "at": 3,
+     "x": "not one crooked stitch!! like a master-workman did it"
+    },
+    {
+     "at": 7,
+     "x": "one pair, two pairs, four pairs. he wakes up and there's MONEY\nliving my dream"
+    },
+    {
+     "at": 8,
+     "x": "the german title is Die Wichtelmänner, and in germany secret santa is called WICHTELN\nand this part happens right before christmas!!",
+     "tmi": 1
+    },
+    {
+     "at": 13,
+     "x": "last stitch done and they just. hop off\nno goodbye. clocked out"
+    },
+    {
+     "at": 17,
+     "x": "they stop, they look at the presents, and then they're so HAPPY\ni'm weak for this"
+    },
+    {
+     "at": 19,
+     "x": "dancing over chairs, dancing over tables, dancing out of the door"
+    },
+    {
+     "at": 20,
+     "x": "they really never came back\nthe shoemaker did well for the rest of his life and somehow i'm the one who's hurt"
+    },
+    {
+     "at": 27,
+     "x": "\"stay three more days\" they LIKED her"
+    },
+    {
+     "at": 31,
+     "x": "SEVEN YEARS????\nyou said three DAYS. and the people she worked for are..."
+    },
+    {
+     "at": 34,
+     "x": "in the german he isn't as old as a forest tree, he's as old as the WESTERWALD, which is an actual range of hills you can go to",
+     "tmi": 1
+    },
+    {
+     "at": 35,
+     "x": "finished it!!\nsolved with an eggshell (real)\nthree elf stories and not one of them feels like the others"
+    }
+   ],
+   "sell": [
+    {
+     "u": "mytaste_only",
+     "x": "He wakes up, someone has made his shoes, a customer pays too much for them. He buys more leather and goes back to sleep.\nHe doesn't ask who made them.\nIf you ask, you have to pay them.",
+     "at": 6
+    }
+   ],
+   "gl": [
+    {
+     "w": "breeches",
+     "m": "old trousers that stop at the knee"
+    },
+    {
+     "w": "spruce",
+     "m": "neat, well dressed"
+    },
+    {
+     "w": "cobblers",
+     "m": "people who make and mend shoes"
+    },
+    {
+     "w": "ebony",
+     "m": "a very hard black wood"
+    },
+    {
+     "w": "counterpane",
+     "m": "the cover on top of a bed"
+    },
+    {
+     "w": "changeling",
+     "m": "an elf child left in place of a stolen baby"
+    },
+    {
+     "w": "hearth",
+     "m": "the floor of the fireplace"
+    }
+   ],
+   "threads": [
+    {
+     "title": "Finished readers only",
+     "lock": true,
+     "tw": [
+      "these three were always one bundle!!\nthe wicht in the german title comes from the same root as the old english word WIGHT, and it originally just meant a thing, a being",
+      "in the first edition each one had its own title. the shoemaker they worked for, the maid who was godmother, the woman whose child they swapped\nlater the titles went and the sentences got tidied up",
+      "all three came from ONE person, gretchen wild\nthe woman who told them the cute shoe one also told them the seven years one. she had RANGE",
+      "in scottish stories there are brownies, and if you give a brownie clothes it leaves forever\nshe did it to say thank you. it was a goodbye present and she didn't know",
+      "and yes. the house-elves and the sock. people bring this story up every time",
+      "the eggshell trick isn't only german. ireland has a changeling story called the brewery of eggshells\nso this was just common knowledge. everyone knew. boil something in an eggshell (real)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "redcap",
+   "handle": "little_red_cap",
+   "color": "#7a3f63",
+   "cvs": 3,
+   "tone": "light",
+   "cover": "covers/redcap.jpg",
+   "name": "Little Red-Cap",
+   "author": "Brothers Grimm",
+   "when": "1812",
+   "bio": "A girl in a red velvet cap walks through the woods with cake and wine for her sick grandmother, and meets a wolf.\nThe wolf plans to eat both of them, so he tells her to stop and pick some flowers.\nThis is the Grimm version, with the scenes your picture book left out.",
+   "by": "grimm_victim",
+   "lang": "en",
+   "orig": [
+    "THERE was once a sweet little maid, much beloved by everybody, but most of all by her grandmother, who never knew how to make enough of her.",
+    "Once she sent her a little cap of red velvet, and as it was very becoming to her, and she never wore anything else, people called her Little Red-cap. One day her mother said to her,",
+    "\"Come, Little Red-cap, here are some cakes and a flask of wine for you to take to grandmother; she is weak and ill, and they will do her good.",
+    "Make haste and start before it grows hot, and walk properly and nicely, and don't run, or you might fall and break the flask of wine, and there would be none left for grandmother.",
+    "And when you go into her room, don't forget to say, Good morning, instead of staring about you.\"",
+    "\"I will be sure to take care,\" said Little Red-cap to her mother, and gave her hand upon it.",
+    "Now the grandmother lived away in the wood, half-an-hour's walk from the village; and when Little Red-cap had reached the wood, she met the wolf; but as she did not know what a bad sort of animal he was, she did not feel frightened.",
+    "\"Good day, Little Red-cap,\" said he.\n\"Thank you kindly, Wolf,\" answered she.\n\"Where are you going so early, Little Red-cap?\"\n\"To my grandmother's.\"\n\"What are you carrying under your apron?\"",
+    "\"Cakes and wine; we baked yesterday; and my grandmother is very weak and ill, so they will do her good, and strengthen her.\"\n\"Where does your grandmother live, Little Red-cap? \"",
+    "\"A quarter of an hour's walk from here; her house stands beneath the three oak trees, and you may know it by the hazel bushes,\" said Little Red-cap. The wolf thought to himself,",
+    "\"That tender young thing would be a delicious morsel, and would taste better than the old one; I must manage somehow to get both of them.\"\nThen he walked by Little Red-cap a little while, and said,",
+    "\"Little Red-cap, just look at the pretty flowers that are growing all round you, and I don't think you are listening to the song of the birds; you are posting along just as if you were going to school, and it is so delightful out here in the wood.\"",
+    "Little Red-cap glanced round her, and when she saw the sunbeams darting here and there through the trees, and lovely flowers everywhere, she thought to herself,",
+    "\"If I were to take a fresh nosegay to my grandmother she would be very pleased, and it is so early in the day that I shall reach her in plenty of time; \"and so she ran about in the wood, looking for flowers.",
+    "And as she picked one she saw a still prettier one a little farther off, and so she went farther and farther into the wood. But the wolf went straight to the grandmother's house and knocked at the door.",
+    "\"Who is there?\" cried the grandmother.\n\"Little Red-cap,\" he answered, \"and I have brought you some cake and wine. Please open the door.\"\n\"Lift the latch,\" cried the grandmother; \"I am too feeble to get up.\"",
+    "So the wolf lifted the latch, and the door flew open, and he fell on the grandmother and ate her up without saying one word. Then he drew on her clothes, put on her cap, lay down in her bed, and drew the curtains.",
+    "Little Red-cap was all this time running about among the flowers, and when she had gathered as many as she could hold, she remembered her grandmother, and set off to go to her.",
+    "She was surprised to find the door standing open, and when she came inside she felt very strange, and thought to herself,",
+    "\"Oh dear, how uncomfortable I feel, and I was so glad this morning to go to my grandmother!\"",
+    "And when she said, \"Good morning,\" there was no answer. Then she went up to the bed and drew back the curtains; there lay the grandmother with her cap pulled over her eyes, so that she looked very odd.",
+    "\"O grandmother, what large ears you have got!\"\n\"The better to hear with.\"\n\"O grandmother, what great eyes you have got!\"\n\"The better to see with.\"\n\"O grandmother, what large hands you have got!\"\n\"The better to take hold of you with.\"",
+    "\"But, grandmother, what a terrible large mouth you have got!\"\n\"The better to devour you!\" And no sooner had the wolf said it than he made one bound from the bed, and swallowed up poor Little Red-cap.",
+    "Then the wolf, having satisfied his hunger, lay down again in the bed, went to sleep, and began to snore loudly. The huntsman heard him as he was passing by the house, and thought,",
+    "\"How the old woman snores I had better see if there is anything the matter with her.\"\nThen he went into the room, and walked up to the bed and saw the wolf lying there.",
+    "\"At last I find you, you old sinner!\" said he; \"I have been looking for you a long time.\" And he made up his mind that the wolf had swallowed the grandmother whole, and that she might yet be saved.",
+    "So he did not fire, but took a pair of shears and began to slit up the wolf's body.",
+    "When he made a few snips Little Red-cap appeared, and after a few more snips she jumped out and cried, \"Oh dear, how frightened I have been! it is so dark inside the wolf.\"",
+    "And then out came the old grandmother, still living and breathing.",
+    "But Little Red-cap went and quickly fetched some large stones, with which she filled the wolf's body, so that when he waked up, and was going to rush away, the stones were so heavy that he sank down and fell dead.",
+    "They were all three very pleased. The huntsman took off the wolf's skin, and carried it home.",
+    "The grandmother ate the cakes, and drank the wine, and held up her head again, and Little Red-cap said to herself that she would never more stray about in the wood alone, but would mind what her mother told her.",
+    "It must also be related how a few days afterwards, when Little Red-cap was again taking cakes to her grandmother, another wolf spoke to her, and wanted to tempt her to leave the path;",
+    "but she was on her guard, and went straight on her way, and told her grandmother how that the wolf had met her, and wished her good-day, but had looked so wicked about the eyes that she thought if it had not been on the high road he would have devoured her.",
+    "\"Come,\" said the grandmother, \"we will shut the door, so that he may not get in.\"",
+    "Soon after came the wolf knocking at the door, and calling out, \"Open the door, grandmother, I am Little Red-cap, bringing you cakes.\" But they remained still, and did not open the door.",
+    "After that the wolf slunk by the house, and got at last upon the roof to wait until Little Red-cap should return home in the evening; then he meant to spring down upon her, and devour her in the darkness.",
+    "But the grandmother discovered his plot.",
+    "Now there stood before the house a great stone trough, and the grandmother said to the child, \"Little Redcap, I was boiling sausages yesterday, so take the bucket, and carry away the water they were boiled in, and pour it into the trough.\"",
+    "And Little Red-cap did so until the great trough was quite full.",
+    "When the smell of the sausages reached the nose of the wolf he snuffed it up, and looked round, and stretched out his neck so far that he lost his balance and began to slip, and he slipped down off the roof straight into the great trough, and was drowned.",
+    "Then Little Red-cap went cheerfully home, and came to no harm."
+   ],
+   "tr": [],
+   "hooks": [
+    {
+     "at": 2,
+     "hl": "a flask of wine",
+     "x": "grandma is SICK and the get well gift is cake and a bottle of wine\nthey hand it to a child and send her into the woods\ni think we should check on the mom before the wolf"
+    },
+    {
+     "at": 7,
+     "hl": "Thank you kindly, Wolf",
+     "x": "a wolf talks to her in the forest and she goes \"thank you kindly, wolf\"\nhis next question is what's under your apron\nsir is this an inventory check"
+    },
+    {
+     "at": 9,
+     "hl": "beneath the three oak trees",
+     "x": "a wolf she met ONE minute ago asks where grandma lives\nand she gives him the three oak trees AND the hedge\nhe got the full address and he doesn't even run there. that's the part that scares me"
+    },
+    {
+     "at": 10,
+     "hl": "would taste better than the old one",
+     "x": "he's walking right next to her thinking the young one would taste better than the old one, how do i get both\nthis man is planning a combo meal\nand then he tells her to look at the pretty flowers"
+    },
+    {
+     "at": 15,
+     "hl": "Lift the latch",
+     "x": "wolf: it's me, little red-cap\ngrandma, at full volume: LIFT THE LATCH\nshe just yelled the password through the door"
+    },
+    {
+     "at": 21,
+     "hl": "what large hands you have got",
+     "x": "your picture book had ears, eyes and mouth. the original also has HANDS. grandma why are your hands so big\nshe got through ears, eyes AND hands and still didn't leave. is this a checkup"
+    },
+    {
+     "at": 25,
+     "hl": "you old sinner",
+     "x": "the huntsman sees the wolf and says i've found you at last, you old sinner!!\nso he wasn't there to save grandma. this was PERSONAL"
+    },
+    {
+     "at": 29,
+     "hl": "fetched some large stones",
+     "x": "a child who was inside a wolf thirty seconds ago runs out and comes back with large stones\ni got stuck in an elevator for five minutes once and took the day off\nthe wolf is still asleep and there are so many stones"
+    },
+    {
+     "at": 32,
+     "hl": "another wolf",
+     "x": "you think it's over and then ANOTHER wolf shows up\nat this point it's not the kid, it's the forest. someone call the county"
+    },
+    {
+     "at": 38,
+     "hl": "I was boiling sausages yesterday",
+     "x": "the weapon against wolf number two is the water grandma boiled sausages in YESTERDAY\nshe kept it. she KEPT the sausage water\ni will never make fun of my grandma's jars again"
+    }
+   ],
+   "zzal": [
+    {
+     "at": 16,
+     "x": "Then he drew on her clothes, put on her cap, lay down in her bed, and drew the curtains.",
+     "c": "he's wearing the clothes of the woman he just ate and he closes the CURTAINS. he's so calm about it"
+    },
+    {
+     "at": 22,
+     "x": "And no sooner had the wolf said it than he made one bound from the bed, and swallowed up poor Little Red-cap.",
+     "c": "in my picture book this is where the wolf ran away. the original does it in one jump"
+    },
+    {
+     "at": 26,
+     "x": "So he did not fire, but took a pair of shears and began to slit up the wolf's body.",
+     "c": "he has a gun and he reaches for SCISSORS?? why were there scissors"
+    }
+   ],
+   "side": [
+    {
+     "at": 1,
+     "x": "so the \"riding hood\" is from perrault's french version. the grimm girl has a little red velvet cap, and the german title is literally Rotkäppchen, little red cap. my whole life has been the wrong hat",
+     "tmi": 1
+    },
+    {
+     "at": 3,
+     "x": "don't run because you'll break THE BOTTLE. not your neck. the bottle\nsame energy as when i was sent out for eggs"
+    },
+    {
+     "at": 6,
+     "x": "she wasn't scared because she didn't know wolves were bad\nneither did i!! the one in my book was so cute!! fellow victim right here"
+    },
+    {
+     "at": 11,
+     "x": "the wolf is telling her she walks like she's on her way to SCHOOL\nlook at the flowers, listen to the birds. i'm getting a mindfulness lecture from a wolf"
+    },
+    {
+     "at": 13,
+     "x": "nosegay just means a small bunch of flowers but look at it. nose + gay, back when gay could mean something bright and pretty. a decoration for your NOSE",
+     "tmi": 1
+    },
+    {
+     "at": 20,
+     "x": "grandma looked \"very odd\"\nand that's it?? that's all we're doing with that information"
+    },
+    {
+     "at": 23,
+     "x": "he ate two people, lay back down and started SNORING\nan after dinner nap in somebody else's bed"
+    },
+    {
+     "at": 27,
+     "x": "her entire review of the inside of a wolf: it was so dark in there\nshe's fine. i'm not"
+    },
+    {
+     "at": 31,
+     "x": "NEW VICTIM REPORT\ngrandma climbs out of a wolf, eats the cake, drinks the wine, feels better\nthis was not in my picture book. who cut this"
+    },
+    {
+     "at": 35,
+     "x": "she doesn't open the door this time!! they just sit there and keep quiet\nEVERYONE she learned"
+    },
+    {
+     "at": 41,
+     "x": "finished it\ntwo wolves dead and the last thing we get is that she went home CHEERFULLY\ni need the name of whoever published my childhood"
+    }
+   ],
+   "sell": [
+    {
+     "u": "basement_reader",
+     "x": "the wolf tells her to look at the flowers and she steps off the path...\ni would have looked too... if they were pretty..."
+    },
+    {
+     "u": "mytaste_only",
+     "x": "He swallows the grandmother, swallows the girl, gets back into bed and snores.\nI would have opened the wine as well.",
+     "at": 23
+    },
+    {
+     "u": "tissue_box",
+     "x": "she gets to grandma's, the door is just standing open, and she feels strange and can't work out why\nBABY.\ntwo tissues and the wolf hasn't even said anything yet"
+    }
+   ],
+   "gl": [
+    {
+     "w": "make enough of",
+     "m": "love her and spoil her more than anything"
+    },
+    {
+     "w": "Make haste",
+     "m": "hurry up"
+    },
+    {
+     "w": "gave her hand upon it",
+     "m": "shook hands to promise it"
+    },
+    {
+     "w": "morsel",
+     "m": "a bite of something tasty"
+    },
+    {
+     "w": "posting along",
+     "m": "hurrying along"
+    },
+    {
+     "w": "nosegay",
+     "m": "a small bunch of flowers"
+    },
+    {
+     "w": "trough",
+     "m": "a long stone or wooden tub for water"
+    }
+   ],
+   "threads": [
+    {
+     "title": "Finished readers only",
+     "lock": true,
+     "tw": [
+      "ok now we can TALK\nthe person who told the grimms this story wasn't some old lady in the woods. it was the hassenpflug sisters, from a french huguenot family, and their brother married the grimms' sister. they got it from the IN-LAWS",
+      "and it was two different sisters. jeanette told the main story and marie told the last bit with the second wolf. there was a separate person in charge of the sausage water",
+      "perrault's french version is worse. the wolf eats the girl and it just ENDS there. then there's a little poem with a moral. next to that, the man with the scissors is an angel",
+      "so i went to thank the huntsman and it turns out he may not even be theirs. a writer called ludwig tieck had already turned the story into a tragic play with a hunter in it, and one theory is that the grimms borrowed him and made him arrive on time. (that part is a theory)",
+      "i wanted to complain that the sausage ending must have been added later. nope. the huntsman and the second wolf were there from the very first edition. it was ALWAYS like this",
+      "the english you just read is lucy crane's translation, and her brother walter crane drew the pictures. also if cutting a wolf open and filling him with stones felt familiar: the wolf and the seven little goats. same treatment. the wolves around here need a union"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "briarrose",
+   "handle": "rosamond_zzz",
+   "color": "#8c5a3c",
+   "cvs": 0,
+   "tone": "light",
+   "cover": "covers/briarrose.jpg",
+   "name": "The Sleeping Beauty",
+   "author": "Brothers Grimm",
+   "when": "1812",
+   "bio": "At fifteen, a princess climbs an old tower, finds a little room and picks up a spindle.\nYears earlier a wise woman cursed her, because the king had only twelve golden plates and there were thirteen wise women.\nThe Grimm version. It ends sooner than you think.",
+   "by": "mytaste_only",
+   "lang": "en",
+   "orig": [
+    "IN times past there lived a king and queen, who said to each other every day of their lives, \"Would that we had a child!\" and yet they had none.",
+    "But it happened once that when the queen was bathing, there came a frog out of the water, and he squatted on the ground, and said to her,",
+    "\"Thy wish shall be fulfilled; before a year has gone by, thou shalt bring a daughter into the world.\"",
+    "And as the frog foretold, so it happened; and the queen bore a daughter so beautiful that the king could not contain himself for joy, and he ordained a great feast.",
+    "Not only did he bid to it his relations, friends, and acquaintances, but also the wise women, that they might be kind and favourable to the child.",
+    "There were thirteen of them in his kingdom, but as he had only provided twelve golden plates for them to eat from, one of them had to be left out.",
+    "However, the feast was celebrated with all splendour;",
+    "and as it drew to an end, the wise women stood forward to present to the child their wonderful gifts: one bestowed virtue, one beauty, a third riches, and so on, whatever there is in the world to wish for.",
+    "And when eleven of them had said their say, in came the uninvited thirteenth, burning to revenge herself, and without greeting or respect, she cried with a loud voice,",
+    "\"In the fifteenth year of her age the princess shall prick herself with a spindle and shall fall down dead.\"\nAnd without speaking one more word she turned away and left the hall.",
+    "Every one was terrified at her saying, when the twelfth came forward, for she had not yet bestowed her gift, and though she could not do away with the evil prophecy, yet she could soften it, so she said,",
+    "\"The princess shall not die, but fall into a deep sleep for a hundred years.\"\nNow the king, being desirous of saving his child even from this misfortune, gave commandment that all the spindles in his kingdom should be burnt up.",
+    "The maiden grew up, adorned with all the gifts of the wise women; and she was so lovely, modest, sweet, and kind and clever, that no one who saw her could help loving her.",
+    "It happened one day, she being already fifteen years old, that the king and queen rode abroad, and the maiden was left behind alone in the castle.",
+    "She wandered about into all the nooks and corners, and into all the chambers and parlours, as the fancy took her, till at last she came to an old tower.",
+    "She climbed the narrow winding stair which led to a little door, with a rusty key sticking out of the lock; she turned the key, and the door opened, and there in the little room sat an old woman with a spindle, diligently spinning her flax.",
+    "\"Good day, mother,\" said the princess, \"what are you doing?\"\n\"I am spinning,\" answered the old woman, nodding her head.",
+    "\"What thing is that that twists round so briskly?\" asked the maiden, and taking the spindle into her hand she began to spin; but no sooner had she touched it than the evil prophecy was fulfilled, and she pricked her finger with it.",
+    "In that very moment she fell back upon the bed that stood there, and lay in a deep sleep.",
+    "And this sleep fell upon the whole castle; the king and queen, who had returned and were in the great hall, fell fast asleep, and with them the whole court.",
+    "The horses in their stalls, the dogs in the yard, the pigeons on the roof, the flies on the wall, the very fire that flickered on the hearth, became still, and slept like the rest;",
+    "and the meat on the spit ceased roasting, and the cook, who was going to pull the scullion's hair for some mistake he had made, let him go, and went to sleep.",
+    "And the wind ceased, and not a leaf fell from the trees about the castle.",
+    "Then round about that place there grew a hedge of thorns thicker every year, until at last the whole castle was hidden from view, and nothing of it could be seen but the vane on the roof.",
+    "And a rumour went abroad in all that country of the beautiful sleeping Rosamond, for so was the princess called; and from time to time many kings' sons came and tried to force their way through the hedge;",
+    "but it was impossible for them to do so, for the thorns held fast together like strong hands, and the young men were caught by them, and not being able to get free, there died a lamentable death.",
+    "Many a long year afterwards there came a king's son into that country, and heard an old man tell how there should be a castle standing behind the hedge of thorns,",
+    "and that there a beautiful enchanted princess named Rosamond had slept for a hundred years, and with her the king and queen, and the whole court.",
+    "The old man had been told by his grandfather that many king's sons had sought to pass the thorn-hedge, but had been caught and pierced by the thorns, and had died a miserable death.",
+    "Then said the young man, \"Nevertheless, I do not fear to try; I shall win through and see the lovely Rosamond.\" The good old man tried to dissuade him, but he would not listen to his words.",
+    "For now the hundred years were at an end, and the day had come when Rosamond should be awakened.",
+    "When the prince drew near the hedge of thorns, it was changed into a hedge of beautiful large flowers, which parted and bent aside to let him pass, and then closed behind him in a thick hedge.",
+    "When he reached the castle-yard, he saw the horses and brindled hunting-dogs lying asleep, and on the roof the pigeons were sitting with their heads under their wings.",
+    "And when he came indoors, the flies on the wall were asleep, the cook in the kitchen had his hand uplifted to strike the scullion, and the kitchen-maid had the black fowl on her lap ready to pluck.",
+    "Then he mounted higher, and saw in the hall the whole court lying asleep, and above them, on their thrones, slept the king and the queen.",
+    "And still he went farther, and all was so quiet that he could hear his own breathing; and at last he came to the tower, and went up the winding stair, and opened the door of the little room where Rosamond lay.",
+    "And when he saw her looking so lovely in her sleep, he could not turn away his eyes; and presently he stooped and kissed her, and she awaked, and opened her eyes, and looked very kindly on him.",
+    "And she rose, and they went forth together, and the king and the queen and whole court waked up, and gazed on each other with great eyes of wonderment.",
+    "And the horses in the yard got up and shook themselves, the hounds sprang up and wagged their tails, the pigeons on the roof drew their heads from under their wings, looked round, and flew into the field,",
+    "the flies on the wall crept on a little farther, the kitchen fire leapt up and blazed, and cooked the meat, the joint on the spit began to roast, the cook gave the scullion such a box on the ear that he roared out, and the maid went on plucking the fowl.",
+    "Then the wedding of the Prince and Rosamond was held with all splendour, and they lived very happily together until their lives' end."
+   ],
+   "tr": [],
+   "hooks": [
+    {
+     "at": 1,
+     "hl": "there came a frog out of the water",
+     "x": "The queen is having a bath.\nA frog climbs out of the water, squats down and talks to her.\nNobody in this story finds that strange."
+    },
+    {
+     "at": 5,
+     "hl": "only provided twelve golden plates",
+     "x": "The king's excuse.\nThere were thirteen guests and he had twelve golden plates.\nPlates."
+    },
+    {
+     "at": 9,
+     "hl": "shall fall down dead",
+     "x": "The one who wasn't invited walks in, greets nobody, says the princess will prick herself on a spindle at fifteen and drop dead, and leaves.\nThat's the price of one plate."
+    },
+    {
+     "at": 11,
+     "hl": "all the spindles in his kingdom should be burnt up",
+     "x": "His solution to the curse\nis to burn every spindle in the kingdom.\nAnd he thought that settled it."
+    },
+    {
+     "at": 15,
+     "hl": "a rusty key sticking out of the lock",
+     "x": "A narrow stair at the top of an old tower.\nA little door with a rusty key in the lock.\nDon't turn it. I said don't."
+    },
+    {
+     "at": 21,
+     "hl": "going to pull the scullion's hair",
+     "x": "The cook is about to pull the kitchen boy's hair and the whole castle falls asleep. For a hundred years.\nThat's a stay of sentence, not a pardon."
+    },
+    {
+     "at": 25,
+     "hl": "the thorns held fast together like strong hands",
+     "x": "The thorns hold on like strong hands.\nThe princes can't get in and can't get out.\nI'd like one of these for my inbox."
+    },
+    {
+     "at": 31,
+     "hl": "it was changed into a hedge of beautiful large flowers",
+     "x": "A hedge that killed prince after prince turns into flowers for this one and lets him walk through.\nIt looked at his face."
+    },
+    {
+     "at": 39,
+     "hl": "the cook gave the scullion such a box on the ear",
+     "x": "A hundred years asleep, and the first thing the cook does is finish hitting the boy.\nThat is how you hold a grudge. Take notes."
+    }
+   ],
+   "zzal": [
+    {
+     "at": 9,
+     "x": "\"In the fifteenth year of her age the princess shall prick herself with a spindle and shall fall down dead.\"",
+     "c": "No present. Not even a hello. Just this."
+    },
+    {
+     "at": 22,
+     "x": "And the wind ceased, and not a leaf fell from the trees about the castle.",
+     "c": "Even the wind stopped. This is what happens when I walk into a room."
+    },
+    {
+     "at": 29,
+     "x": "Then said the young man, \"Nevertheless, I do not fear to try; I shall win through and see the lovely Rosamond.\"",
+     "c": "He has just been told that everyone before him died."
+    }
+   ],
+   "side": [
+    {
+     "at": 1,
+     "x": "In the first edition it wasn't a frog. It was a crab. The Grimms changed it later. A crab crawling out to make a prophecy was funnier.",
+     "tmi": 1
+    },
+    {
+     "at": 7,
+     "x": "Virtue, beauty, riches. I came with all three."
+    },
+    {
+     "at": 8,
+     "x": "Not invited, walks in anyway. That I respect."
+    },
+    {
+     "at": 10,
+     "x": "The curse can't be cancelled, only edited. Even curses have management."
+    },
+    {
+     "at": 12,
+     "x": "Modest, sweet, kind and clever. They gave her everything. How dull."
+    },
+    {
+     "at": 13,
+     "x": "The one year it matters and both parents go out. Unbelievable."
+    },
+    {
+     "at": 17,
+     "x": "She's never seen it before, she asks what it is and her hand is already on it. Fine. That's a bit like me."
+    },
+    {
+     "at": 24,
+     "x": "Rosamond is the translator's idea. In German she's Dornröschen, little briar rose. Lucy Crane simply renamed her.",
+     "tmi": 1
+    },
+    {
+     "at": 33,
+     "x": "His hand is still in the air. A hundred years in that position."
+    },
+    {
+     "at": 36,
+     "x": "She was asleep and nobody asked her. And she wakes up and looks at him kindly? I'd have had questions."
+    },
+    {
+     "at": 40,
+     "x": "Finished. They lived happily, of course they did. The most interesting person in it was the thirteenth one."
+    }
+   ],
+   "sell": [
+    {
+     "u": "grimm_victim",
+     "x": "so the whole sleeping beauty curse happened because of a PLATE SHORTAGE\nhe had twelve gold plates and thirteen guests. buy. a. plate."
+    },
+    {
+     "u": "basement_reader",
+     "x": "he burned every spindle in the kingdom... and an old woman was sitting in his own castle spinning the whole time...\ni suppose he only searched other people's houses...",
+     "at": 15
+    }
+   ],
+   "gl": [
+    {
+     "w": "Would that",
+     "m": "I wish that"
+    },
+    {
+     "w": "squatted",
+     "m": "sat low on her heels"
+    },
+    {
+     "w": "bestowed",
+     "m": "gave as a gift"
+    },
+    {
+     "w": "flax",
+     "m": "the plant linen is made from"
+    },
+    {
+     "w": "scullion",
+     "m": "the boy who does the dirty kitchen jobs"
+    },
+    {
+     "w": "vane",
+     "m": "the pointer on the roof that shows the wind"
+    },
+    {
+     "w": "lamentable",
+     "m": "very sad"
+    },
+    {
+     "w": "dissuade",
+     "m": "talk him out of it"
+    },
+    {
+     "w": "brindled",
+     "m": "streaky, patchy"
+    },
+    {
+     "w": "box on the ear",
+     "m": "a slap on the side of the head"
+    }
+   ],
+   "threads": [
+    {
+     "title": "Finished readers only",
+     "lock": true,
+     "tw": [
+      "The Grimms didn't invent this. They heard it from a woman called Marie Hassenpflug, and if you go further back you get to Perrault's version in France. Some people call it a retelling with a few changes.",
+      "Perrault's goes on for ages after the wedding. The Grimms stop at the kiss and the wedding. They cut off the rest. Good.",
+      "They did throw out stories they decided were too French. This one nearly went too. It stayed because the north had its own sleeping woman, Brynhild. Lucky princess.",
+      "Look at the end again. It's the wedding of the prince and Rosamond, not the prince marrying her. One reading is that the translator put them side by side on purpose. This is what you see when you're picky.",
+      "Lucy Crane died the same year the book came out. Her brother Walter drew the pictures. They made it together.",
+      "The princes before him weren't worse than him. The hundred years weren't up. He came on the right day, that's all. The flowers had nothing to do with him."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rapunzel",
+   "handle": "let_down_your_hair",
+   "color": "#a8463f",
+   "cvs": 3,
+   "tone": "light",
+   "cover": "covers/rapunzel.jpg",
+   "name": "Rapunzel",
+   "author": "Brothers Grimm",
+   "when": "1812",
+   "bio": "A girl with very long hair lives at the top of a tower in the forest, and when someone calls her name she lets it down.\nHer parents were caught stealing vegetables from the witch next door, and the baby was the price.\nThe Grimm version, in full.",
+   "by": "mytaste_only",
+   "lang": "en",
+   "orig": [
+    "THERE once lived a man and his wife, who had long wished for a child, but in vain.",
+    "Now there was at the back of their house a little window which over-looked a beautiful garden full of the finest vegetables and flowers;",
+    "but there was a high wall all round it, and no one ventured into it, for it belonged to a witch of great might, and of whom all the world was afraid.",
+    "One day that the wife was standing at the window, and looking into the garden, she saw a bed filled with the finest rampion; and it looked so fresh and green that she began to wish for some; and at length she longed for it greatly.",
+    "This went on for days, and as she knew she could not get the rampion, she pined away, and grew pale and miserable. Then the man was uneasy, and asked, \"What is the matter, dear wife?\"",
+    "\"Oh,\" answered she, \"I shall die unless I can have some of that rampion to eat that grows in the garden at the back of our house.\" The man, who loved her very much, thought to himself,",
+    "\"Rather than lose my wife I will get some rampion, cost what it will.\"",
+    "So in the twilight he climbed over the wall into the witch's garden, plucked hastily a handful of rampion and brought it to his wife. She made a salad of it at once, and ate of it to her heart's content.",
+    "But she liked it so much, and it tasted so good, that the next day she longed for it thrice as much as she had done before; if she was to have any rest the man must climb over the wall once more.",
+    "So he went in the twilight again; and as he was climbing back, he saw, all at once, the witch standing before him, and was terribly frightened, as she cried, with angry eyes.",
+    "\"How dare you climb over into my garden like a thief, and steal my rampion! it shall be the worse for you!\"",
+    "\"Oh,\" answered he, \"be merciful rather than just, I have only done it through necessity; for my wife saw your rampion out of the window, and became possessed with so great a longing that she would have died if she could not have had some to eat.\"",
+    "Then the witch said,\n\"If it is all as you say you may have as much rampion as you like, on one condition the child that will come into the world must be given to me. It shall go well with the child, and I will care for it like a mother.\"",
+    "In his distress of mind the man promised everything; and when the time came when the child was born the witch appeared, and, giving the child the name of Rapunzel (which is the same as rampion), she took it away with her.",
+    "Rapunzel was the most beautiful child in the world. When she was twelve years old the witch shut her up in a tower in the midst of a wood, and it had neither steps nor door, only a small window above.",
+    "When the witch wished to be let in, she would stand below and would cry,\n\"Rapunzel, Rapunzel! let down your hair!\"\nRapunzel had beautiful long hair that shone like gold.",
+    "When she heard the voice of the witch she would undo the fastening of the upper window, unbind the plaits of her hair, and let it down twenty ells below, and the witch would climb up by it.",
+    "After they had lived thus a few years it happened that as the King's son was riding through the wood, he came to the tower; and as he drew near he heard a voice singing so sweetly that he stood still and listened.",
+    "It was Rapunzel in her loneliness trying to pass away the time with sweet songs. The King's son wished to go in to her, and sought to find a door in the tower, but there was none.",
+    "So he rode home, but the song had entered into his heart, and every day he went into the wood and listened to it. Once, as he was standing there under a tree, he saw the witch come up, and listened while she called out,",
+    "\"O Rapunzel, Rapunzel! let down your hair.\"\nThen he saw how Rapunzel let down her long tresses, and how the witch climbed up by it and went in to her, and he said to himself,",
+    "\"Since that is the ladder I will climb it, and seek my fortune.\" And the next day, as soon as it began to grow dusk, he went to the tower and cried,\n\"O Rapunzel, Rapunzel! let down your hair.\"",
+    "And she let down her hair, and the King's son climbed up by it.\nRapunzel was greatly terrified when she saw that a man had come in to her, for she had never seen one before;",
+    "but the King's son began speaking so kindly to her, and told how her singing had entered into his heart, so that he could have no peace until he had seen her herself.",
+    "Then Rapunzel forgot her terror, and when he asked her to take him for her husband, and she saw that he was young and beautiful, she thought to herself,",
+    "\"I certainly like him much better than old mother Gothel,\" and she put her hand into his hand, saying,",
+    "\"I would willingly go with thee, but I do not know how I shall get out. When thou comest, bring each time a silken rope, and I will make a ladder, and when it is quite ready I will get down by it out of the tower, and thou shalt take me away on thy horse.\"",
+    "They agreed that he should come to her every evening, as the old woman came in the day-time. So the witch knew nothing of all this until once Rapunzel said to her unwittingly,",
+    "\"Mother Gothel, how is it that you climb up here so slowly, and the King's son is with me in a moment?\"",
+    "\"O wicked child,\" cried the witch, \"what is this I hear! I thought I had hidden thee from all the world, and thou hast betrayed me!\"",
+    "In her anger she seized Rapunzel by her beautiful hair, struck her several times with her left hand, and then grasping a pair of shears in her right snip, snap the beautiful locks lay on the ground.",
+    "And she was so hard-hearted that she took Rapunzel and put her in a waste and desert place, where she lived in great woe and misery.",
+    "The same day on which she took Rapunzel away she went back to the tower in the evening and made fast the severed locks of hair to the window-hasp, and the King's son came and cried,\n\"Rapunzel, Rapunzel! let down your hair,\"",
+    "Then she let the hair down, and the King's son climbed up, but instead of his dearest Rapunzel he found the witch looking at him with wicked glittering eyes.\n\"Aha!\"",
+    "cried she, mocking him, \"you came for your darling, but the sweet bird sits no longer in the nest, and sings no more; the cat has got her, and will scratch out your eyes as well! Rapunzel is lost to you; you will see her no more.\"",
+    "The King's son was beside himself with grief, and in his agony he sprang from the tower: he escaped with life, but the thorns on which he fell put out his eyes.",
+    "Then he wandered blind through the wood, eating nothing but roots and berries, and doing nothing but lament and weep for the loss of his dearest wife.",
+    "So he wandered several years in misery until at last he came to the desert place where Rapunzel lived with her twin-children that she had borne, a boy and a girl.",
+    "At first he heard a voice that he thought he knew, and when he reached the place from which it seemed to come Rapunzel knew him, and fell on his neck and wept.",
+    "And when her tears touched his eyes they became clear again, and he could see with them as well as ever.\nThen he took her to his kingdom, where he was received with great joy, and there they lived long and happily."
+   ],
+   "tr": [],
+   "hooks": [
+    {
+     "at": 5,
+     "hl": "I shall die unless I can have some of that rampion",
+     "x": "She says she'll die if she can't have a vegetable.\nA vegetable in someone else's garden. Behind a wall.\nThis marriage was doomed on page one."
+    },
+    {
+     "at": 8,
+     "hl": "thrice as much",
+     "x": "You thought one salad would be the end of it.\nThe next day she wants it three times as much.\nHe's going back over that wall."
+    },
+    {
+     "at": 14,
+     "hl": "neither steps nor door",
+     "x": "The girl turns twelve and goes into a tower.\nNo stairs. No door. One window.\nRead how you get in. A hairdresser would faint."
+    },
+    {
+     "at": 16,
+     "hl": "the witch would climb up by it",
+     "x": "No door and no stairs, so the witch climbs up by the girl's hair. Every time.\nI hope somebody paid the scalp."
+    },
+    {
+     "at": 24,
+     "hl": "young and beautiful",
+     "x": "A man proposes and she checks exactly two things.\nIs he young. Is he beautiful.\nCorrect. I'd do the same."
+    },
+    {
+     "at": 28,
+     "hl": "how is it that you climb up here so slowly",
+     "x": "She asks the witch why she climbs so slowly when the prince is up in a moment.\nIf you're going to hide a man, start with your mouth."
+    },
+    {
+     "at": 30,
+     "hl": "snip, snap",
+     "x": "Snip, snap.\nThat's it. That's the whole haircut.\nI touched my own hair reading this."
+    },
+    {
+     "at": 34,
+     "hl": "the cat has got her",
+     "x": "The witch gets the best line in the book.\nShe tells him the cat has got her.\nHorrible woman. Good writer. That's what annoys me."
+    },
+    {
+     "at": 35,
+     "hl": "he sprang from the tower",
+     "x": "The prince jumps from the tower and there are thorns at the bottom.\nHe had hair on the way up. Nobody promised him any on the way down."
+    },
+    {
+     "at": 37,
+     "hl": "he wandered several years in misery",
+     "x": "He wanders the forest for years, blind.\nThen he hears a voice he knows.\nShe isn't alone, by the way. Nobody ever tells you that part."
+    }
+   ],
+   "zzal": [
+    {
+     "at": 6,
+     "x": "Rather than lose my wife I will get some rampion, cost what it will.",
+     "c": "Lose the wife or rob the neighbour. Those were the only two options, apparently."
+    },
+    {
+     "at": 12,
+     "x": "It shall go well with the child, and I will care for it like a mother.",
+     "c": "\"Like a mother.\" She's taking the baby as payment."
+    },
+    {
+     "at": 21,
+     "x": "Since that is the ladder I will climb it, and seek my fortune.",
+     "c": "He looks at a stranger's hair and calls it a ladder. Out loud. To himself."
+    }
+   ],
+   "side": [
+    {
+     "at": 7,
+     "x": "She made it into a salad at once and ate the lot. For a dying woman she has a good appetite."
+    },
+    {
+     "at": 11,
+     "x": "He asks for mercy, not justice. So he does know he's a thief."
+    },
+    {
+     "at": 13,
+     "x": "Rapunzel is the name of the vegetable. A bellflower you eat in salads, leaves and roots. Nobody is quite sure which plant the Grimms meant. Either way she's named after what they stole.",
+     "tmi": 1
+    },
+    {
+     "at": 18,
+     "x": "We were told there's no door. He's the only one still walking around the tower looking for it."
+    },
+    {
+     "at": 22,
+     "x": "The first man she ever sees came in through the window on her hair. The bar is on the floor."
+    },
+    {
+     "at": 25,
+     "x": "Gothel was an ordinary German word for a godmother. So she promised to raise her like a mother and it was in the name all along.",
+     "tmi": 1
+    },
+    {
+     "at": 26,
+     "x": "He brings one strand of silk per visit so she can weave a ladder. Bring a ladder. Two people thought about this."
+    },
+    {
+     "at": 29,
+     "x": "You locked her in a tower and now you're talking about betrayal. Please."
+    },
+    {
+     "at": 32,
+     "x": "She ties the cut hair to the window and waits. The only person here who plans ahead."
+    },
+    {
+     "at": 36,
+     "x": "Roots, berries and crying. He could at least eat properly."
+    },
+    {
+     "at": 39,
+     "x": "Finished. Healing eyes with tears is cheating. But I never have to look at that witch again, so I'll allow it."
+    }
+   ],
+   "sell": [
+    {
+     "u": "grimm_victim",
+     "x": "do you know HOW rapunzel gets caught??\nshe asks the witch why she's so much slower than the prince. she just SAYS it\ni think about this every time i lie to my mom"
+    },
+    {
+     "u": "basement_reader",
+     "x": "they gave the baby away to pay for vegetables... and the witch named her after the vegetable...\nso every time anyone calls her she hears the receipt...",
+     "at": 13
+    },
+    {
+     "u": "kongddeok_",
+     "x": "ok but the prince hid behind a tree and learned the password by listening and then just. used it\n\"rapunzel, rapunzel, let down your hair\" in a man's voice and she DID\ni'm not normal about this"
+    }
+   ],
+   "gl": [
+    {
+     "w": "in vain",
+     "m": "for nothing"
+    },
+    {
+     "w": "rampion",
+     "m": "a bellflower eaten as salad"
+    },
+    {
+     "w": "pined away",
+     "m": "grew thin from wanting it"
+    },
+    {
+     "w": "thrice",
+     "m": "three times"
+    },
+    {
+     "w": "ells",
+     "m": "an old measure, about an arm's length"
+    },
+    {
+     "w": "unwittingly",
+     "m": "without meaning to"
+    },
+    {
+     "w": "beside himself",
+     "m": "out of his mind"
+    }
+   ],
+   "threads": [
+    {
+     "title": "Finished readers only",
+     "lock": true,
+     "tw": [
+      "In the first edition she doesn't slip up like that. She asks the witch why her clothes are getting so tight. She's pregnant. That's why there are suddenly twins at the end.",
+      "From the second edition on they cut it and gave her the line about the witch being heavier than the prince. People had complained it wasn't fit for children. Ours is the cleaned-up one. The slip is funnier, so I'll let it go.",
+      "The witch wasn't a witch at first either. She was a fairy. They used the French word, Fée, and later swapped it for a German one, Zauberin.",
+      "And the Grimms didn't come up with it. A French noblewoman, La Force, wrote a story called Persinette. A man called Schulz put it into German, changed the plant and renamed the girl Rapunzel. The Grimms took that and cut it down.",
+      "The best part. Jacob Grimm believed the line about letting down her hair was a trace of ancient Germanic verse. It was adapted from the French story. Serves him right.",
+      "The English is Lucy Crane's, with pictures by her brother Walter. If you noticed \"To face page 72\" sitting in the middle of part 8, I think it's a picture caption that wandered into the text. And \"stand tug\" in part 19 is a misprint for standing. I don't let these things pass."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "frogprince",
+   "handle": "frog_in_the_well",
+   "color": "#6b8f4e",
+   "cvs": 2,
+   "tone": "light",
+   "cover": "covers/frogprince.jpg",
+   "name": "The Frog Prince",
+   "author": "Brothers Grimm",
+   "when": "1812",
+   "bio": "A princess drops her golden ball into a well in the forest, and a frog offers to get it back. His price is to eat from her plate and sleep in her bed.\nShe says yes to everything because she doesn't think a frog will ever show up at the door.\nThis is the Grimm version, and nobody gets a kiss.",
+   "by": "kongddeok_",
+   "lang": "en",
+   "orig": [
+    "IN the old times, when it was still of some use to wish for the thing one wanted, there lived a King whose daughters were all handsome,",
+    "but the youngest was so beautiful that the sun himself, who has seen so much, wondered each time he shone over her because of her beauty.",
+    "Near the royal castle there was a great dark wood, and in the wood under an old linden-tree was a well;",
+    "and when the day was hot, the King's daughter used to go forth into the wood and sit by the brink of the cool well, and if the time seemed long, she would take out a golden ball, and throw it up and catch it again, and this was her favourite pastime.",
+    "Now it happened one day that the golden ball, instead of falling back into the maiden's little hand which had sent it aloft, dropped to the ground near the edge of the well and rolled in.",
+    "The king's daughter followed it with her eyes as it sank, but the well was deep, so deep that the bottom could not be seen. Then she began to weep, and she wept and wept as if she could never be comforted.",
+    "And in the midst of her weeping she heard a voice saying to her,\n\"What ails thee, king's daughter? thy tears would melt a heart of stone.\"",
+    "And when she looked to see where the voice came from, there was nothing but a frog stretching his thick ugly head out of the water.",
+    "\"Oh, is it you, old waddler?\" said she; \"I weep because my golden ball has fallen into the well.\"\n\"Never mind, do not weep,\" answered the frog; \"I can help you; but what will you give me if I fetch up your ball again?\"",
+    "\"Whatever you like, dear frog,\" said she; \"any of my clothes, my pearls and jewels, or even the golden crown that I wear.\"",
+    "\"Thy clothes, thy pearls and jewels, and thy golden crown are not for me,\" answered the frog;",
+    "\"but if thou wouldst love me, and have me for thy companion and play-fellow, and let me sit by thee at table, and eat from thy plate, and drink from thy cup,",
+    "and sleep in thy little bed, if thou wouldst promise all this, then would I dive below the water and fetch thee thy golden ball again.\"",
+    "\"Oh yes,\" she answered; \"I will promise it all, whatever you want, if you will only get me my ball again.\"",
+    "But she thought to herself, \"What nonsense he talks! as if he could do anything but sit in the water and croak with the other frogs, or could possibly be any one's companion.\"",
+    "But the frog, as soon as he heard her promise, drew his head under the water and sank down out of sight, but after a while he came to the surface again with the ball in his mouth, and he threw it on the grass.",
+    "The King's daughter was overjoyed to see her pretty play-thing again, and she caught it up and ran off with it.\n\"Stop, stop!\" cried the frog; \"take me up too; I cannot run as fast as you!\"",
+    "But it was of no use, for croak, croak after her as he might, she would not listen to him, but made haste home, and very soon forgot all about the poor frog, who had to betake himself to his well again.",
+    "The next day, when the King's daughter was sitting at table with the King and all the court, and eating from her golden plate,",
+    "there came something pitter patter up the marble stairs, and then there came a knocking at the door, and a voice crying \"Youngest King's daughter, let me in!'\"",
+    "And she got up and ran to see who it could be, but when she opened the door, there was the frog sitting outside. Then she shut the door hastily and went back to her seat, feeling very uneasy.",
+    "The King noticed how quickly her heart was beating, and said,\n\"My child, what are you afraid of? is there a giant standing at the door ready to carry you away? \"\n\"Oh no,\" answered she; \"no giant, but a horrid frog.\"",
+    "\"And what does the frog want?\" asked the King.",
+    "\"O dear father,\" answered she, \"when I was sitting by the well yesterday, and playing with my golden ball, it fell into the water, and while I was crying for the loss of it,",
+    "the frog came and got it again for me on condition I would let him be my companion, but I never thought that he could leave the water and come after me;",
+    "but now there he is outside the door, and he wants to come in to me.\"",
+    "And then they all heard him knocking the second time and crying,\n\"Youngest King's daughter, Open to me! By the well water What promised you me? Youngest King's daughter Now open to me!\"",
+    "\"That which thou hast promised must thou perform,\" said the King; \"so go now and let him in.\"\nSo she went and opened the door, and the frog hopped in, following at her heels, till she reached her chair. Then he stopped and cried,",
+    "\"Lift me up to sit by you.\"\nBut she delayed doing so until the King ordered her. When once the frog was on the chair, he wanted to get on the table, and there he sat and said,",
+    "\"Now push your golden plate a little nearer, so that we may eat together.\"\nAnd so she did, but everybody might see how unwilling she was, and the frog feasted heartily, but every morsel seemed to stick in her throat.",
+    "\"I have had enough now,\" said the-frog at last, \"and as I am tired, you must carry me to your room, and make ready your silken bed, and we will lie down and go to sleep.\"",
+    "Then the King's daughter began to weep, and was afraid of the cold frog, that nothing would satisfy him but he must sleep in her pretty clean bed. Now the King grew angry with her, saying,",
+    "\"That which thou hast promised in thy time of necessity, must thou now perform.\"",
+    "So she picked up the frog with her finger and thumb, carried him upstairs and put him in a corner, and when she had lain down to sleep, he came creeping up, saying, \"I am tired and want sleep as much as you; take me up, or I will tell your father.\"",
+    "Then she felt beside herself with rage, and picking him up, she threw him with all her strength against the wall, crying,\n\"Now will you be quiet, you horrid frog!\"",
+    "But as he fell, he ceased to be a frog, and became all at once a prince with beautiful kind eyes. And it came to pass that, with her father's consent, they became bride and bride-groom.",
+    "And he told her how a wicked witch had bound him by her spells, and how no one but she alone could have released him, and that they two would go together to his father's kingdom.",
+    "And there came to the door a carriage drawn by eight white horses, with white plumes on their heads, and with golden harness, and behind the carriage was standing faithful Henry, the servant of the young prince.",
+    "Now, faithful Henry had suffered such care and pain when his master was turned into a frog, that he had been obliged to wear three iron bands over his heart, to keep it from breaking with trouble and anxiety.",
+    "When the carriage started to take the prince to his kingdom, and faithful Henry had helped them both in, he got up behind, and was full of joy at his master's deliverance.",
+    "And when they had gone a part of the way, the prince heard a sound at the back of the carriage, as if something had broken, and he turned round and cried,\n\"Henry, the wheel must be breaking!\" but Henry answered,",
+    "\"The wheel does not break, 'Tis the band round my heart That, to lessen its ache, When I grieved for your sake, I bound round my heart.\"",
+    "Again, and yet once again there was the same sound, and the prince thought it must be the wheel breaking, but it was the breaking of the other bands from faithful Henry's heart, because it was now so relieved and happy."
+   ],
+   "tr": [],
+   "hooks": [
+    {
+     "at": 8,
+     "hl": "old waddler",
+     "x": "a frog comes out of the water to HELP her and the first thing she calls him is\nold waddler\nenemies to lovers speedrun hahahahaha"
+    },
+    {
+     "at": 12,
+     "hl": "sleep in thy little bed",
+     "x": "his price for one ball: eat off your plate, drink from your cup, sleep in your little bed\nsir that is not a favor that is moving in together. on day ONE"
+    },
+    {
+     "at": 14,
+     "hl": "What nonsense he talks!",
+     "x": "she promises him everything out loud and the narrator immediately tells us she's thinking \"what nonsense he talks\"\nno because the narrator just leaked her drafts"
+    },
+    {
+     "at": 16,
+     "hl": "I cannot run as fast as you!",
+     "x": "she grabs the ball and RUNS and he's behind her yelling I CANNOT RUN AS FAST AS YOU\nhe didn't say he can't come tho. he said he can't come FAST. slow burn confirmed"
+    },
+    {
+     "at": 19,
+     "hl": "pitter patter up the marble stairs",
+     "x": "she's at dinner and something goes pitter patter up the marble stairs and knocks\nhe walked. he WALKED there on those little legs\ncall them ballandchain i'm shipping it"
+    },
+    {
+     "at": 21,
+     "hl": "is there a giant standing at the door",
+     "x": "dad sees her shaking and goes is there a GIANT at the door\nher: no it's a disgusting frog\nok but why was giant his first guess. what has happened at this house"
+    },
+    {
+     "at": 33,
+     "hl": "or I will tell your father",
+     "x": "she leaves him in the corner so he crawls all the way to the bed and says pick me up OR I WILL TELL YOUR FATHER\nhe's so petty i love him"
+    },
+    {
+     "at": 34,
+     "hl": "beside herself with rage",
+     "x": "everyone waiting for the kiss i'm so sorry\nshe throws him at the WALL. as hard as she can\nworst first date in literature and it WORKS??"
+    },
+    {
+     "at": 38,
+     "hl": "three iron bands over his heart",
+     "x": "his servant was so sad about the whole frog thing that he put three iron bands around his heart so it wouldn't burst\nthe princess threw him at a wall and THIS GUY has been wearing metal for him. prince. babe. look behind you"
+    }
+   ],
+   "zzal": [
+    {
+     "at": 16,
+     "x": "The King's daughter was overjoyed to see her pretty play-thing again, and she caught it up and ran off with it.",
+     "c": "she took the ball and left. dine and dash but with a frog"
+    },
+    {
+     "at": 32,
+     "x": "\"That which thou hast promised in thy time of necessity, must thou now perform.\"",
+     "c": "dad really said a promise you make when you're desperate still counts. put it on a mug"
+    },
+    {
+     "at": 35,
+     "x": "But as he fell, he ceased to be a frog, and became all at once a prince with beautiful kind eyes.",
+     "c": "he turned hot while FALLING OFF A WALL"
+    }
+   ],
+   "side": [
+    {
+     "at": 0,
+     "x": "fun fact that famous \"in the old times when it was still of some use to wish\" opening wasn't in the first edition. neither was the bit about her being so pretty the sun was amazed. somebody went back and added glitter",
+     "tmi": 1
+    },
+    {
+     "at": 5,
+     "x": "crying like the world ended over one ball\nok it's solid gold. i'd cry too"
+    },
+    {
+     "at": 9,
+     "x": "she's offering him her CROWN to get the ball back. girl is the ball worth more than the crown"
+    },
+    {
+     "at": 13,
+     "x": "\"whatever you will\" is me clicking i agree to the terms"
+    },
+    {
+     "at": 15,
+     "x": "no wait he really believes her. he's about to dive in there for her. my heart"
+    },
+    {
+     "at": 17,
+     "x": "he goes back to his well alone and she forgot about him before she got home\nthe DIFFERENCE. i'm going to be sick"
+    },
+    {
+     "at": 24,
+     "x": "she's telling her dad she never thought he could get out of the water\nhe's a frog. they do that"
+    },
+    {
+     "at": 27,
+     "x": "dad was all giants at the door a minute ago and now he's mr principles"
+    },
+    {
+     "at": 30,
+     "x": "he finished dinner and now he wants to be carried to her room and the silk bed made\nhe's not a guest he's the landlord"
+    },
+    {
+     "at": 36,
+     "x": "WAIT there was a witch. i've been yelling at the princess this whole time i need to redirect some things"
+    },
+    {
+     "at": 42,
+     "x": "finished it and i don't care about the ball or the wedding\nheinrich at the back of the carriage and the bands snapping one by one because he's HAPPY\nnobody even said sorry to him. henry/prince forever (source: me)"
+    }
+   ],
+   "sell": [
+    {
+     "u": "grimm_victim",
+     "x": "EVERYONE there is no kiss in the frog prince\nthere's a WALL\ni kissed an actual frog when i was a kid and nobody told me"
+    }
+   ],
+   "gl": [
+    {
+     "w": "brink",
+     "m": "the edge"
+    },
+    {
+     "w": "aloft",
+     "m": "up in the air"
+    },
+    {
+     "w": "ails",
+     "m": "what's wrong with you?"
+    },
+    {
+     "w": "thee",
+     "m": "you"
+    },
+    {
+     "w": "waddler",
+     "m": "someone who waddles"
+    },
+    {
+     "w": "betake",
+     "m": "go off somewhere"
+    }
+   ],
+   "threads": [
+    {
+     "title": "Finished readers only",
+     "lock": true,
+     "tw": [
+      "ok you finished so. no kiss anywhere in the grimm version. she throws him and that's what breaks it. the kiss seems to have come in later through english versions. who looked at the wall and said make it cuter",
+      "the first english translator, edgar taylor, changed the title AND the ending. in his the frog sleeps on her pillow for three nights and in the morning there's a prince. he thought readers would like a polite princess better. (he didn't invent it, that ending already existed in other tellings)",
+      "no because in the FIRST edition he hits the wall, falls on the bed, turns into a prince and they fall asleep together\nthe bit where she puts him in the corner was added later. one reading is that wilhelm grimm kept making her more of a child and keeping the frog out of the bed",
+      "the full german title is the frog king OR IRON HEINRICH\nhe's in the TITLE. he's in it for like five lines and he's in the title. i was right about him",
+      "this was story number one in every edition the grimms put out in their lifetime. you open the most famous fairy tale book in the world and it starts with a girl throwing a frog at a wall. incredible first impression",
+      "in other old tales of this type you break the spell by cutting off his head or burning his skin\nso honestly? the wall was her being nice"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rumpel",
+   "handle": "whirr_whirr_whirr",
+   "color": "#2c5e7d",
+   "cvs": 1,
+   "tone": "light",
+   "cover": "covers/rumpel.jpg",
+   "name": "Rumpelstiltskin",
+   "author": "Brothers Grimm",
+   "when": "1812",
+   "bio": "A king locks a miller's daughter in a room full of straw and tells her to spin it into gold by morning or die.\nHer father only said she could do it to look good, and the little man who offers to help her wants to be paid.\nThis is the Grimm text, and the last page is worse than you remember.",
+   "by": "grimm_victim",
+   "lang": "en",
+   "orig": [
+    "THERE was once a miller who was poor, but he had one beautiful daughter. It happened one day that he came to speak with the king, and, to give himself consequence, he told him that he had a daughter who could spin gold out of straw.",
+    "The king said to the miller,\n\"That is an art that pleases me well; if thy daughter is as clever as you say, bring her to my castle to-morrow, that I may put her to the proof.\"",
+    "When the girl was brought to him, he led her into a room that was quite full of straw, and gave her a wheel and spindle, and said,",
+    "\"Now set to work, and if by the early morning thou hast not spun this straw to gold thou shalt die.\" And he shut the door himself, and left her there alone.",
+    "And so the poor miller's daughter was left there sitting, and could not think what to do for her life: she had no notion how to set to work to spin gold from straw, and her distress grew so great that she began to weep.",
+    "Then all at once the door opened, and in came a little man, who said, \"Good evening, miller's daughter; why are you crying\" \"Oh!\" answered the girl, \"I have got to spin gold out of straw, and I don't understand the business.\"",
+    "Then the little man said,\n\"What will you give me if I spin it for you?\"\n\"My necklace,\" said the girl.",
+    "The little man took the necklace, seated himself before the wheel, and whirr, whirr, whirr! three times round and the bobbin was full; then he took up another, and whirr, whirr, whirr!",
+    "three times round, and that was full; and so he went on till the morning, when all the straw had been spun, and all the bobbins were full of gold.",
+    "At sunrise came the king, and when he saw the gold he was astonished and very much rejoiced, for he was very avaricious.",
+    "He had the miller's daughter taken into another room filled with straw, much bigger than the last, and told her that as she valued her life she must spin it all in one night.",
+    "The girl did not know what to do, so she began to cry, and then the door opened, and the little man appeared and said,\n\"What will you give me if I spin all this straw into gold?\"\n\"The ring from my finger,\" answered the girl.",
+    "So the little man took the ring, and began again to send the wheel whirring round, and by the next morning all the straw was spun into glistening gold.",
+    "The king was rejoiced beyond measure at the sight, but as he could never have enough of gold, he had the miller's daughter taken into a still larger room full of straw, and said,",
+    "\"This, too, must be spun in one night, and if you accomplish it you shall be my wife.\" For he thought, \"Although she is but a miller's daughter, I am not likely to find any one richer in the whole world.\"",
+    "As soon as the girl was left alone, the little man appeared for the third time and said,\n\"What will you give me if I spin the straw for you this time?\"\n\"I have nothing left to give,\" answered the girl.",
+    "\"Then you must promise me the first child you have after you are queen,\" said the little man.",
+    "\"But who knows whether that will happen?\" thought the girl; but as she did not know what else to do in her necessity, she promised the little man what he desired, upon which he began to spin, until all the straw was gold.",
+    "And when in the morning the king came and found all done according to his wish, he caused the wedding to be held at once, and the miller's pretty daughter became a queen.",
+    "In a year's time she brought a fine child into the world, and thought no more of the little man; but one day he came suddenly into her room, and said,\n\"Now give me what you promised me.\"",
+    "The queen was terrified greatly, and offered the little man all the riches of the kingdom if he would only leave the child; but the little man said,\n\"No, I would rather have something living than all the treasures of the world.\"",
+    "Then the queen began to lament and to weep, so that the little man had pity upon her.\n\"I will give you three days,\" said he, \"and if at the end of that time you cannot tell my name, you must give up the child to me.\"",
+    "Then the queen spent the whole night in thinking over all the names that she had ever heard, and sent a messenger through the land to ask far and wide for all the names that could be found.",
+    "And when the little man came next day, (beginning with Caspar, Melchior, Balthazar) she repeated all she knew, and went through the whole list, but after each the little man said,\n\"That is not my name.\"",
+    "The second day the queen sent to inquire of all the neighbours what the servants were called, and told the little man all the most unusual and singular names, saying,",
+    "\"Perhaps you are called Roast-ribs, or Sheepshanks, or Spindleshanks? \" But he answered nothing but\n\"That is not my name.\"\nThe third day the messenger came back again, and said,",
+    "\"I have not been able to find one single new name; but as I passed through the woods I came to a high hill, and near it was a.",
+    "little house, and before the house burned a fire, and round the fire danced a comical little man, and he hopped on one leg and cried,",
+    "\"To-day do I bake, to-morrow I brew, The day after that the queen's child comes in; And oh! I am glad that nobody knew That the name I am called is Rumpelstiltskin!\"",
+    "You cannot think how pleased the queen was to hear that name, and soon afterwards, when the little man walked in and said, \"Now, Mrs. Queen, what is my name?\" she said at first,\n\"Are you called Jack?\"\n\"No,\" answered he.",
+    "\"Are you called Harry?\" she asked again.\n\"No,\" answered he. And then she said,\n\"Then perhaps your name is Rumpelstiltskin!\"\n\"The devil told you that! the devil told you that!\"",
+    "cried the little man, and in his anger he stamped with his right foot so hard that it went into the ground above his knee; then he seized his left foot with both his hands in such a fury that he split in two, and there was an end of him."
+   ],
+   "tr": [],
+   "hooks": [
+    {
+     "at": 0,
+     "hl": "to give himself consequence",
+     "x": "this man told the KING his daughter can spin straw into gold\nbecause he wanted to look important for one minute\nmy mom tells people i'm fluent in french but this is another level"
+    },
+    {
+     "at": 3,
+     "hl": "he shut the door himself",
+     "x": "he tells her she'll die if she can't do it\nand then he shuts the door HIMSELF\nso hardworking. wrong job"
+    },
+    {
+     "at": 7,
+     "hl": "whirr, whirr, whirr!",
+     "x": "the original just writes out the noise the wheel makes. whirr whirr whirr\ni used to spin around in my blanket doing this. i was FOUR. i didn't know"
+    },
+    {
+     "at": 9,
+     "hl": "he was very avaricious",
+     "x": "the narrator doesn't even try to be polite about the king. he saw the gold and was happy because \"he was very avaricious\"\nthat's it. that's the character study"
+    },
+    {
+     "at": 16,
+     "hl": "the first child",
+     "x": "night one: necklace. night two: ring. night three: your FIRST CHILD\nexcuse me. what happened to the middle of that price list"
+    },
+    {
+     "at": 25,
+     "hl": "Roast-ribs",
+     "x": "day two of guess my name. the queen has collected every weird name in the country and the very first one is\nROAST-RIBS"
+    },
+    {
+     "at": 28,
+     "hl": "To-day do I bake, to-morrow I brew",
+     "x": "he has ONE secret and he's dancing around a fire in the woods singing it\nto-day do i bake, to-morrow i brew. sir you're livestreaming"
+    },
+    {
+     "at": 31,
+     "hl": "in such a fury",
+     "x": "he gets so angry he stamps his right foot into the floor up to the knee\nthen he takes hold of the left one with both hands\ni am begging you to read the next line sitting down"
+    }
+   ],
+   "zzal": [
+    {
+     "at": 3,
+     "x": "\"Now set to work, and if by the early morning thou hast not spun this straw to gold thou shalt die.\"",
+     "c": "gold. out of straw. by morning. or you die. no pressure"
+    },
+    {
+     "at": 14,
+     "x": "For he thought, \"Although she is but a miller's daughter, I am not likely to find any one richer in the whole world.\"",
+     "c": "his reasons for proposing to her. ok. wow"
+    },
+    {
+     "at": 20,
+     "x": "\"No, I would rather have something living than all the treasures of the world.\"",
+     "c": "she offers him every treasure in the kingdom and he says NO"
+    }
+   ],
+   "side": [
+    {
+     "at": 1,
+     "x": "\"bring her to me to-morrow\" and dad just. let that happen\nyou could have said it was a joke, sir"
+    },
+    {
+     "at": 6,
+     "x": "your life is on the line and it costs one necklace?\nand he ACCEPTS that?"
+    },
+    {
+     "at": 10,
+     "x": "she did a great job so he gave her a bigger room\nthat's not a reward that's a workload"
+    },
+    {
+     "at": 17,
+     "x": "who knows if that will ever happen\nme looking at what's on the exam. all of it happened"
+    },
+    {
+     "at": 21,
+     "x": "she cried so he gave her three days\nwait. is he. kind of soft??"
+    },
+    {
+     "at": 23,
+     "x": "her first guesses are the three wise men! in some catholic places kids still write C+M+B in chalk over the door at epiphany for these exact three names",
+     "tmi": 1
+    },
+    {
+     "at": 25,
+     "x": "the german names are Rippenbiest, Hammelswade and Schnürbein, and the translator took one piece of each and made new silly english ones. the ribs and the sheep's leg SURVIVED",
+     "tmi": 1
+    },
+    {
+     "at": 27,
+     "x": "he's hopping around the fire on one leg\nto the messenger who watched this and didn't laugh: respect"
+    },
+    {
+     "at": 29,
+     "x": "\"now, mrs. queen\" hahaha he walks in like he's selling something\nand she starts with jack. she KNOWS. she's an actress"
+    },
+    {
+     "at": 31,
+     "x": "finished it\nin HALF? i used to hop around singing the name song. i have regrets"
+    }
+   ],
+   "sell": [
+    {
+     "u": "deep_night",
+     "x": "A nameless man spins gold in the hour before dawn, and asks for the one thing she does not yet have.\nKh... To speak a true name is to hold the one who bears it. I have always known this."
+    }
+   ],
+   "gl": [
+    {
+     "w": "consequence",
+     "m": "to make himself look important"
+    },
+    {
+     "w": "put her to the proof",
+     "m": "see if it was true"
+    },
+    {
+     "w": "thou shalt",
+     "m": "you will"
+    },
+    {
+     "w": "bobbin",
+     "m": "the spool the thread winds onto"
+    },
+    {
+     "w": "avaricious",
+     "m": "greedy for money"
+    },
+    {
+     "w": "lament",
+     "m": "cry out loud"
+    },
+    {
+     "w": "brew",
+     "m": "make beer"
+    }
+   ],
+   "threads": [
+    {
+     "title": "Finished readers only",
+     "lock": true,
+     "tw": [
+      "NEW VICTIM REPORT\nthe splitting in half. i was sure the picture books had toned something down. it's the other way round!! in the first edition he just runs away angry and never comes back. the grimms added the tearing in half LATER (real)",
+      "and in the version they first wrote down from someone telling it, he flies out of the window on a cooking LADLE\na ladle. we went from a ladle to that",
+      "the first edition is different all over. no spinning wheel, no feeling sorry for her, no three days of guessing. and the one who overhears the name isn't a messenger, it's the king out hunting\nthe king had ONE useful scene and they took it away",
+      "one of the people who told them this story was dortchen wild from next door, who later married wilhelm grimm\nshe told him a story about a man coming for your baby and he went yes. her",
+      "the name means something!! a rumpelstilt was a kind of goblin that rattles posts and knocks on boards. the -chen on the end is \"little\", same root as english -kin\nhis name is Little Rattler and he went out exactly like that",
+      "jack and harry, the names she pretends to guess first, are kunz and heinz in the last german edition. probably swapped so english readers would hear \"any random guy\" (that's a guess)\neither way her acting was perfect from the start"
+     ]
+    }
+   ]
+  }
+ ]
+}
