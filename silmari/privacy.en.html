@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buksil Privacy Policy</title>
+<style>
+  :root{--bg:#f7f2e8;--ink:#2a211c;--mut:#6f6359;--acc:#a8452a;--line:#e2d8c6}
+  @media (prefers-color-scheme:dark){:root{--bg:#1d1916;--ink:#efe6d8;--mut:#b3a594;--acc:#e07a5a;--line:#3a332c}}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;}
+  main{max-width:720px;margin:0 auto;padding:40px 22px 80px}
+  h1{font-size:26px;margin:0 0 6px}
+  h2{font-size:18px;margin:34px 0 8px;padding-top:18px;border-top:1px solid var(--line)}
+  p,li{margin:6px 0}
+  ul{padding-left:20px}
+  .mut{color:var(--mut);font-size:14px}
+  a{color:var(--acc)}
+  table{border-collapse:collapse;width:100%;font-size:15px;margin:8px 0}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  th{font-weight:600}
+</style>
+</head>
+<body>
+<main>
+<h1>Buksil Privacy Policy</h1>
+<p class="mut">Effective December 29, 2026 · Buksil for Android (kr.buksil.app)</p>
+<p>Buksil lets you read books that are out of copyright as a social feed, together with virtual reading friends played by AI. Your reading history stays on your phone. When an AI friend answers you, messages you first, or explains a word, the text needed for that goes through our server to an AI service. Signing in with Google is optional and only needed if you want to add friends you know in real life.</p>
+
+<h2>1. Stored only on your phone</h2>
+<ul><li>Your name and handle, your posts, messages and photos, your conversations with AI friends, your library and reading history, your block list and your settings</li></ul>
+<p>We never receive this. Android backup is turned off for the app. Clear it from the Me menu or by uninstalling the app. If you export your record, the file goes only where you save it.</p>
+
+<h2>2. Stored on a server if you sign in</h2>
+<p>If you never sign in, none of this exists. You must be 14 or older to sign in.</p>
+<table>
+<tr><th>What</th><td>Your Google account email and ID (never shown to other users), your profile (name, handle, bio, ornaments), your friend list (up to 5) and invite codes, your text posts and replies to people (up to 500 characters, with the book passage you quote), your bookshelf progress (up to 30 books), your likes and reports, and your confirmation that you are 14 or older</td></tr>
+<tr><th>Who sees it</th><td>Only the friends you added with an invite code. People who are not your friends cannot see your profile or your posts.</td></tr>
+<tr><th>Why</th><td>To share posts between friends, to deal with reports, and to stop accounts that break the rules</td></tr>
+<tr><th>How long</th><td>Until you delete the post or your account. Deleting your account removes your profile, friend list, codes, posts, replies and sign-in data right away.</td></tr>
+</table>
+<p>Photos, private messages and AI conversations are never stored on this server. Other people's posts are never sent to AI.</p>
+
+<h2>3. Services we use, and where data goes</h2>
+<table>
+<tr><th>Google (Firebase Authentication, Cloud Firestore)</th><td>Sign-in and the data in section 2. Posts and profiles are stored in Seoul, South Korea. Sign-in data may be processed in the US and other Google data centers. <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Firebase privacy</a></td></tr>
+<tr><th>Google AdMob</th><td>The ads in section 7. <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">How Google uses data from partner apps</a></td></tr>
+<tr><th>Google Play Billing</th><td>The purchase in section 8. We never receive your payment details.</td></tr>
+<tr><th>Cloudflare (Workers, D1)</th><td>Our server. It passes AI requests on and counts daily use. It does not store conversations. It keeps a random device ID and your IP address with the day's count for 7 days. <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">Cloudflare privacy policy</a></td></tr>
+<tr><th>Anthropic (Claude API)</th><td>Writes the AI replies, in the US. <a href="https://www.anthropic.com/legal/privacy" target="_blank" rel="noopener">Anthropic privacy policy</a></td></tr>
+</table>
+
+<h2>4. What is sent for AI replies</h2>
+<p>To answer you, the app sends the post or message you wrote and its context (your name, handle and bio, the book you are reading and how far you are, and recent conversation) through our Cloudflare server to Anthropic's Claude API, using our key. Photos are not sent. A random device ID and your IP address are used to limit how much one person can use in a day.</p>
+<p>This also happens without you writing to an AI friend directly when:</p>
+<ul><li>you publish a post, because AI friends may reply to it</li><li>an AI friend messages you first, for example when you finish a book</li></ul>
+<p>If you block an AI friend, nothing is sent to create replies from that friend.</p>
+
+<h2>5. Reports</h2>
+<p>When you report a post or a conversation, the reason, the reported text (up to the last 6 messages, including yours), the author's handle, the app version and the time are sent to a Google Form that only we can read. Your email and device details are not sent. Reports are deleted within a year.</p>
+
+<h2>6. Downloading books</h2>
+<p>Most books come with the app. New ones are downloaded from GitHub and Wikisource, which receive your IP address as with any web request. We do not receive it.</p>
+
+<h2 id="ads">7. Ads (Google AdMob)</h2>
+<p>You may see a rewarded ad when you open more of a book, and a banner at the bottom of the screen. We request <b>non-personalized ads only</b>. AdMob still sends your advertising ID, IP address, device and app information and your interactions with ads to Google, to show ads, limit repetition and prevent fraud, under <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's privacy policy</a>. Where the law requires it, you are asked for consent first. You can delete or reset your advertising ID in your phone's Google settings.</p>
+
+<h2 id="pay">8. Purchases</h2>
+<p>If "remove ads" is available in your version, it is sold through Google Play. The app keeps only the product, the time and the purchase token on your phone, to turn ads off. Refunds follow <a href="https://play.google.com/about/play-terms/" target="_blank" rel="noopener">Google Play's terms</a>.</p>
+
+<h2>9. What we do not use</h2>
+<ul><li>Analytics tools, precise location, contacts</li><li>Push servers. Notifications are scheduled on your phone.</li></ul>
+
+<h2 id="age">10. Age</h2>
+<p>Buksil is for people aged 14 and over. If we learn that someone younger has signed in, we delete the account and its posts.</p>
+
+<h2 id="delete">11. Deleting your account and data</h2>
+<ul>
+<li><b>In the app:</b> Me menu, Friends, then tap Delete account twice.</li>
+<li><b>Without the app:</b> write to the developer email on Buksil's Google Play page, with the email address of the Google account you used. We delete the same data within 7 days and let you know.</li>
+</ul>
+
+<h2>12. Your rights and contact</h2>
+<p>You can ask to see, correct or delete your data, to stop or restrict its use, or to receive a copy. Depending on where you live you can also complain to your data protection authority. Write to the developer email on Buksil's Google Play page. The person responsible is the operator of Buksil. See also the <a href="rules.en.html">community rules</a>.</p>
+
+<h2>13. Changes</h2>
+<p>If this policy changes, we post the new version here with its date. <a href="privacy.html" lang="ko">한국어</a></p>
+</main>
+</body>
+</html>
